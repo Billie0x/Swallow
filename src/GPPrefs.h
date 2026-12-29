@@ -6,7 +6,9 @@
 // The settings. Defaults must match src/Prefs/Resources/Root.plist.
 @interface GPPrefs : NSObject
 @property (nonatomic) BOOL enabled, connect, pinch, hold, undo, keepPlaying, haptics;
-@property (nonatomic) double speed; // 1 = as in the video, 2 = twice as fast
+@property (nonatomic) NSInteger animation; // a GPEffect
+@property (nonatomic) BOOL surprise;       // another one each time
+@property (nonatomic) double speed; // 2 = twice as fast
 + (instancetype)shared;
 - (void)reload;
 @end

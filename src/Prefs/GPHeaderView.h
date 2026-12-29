@@ -1,10 +1,7 @@
 #import <UIKit/UIKit.h>
 
-UIColor *GPAccent(void);
-
-// The card at the top, with a small phone. Drag its app up, or tap it.
+// The banner, with a small App Switcher that plays the chosen animation. Drag its card up.
 @interface GPHeaderView : UIView
-- (void)play;
 @end
 
 // "Made By Billie" at the bottom, with a round profile picture in front.

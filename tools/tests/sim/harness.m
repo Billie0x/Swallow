@@ -1,9 +1,13 @@
 // Watches Swallow from inside the simulator's SpringBoard. Touches.swift does the touching.
+#import <dlfcn.h>
 #import <notify.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
+#import <QuartzCore/QuartzCore.h>
 #import "../../../src/GPPill.h"
+#import "../../../src/GPPrefs.h"
 #import "../../../src/GPSwitcher.h"
+#import "../../../src/GPStage.h"
 
 void GPTestLog(NSString *format, ...) {
     va_list args;
@@ -71,10 +75,87 @@ static void on(const char *name, void (^block)(void)) {
     });
 }
 
+static void set(CFStringRef key, id value) {
+    CFPreferencesSetAppValue(key, (__bridge CFPropertyListRef)value, GP_DOMAIN);
+    CFPreferencesAppSynchronize(GP_DOMAIN);
+    [GPPrefs.shared reload];
+}
+
+// The real settings page, in a window of its own
+static UIWindow *page;
+static void openPage(void) {
+    if (!dlopen("/System/Library/PrivateFrameworks/Preferences.framework/Preferences", RTLD_NOW | RTLD_GLOBAL) &&
+        !dlopen([[NSString stringWithFormat:@"%s/System/Library/PrivateFrameworks/Preferences.framework/Preferences", getenv("SIMULATOR_ROOT") ?: ""] UTF8String], RTLD_NOW | RTLD_GLOBAL))
+        GPTestLog(@"no Preferences: %s", dlerror());
+    if (!dlopen(getenv("SWALLOW_PREFS"), RTLD_NOW)) { GPTestLog(@"no page: %s", dlerror()); return; }
+    UIWindowScene *scene = nil;
+    for (UIWindow *w in windows()) scene = scene ?: w.windowScene;
+    page = [[UIWindow alloc] initWithWindowScene:scene];
+    page.windowLevel = 3000;
+    UIViewController *root = [NSClassFromString(@"GPRootListController") new];
+    root.title = @"Swallow";
+    page.rootViewController = [[UINavigationController alloc] initWithRootViewController:root];
+    page.hidden = NO;
+    GPTestLog(@"page %@", root);
+}
+
+static void switches(UIView *view) {
+    if ([view isKindOfClass:UISwitch.class]) GPTestLog(@"  %@ on %d color %@", view.class, [(UISwitch *)view isOn], [(UISwitch *)view onTintColor]);
+    for (UIView *inner in view.subviews) switches(inner);
+}
+
+static UITableView *table(void) { return (UITableView *)find(page, UITableView.class); }
+
+static void counted(void) { // frames per second while something moves
+    static CFTimeInterval last;
+    static int frames;
+    static double slowest;
+    CFTimeInterval now = CACurrentMediaTime();
+    if (now - last > 0.5) frames = 0, slowest = 0;
+    else { frames++; slowest = MAX(slowest, now - last); }
+    last = now;
+    if (frames == 40) GPTestLog(@"  40 frames, the slowest took %.0f ms", slowest * 1000);
+}
+
 __attribute__((constructor)) static void start(void) {
     if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
     GPTestLog(@"in SpringBoard, iOS %@", NSProcessInfo.processInfo.operatingSystemVersionString);
     on("dump", ^{ dump(); });
+    for (int i = 0; i < 6; i++) {
+        on([NSString stringWithFormat:@"animation%d", i].UTF8String, ^{ set(CFSTR("animation"), @(i)); set(CFSTR("speed"), @0.25); });
+    }
+    on("normal", ^{ set(CFSTR("animation"), nil); set(CFSTR("speed"), nil); });
+    on("surprise", ^{ set(CFSTR("surprise"), @YES); });
+    on("page", ^{ openPage(); });
+    on("dark", ^{ page.overrideUserInterfaceStyle = UIUserInterfaceStyleDark; });
+    on("light", ^{ page.overrideUserInterfaceStyle = UIUserInterfaceStyleLight; });
+    on("bottom", ^{ [table() setContentOffset:CGPointMake(0, table().contentSize.height + table().adjustedContentInset.bottom - table().bounds.size.height) animated:NO]; });
+    on("top", ^{ [table() setContentOffset:CGPointMake(0, -table().adjustedContentInset.top) animated:NO]; });
+    on("saved", ^{ GPTestLog(@"  saved: animation %@ surprise %@ speed %@", CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("animation"), GP_DOMAIN)),
+        CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("surprise"), GP_DOMAIN)), CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("speed"), GP_DOMAIN))); });
+    on("switches", ^{ switches(page); });
+    on("closepage", ^{ page.hidden = YES; page.rootViewController = nil; page = nil; });
+    for (int i = 0; i < 6; i++) { // stops the preview halfway, for a picture
+        on([NSString stringWithFormat:@"pose%d", i].UTF8String, ^{
+            id player = ((id (*)(id, SEL))objc_msgSend)(NSClassFromString(@"GPPlayer"), NSSelectorFromString(@"shared"));
+            ((void (*)(id, SEL, int))objc_msgSend)(player, NSSelectorFromString(@"choose:"), i);
+            ((void (*)(id, SEL))objc_msgSend)(player, NSSelectorFromString(@"grab"));
+            const double at[] = {0.33, 0.4, 0.42, 0.4, 0.24, 0.3};
+            ((void (*)(id, SEL, double))objc_msgSend)(player, NSSelectorFromString(@"drag:"), at[i]);
+        });
+    }
+    Method take = class_getClassMethod(GPCard.class, @selector(cardOfView:));
+    GPCard *(*took)(id, SEL, UIView *) = (void *)method_getImplementation(take);
+    method_setImplementation(take, imp_implementationWithBlock(^(id me, UIView *view) {
+        CFTimeInterval began = CACurrentMediaTime();
+        GPCard *card = took(me, @selector(cardOfView:), view);
+        GPTestLog(@"  copied a card %@ in %.0f ms", NSStringFromCGRect(card.frame), (CACurrentMediaTime() - began) * 1000);
+        return card;
+    }));
+    Class stage = NSClassFromString(@"GPStage");
+    Method draw = class_getInstanceMethod(stage, NSSelectorFromString(@"draw:"));
+    void (*old)(id, SEL, CFTimeInterval) = (void *)method_getImplementation(draw);
+    method_setImplementation(draw, imp_implementationWithBlock(^(id me, CFTimeInterval now) { old(me, NSSelectorFromString(@"draw:"), now); counted(); }));
     for (NSString *name in @[@"SWIPE", @"PINCH", @"TAP", @"PINCH AGAIN", @"PINCH AND LEAVE"]) on(name.UTF8String, ^{});
     [NSTimer scheduledTimerWithTimeInterval:0.1 repeats:YES block:^(NSTimer *timer) { // tells when the undo screen comes and goes
         static BOOL was;

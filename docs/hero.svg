@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="Swallow: app cards are pulled into the Dynamic Island and poured back out">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c52ed"/><stop offset=".55" stop-color="#7a2b8c"/><stop offset="1" stop-color="#140d29"/></linearGradient>
-<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#73c2ff"/><stop offset=".75" stop-color="#ff8cc7"/></linearGradient>
-<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb8ff"/><stop offset="1" stop-color="#8f6fe0"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3557b8"/><stop offset=".55" stop-color="#152454"/><stop offset="1" stop-color="#04060f"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe7ff"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9f5"/><stop offset="1" stop-color="#4c7dff"/></linearGradient>
 <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".5" stop-opacity=".4"/><stop offset="1" stop-opacity="0"/></linearGradient>
 <clipPath id="all"><rect width="1200" height="440" rx="28"/></clipPath>
 <clipPath id="phone"><rect x="620" y="30" width="540" height="600" rx="64"/></clipPath>
@@ -10,7 +10,7 @@
 <g clip-path="url(#all)">
 <rect width="1200" height="440" fill="url(#bg)"/>
 <text x="70" y="205" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="92" font-weight="800" fill="#fff" letter-spacing="-2">Swallow</text>
-<text x="74" y="258" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" fill="#fff" opacity=".8">Feed your apps to the island.</text>
+<text x="74" y="258" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" fill="#fff" opacity=".8">Swipe it up. Watch it go.</text>
 <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#fff">
 <g opacity="0"><text x="74" y="318">Pinch the cards together…</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1000;0.1357;0.3286;0.3643;1.0000" dur="7.0s" repeatCount="indefinite"/></g>
 <g opacity="0"><text x="74" y="318">…and they are all swallowed.</text><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3714;0.4071;0.6000;0.6357;1.0000" dur="7.0s" repeatCount="indefinite"/></g>

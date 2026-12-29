@@ -60,4 +60,39 @@ final class Touches: XCTestCase {
         picture("7-still-open"); sleep(6)
         openSwitcher(); picture("8-kept"); say("dump")
     }
+
+    // Every animation, closing all and bringing them back, at a quarter of the speed
+    func testAnimations() {
+        for app in ["com.apple.Preferences", "com.apple.mobilesafari", "com.apple.MobileAddressBook"] {
+            XCUIApplication(bundleIdentifier: app).activate()
+            sleep(1)
+        }
+        openSwitcher()
+        for i in 0..<6 {
+            say("animation\(i)")
+            board.pinch(withScale: 0.3, velocity: -1.5)
+            sleep(4)
+            at(0.5, 0.5206).tap()
+            sleep(5)
+            picture("animation\(i)-back")
+        }
+        say("dump"); say("normal")
+        at(0.5, 0.998).press(forDuration: 0.02, thenDragTo: at(0.5, 0.6), withVelocity: 3000, thenHoldForDuration: 0)
+        sleep(1)
+    }
+
+    func testPage() {
+        say("page"); sleep(3); say("light")
+        for i in 1..<6 { say("pose\(i)"); sleep(1); picture("page-pose\(i)") }
+        say("pose0"); sleep(1); picture("page-light")
+        at(0.5, 0.63).tap(); usleep(500_000); picture("page-vortex"); say("saved")
+        say("bottom"); sleep(1); picture("page-bottom")
+        say("dark"); say("pose0"); sleep(1); picture("page-dark-bottom"); say("switches")
+        for _ in 0..<2 { at(0.9, 0.362).tap(); sleep(1) } // Haptics off and on
+        picture("page-toggled"); say("switches")
+        say("top"); sleep(1); picture("page-dark")
+        at(0.75, 0.31).press(forDuration: 0.05, thenDragTo: at(0.75, 0.25), withVelocity: 300, thenHoldForDuration: 1.5)
+        picture("page-dragged")
+        say("normal"); say("closepage")
+    }
 }

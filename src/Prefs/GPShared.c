@@ -1,2 +1,2 @@
-// The preview uses the same shape as the tweak.
+// The preview uses the same shapes as the tweak.
 #include "../GPShape.c"

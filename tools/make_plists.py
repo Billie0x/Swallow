@@ -22,29 +22,25 @@ def switch(key, label, on=True):  # defaults must match src/GPPrefs.m
 
 
 items = [
-    group(footer="Swipe an app up in the App Switcher and the island swallows it. "
-                 "Without a Dynamic Island, the notch or the top edge does."),
-    switch("enabled", "Enabled"),
-    group(footer="The card stretches and sticks to the island while your finger still holds it."),
-    switch("connect", "Connect While Dragging"),
-    group("Close all", footer="Pinch the cards together with two fingers. They all lean into the island. "
-                              "Let go to close them, or spread your fingers to cancel."),
-    switch("pinch", "Pinch to Close All"),
-    group(footer="The one-finger way: drag a card up and keep still until it says “Let go to close all”."),
-    switch("hold", "Hold a Card Up", on=False),
-    group(footer="Waits five seconds before the apps really close, so “Bring them back” returns them just as they were."),
-    switch("undo", "Bring Them Back"),
-    group(footer="Closing all leaves the app that is playing music or a podcast."),
-    switch("keepPlaying", "Keep the Playing App"),
-    group("Speed"),
-    {"cell": "PSSegmentCell", "key": "speed", "default": 1.0, "defaults": "com.swallow.tweak",
-     "PostNotification": "com.swallow.tweak/changed", "validValues": [0.5, 1.0, 1.5], "validTitles": ["Slow", "Normal", "Fast"]},
     group(),
+    switch("enabled", "Enabled"),
+    # These two rows have no "key": iOS would print the saved value on top of them.
+    group("Animation", footer="Surprise Me plays a different animation each time."),
+    {"cell": "PSStaticTextCell", "cellClass": "GPAnimationCell", "height": 284},
+    {"cell": "PSStaticTextCell", "cellClass": "GPSpeedCell", "id": "speedRow", "label": "Speed"},
+    {**switch("surprise", "Surprise Me", on=False), "id": "surprise"},
+    group("Swiping", footer="The card reaches for the island while your finger still holds it."),
+    switch("connect", "Connect While Dragging"),
     switch("haptics", "Haptics"),
+    group("Closing all", footer="Pinch the cards together with two fingers and let go. Spread your fingers to cancel. "
+                                "With Hold a Card Up, one finger is enough: drag a card up and keep still."),
+    switch("pinch", "Pinch to Close All"),
+    switch("hold", "Hold a Card Up", on=False),
+    switch("undo", "Bring Them Back"),
+    switch("keepPlaying", "Keep the Playing App"),
     group(),
     {"cell": "PSButtonCell", "label": "Reset Settings", "action": "resetSettings"},
 ]
-
 
 def write(path, value):
     path = root / path

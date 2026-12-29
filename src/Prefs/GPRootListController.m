@@ -1,7 +1,7 @@
 #import <Preferences/PSListController.h>
 #import <Preferences/PSSpecifier.h>
-#import <Preferences/PSControlTableCell.h>
 #import "GPHeaderView.h"
+#import "GPPlayer.h"
 #import "../GPPrefs.h"
 
 static const CGFloat kHeader = 236, kCredit = 96;
@@ -11,11 +11,13 @@ static NSDictionary<NSString *, NSArray *> *rowIcons(void) {
     return @{
         @"enabled": @[@"power", UIColor.systemGreenColor],
         @"connect": @[@"drop.fill", UIColor.systemBlueColor],
-        @"pinch": @[@"arrow.down.right.and.arrow.up.left", UIColor.systemPurpleColor],
-        @"hold": @[@"hand.draw.fill", UIColor.systemOrangeColor],
-        @"undo": @[@"arrow.counterclockwise", UIColor.systemTealColor],
+        @"pinch": @[@"arrow.down.right.and.arrow.up.left", UIColor.systemRedColor],
+        @"hold": @[@"arrow.up.to.line", UIColor.systemOrangeColor],
+        @"undo": @[@"arrow.counterclockwise", UIColor.systemGrayColor],
         @"keepPlaying": @[@"music.note", UIColor.systemPinkColor],
-        @"haptics": @[@"waveform", UIColor.systemIndigoColor],
+        @"haptics": @[@"waveform", UIColor.systemCyanColor],
+        @"surprise": @[@"shuffle", UIColor.systemYellowColor],
+        @"speedRow": @[@"gauge", UIColor.systemOrangeColor],
     };
 }
 
@@ -50,11 +52,20 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
     self.view.tintColor = GPAccent();
     _header = [[GPHeaderView alloc] initWithFrame:CGRectMake(0, 0, 320, kHeader)];
     _credit = [[GPCreditView alloc] initWithFrame:CGRectMake(0, 0, 320, kCredit)];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(changedElsewhere) name:GPChanged object:nil];
 }
 
-- (void)viewDidAppear:(BOOL)animated {
-    [super viewDidAppear:animated];
-    [_header play];
+// Picking an animation turns Surprise Me off.
+- (void)changedElsewhere {
+    [self reloadSpecifierID:@"surprise" animated:YES];
+}
+
+- (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
+    [super setPreferenceValue:value specifier:specifier];
+    if (![[specifier propertyForKey:@"key"] isEqual:@"surprise"]) return;
+    if ([value boolValue]) GPPlayer.shared.surprise = YES;
+    else [GPPlayer.shared load]; // back to the chosen one
+    [GPPlayer.shared play];
 }
 
 - (void)viewDidLayoutSubviews {
@@ -71,21 +82,12 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
     }
 }
 
-- (UITableViewCell *)tableView:(UITableView *)table cellForRowAtIndexPath:(NSIndexPath *)path {
-    UITableViewCell *cell = [super tableView:table cellForRowAtIndexPath:path];
-    if ([cell respondsToSelector:@selector(control)]) {
-        id control = [(PSControlTableCell *)cell control];
-        if ([control isKindOfClass:UISwitch.class]) [control setOnTintColor:GPAccent()];
-    }
-    return cell;
-}
-
 - (NSArray *)specifiers {
     if (!_specifiers) {
         _specifiers = [[self loadSpecifiersFromPlistName:@"Root" target:self] mutableCopy];
         NSDictionary *icons = rowIcons();
         for (PSSpecifier *s in _specifiers) {
-            NSArray *icon = icons[[s propertyForKey:@"key"] ?: @""];
+            NSArray *icon = icons[[s propertyForKey:@"key"] ?: [s propertyForKey:@"id"] ?: @""];
             if (icon) [s setProperty:iconTile(icon[0], icon[1]) forKey:@"iconImage"];
         }
     }
@@ -101,8 +103,10 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
             NSString *key = [s propertyForKey:@"key"];
             if (key) CFPreferencesSetAppValue((__bridge CFStringRef)key, NULL, GP_DOMAIN);
         }
-        CFPreferencesAppSynchronize(GP_DOMAIN);
-        CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), GP_CHANGED, NULL, NULL, YES);
+        GPSave(@"animation", nil); // these two have rows of their own kind
+        GPSave(@"speed", nil);
+        [GPPlayer.shared load];
+        [NSNotificationCenter.defaultCenter postNotificationName:GPChanged object:nil];
         [self reloadSpecifiers];
     }]];
     [self presentViewController:alert animated:YES completion:nil];

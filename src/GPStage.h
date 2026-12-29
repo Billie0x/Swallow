@@ -9,7 +9,7 @@
 + (instancetype)cardOfView:(UIView *)view; // nil if it can't be pictured or isn't on the screen
 @end
 
-// Plays the liquid animation in a window of its own, above the App Switcher.
+// Plays the chosen animation in a window of its own, above the App Switcher.
 @interface GPStage : NSObject
 + (instancetype)shared;
 // The first card goes first and is on top. The others follow, a moment apart.
@@ -17,7 +17,7 @@
 // The same in reverse. `landed` runs for each card when it is in place; the picture then fades away.
 - (void)pour:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene landed:(void (^)(NSUInteger place))landed;
 
-// Cards in the hand: they follow the real ones and stretch toward the island. One set at a time.
+// Cards in the hand: they follow the real ones and reach for the island. One set at a time.
 - (void)hold:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene;
 - (void)pull:(double)amount;              // 0 = plain cards, 1 = stuck to the island
 - (void)letGo:(void (^)(void))back;       // springs back; `back` runs when they are plain cards again

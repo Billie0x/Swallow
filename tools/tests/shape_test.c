@@ -1,5 +1,5 @@
 // Checks the liquid shape on several phones. With an argument, also draws the steps into a PPM file.
-#include "../../src/GPShape.h"
+#include "../../src/GPEffect.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -81,6 +81,100 @@ static void test(const Phone *ph) {
     check(hidden, ph->name, "ends hidden behind the island");
 }
 
+static const char *const kNames[GP_EFFECTS] = {"Liquid", "Vortex", "Noodles", "Pixels", "Ink", "Fold"};
+
+// How far a piece is from turning inside out: 1 = square corners, 0 = flat, less = inside out, which iOS draws all over the screen.
+static double openness(const GPPieces *p, const unsigned int *f) {
+    double low = 1, high = -1;
+    for (int i = 0; i < 4; i++) {
+        GPPoint a = p->vertices[f[i]].to, b = p->vertices[f[(i + 1) % 4]].to, c = p->vertices[f[(i + 2) % 4]].to;
+        double size = hypot(b.x - a.x, b.y - a.y) * hypot(c.x - b.x, c.y - b.y);
+        double turn = size > 1e-9 ? ((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)) / size : 0;
+        low = fmin(low, turn);
+        high = fmax(high, turn);
+    }
+    return fmax(low, -high);
+}
+
+static void testEffect(const Phone *ph, GPEffect effect) {
+    static GPPieces p;
+    const GPSetup *s = &ph->s;
+    const GPRect c = s->card, island = s->island;
+    int finite = 1, fits = 1, cut = 1, smoothly = 1;
+    double trip = hypot(c.w, c.h) + hypot(c.x + c.w / 2 - island.x - island.w / 2, c.y + c.h / 2 - island.y);
+    GPDrip drips[GP_DRIPS];
+    double lastBox[4] = {0}, open = 1;
+    int lastCount = 0;
+    for (int i = 0; i <= 600; i++) {
+        GPPiecesAt(effect, s, i / 600.0, &p);
+        fits &= p.vertexCount <= GP_MOST_VERTICES && p.faceCount <= GP_MOST_FACES;
+        for (int k = 0; k < p.faceCount; k++) for (int q = 0; q < 4; q++) fits &= p.faces[k][q] < (unsigned int)p.vertexCount;
+        for (int k = 0; k < p.faceCount; k++) open = fmin(open, openness(&p, p.faces[k]));
+        for (int k = 0; k < p.vertexCount; k++) {
+            GPVertex v = p.vertices[k];
+            finite &= isfinite(v.to.x) && isfinite(v.to.y);
+            int onPicture = v.from.y >= 0 && v.from.y <= 1, onStrip = (v.from.y > GP_BACK && v.from.y < GP_BACK + GP_STRIP) ||
+                                                                       (v.from.y > GP_SHADE && v.from.y < GP_SHADE + GP_STRIP);
+            cut &= v.from.x >= 0 && v.from.x <= 1 && (onPicture || onStrip);
+        }
+        double box[4] = {1e9, 1e9, -1e9, -1e9}; // pieces come and go, but together they must move smoothly
+        for (int k = 0; k < p.vertexCount; k++) {
+            GPPoint to = p.vertices[k].to;
+            box[0] = fmin(box[0], to.x); box[1] = fmin(box[1], to.y);
+            box[2] = fmax(box[2], to.x); box[3] = fmax(box[3], to.y);
+        }
+        for (int k = 0; k < 4 && i && p.vertexCount && lastCount && effect != GPPixels; k++) smoothly &= fabs(box[k] - lastBox[k]) < trip / 30;
+        memcpy(lastBox, box, sizeof box);
+        lastCount = p.vertexCount;
+        int n = GPDripsAt(s, i / 600.0, drips);
+        for (int k = 0; k < n; k++) finite &= isfinite(drips[k].x) && isfinite(drips[k].y) && drips[k].r > 0 && drips[k].shoulder <= drips[k].y;
+    }
+    char what[80];
+#define CHECK(ok, text) (snprintf(what, sizeof what, "%s %s", kNames[effect], text), check(ok, ph->name, what))
+    CHECK(finite, "is all numbers");
+    CHECK(fits, "fits its buffers");
+    CHECK(cut, "is cut from the sheet");
+    CHECK(smoothly, "never jumps");
+    CHECK(open > (effect == GPVortex ? 0.1 : -0.01), "never turns inside out"); // the others may lie flat
+
+    GPPiecesAt(effect, s, 0, &p);
+    double x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, area = 0;
+    int clear = 1;
+    for (int k = 0; k < p.faceCount; k++) {
+        double twice = 0;
+        int shade = p.vertices[p.faces[k][0]].from.y > 1;
+        for (int q = 0; q < 4; q++) {
+            GPVertex a = p.vertices[p.faces[k][q]], b = p.vertices[p.faces[k][(q + 1) % 4]];
+            twice += a.to.x * b.to.y - b.to.x * a.to.y;
+            if (shade) clear &= a.from.x < GP_SHADE_EDGE + 1e-9;
+            x0 = fmin(x0, a.to.x); x1 = fmax(x1, a.to.x); y0 = fmin(y0, a.to.y); y1 = fmax(y1, a.to.y);
+        }
+        if (!shade) area += fabs(twice) / 2;
+    }
+    CHECK(clear && fabs(x0 - c.x) < 0.01 && fabs(y0 - c.y) < 0.01 && fabs(x1 - c.x - c.w) < 0.01 && fabs(y1 - c.y - c.h) < 0.01 &&
+          fabs(area - c.w * c.h) < 1, "starts exactly as the card");
+
+    GPPiecesAt(effect, s, 1, &p);
+    int hidden = effect != GPInk || GPDripsAt(s, 1, drips) == 0;
+    for (int k = 0; k < p.vertexCount; k++) {
+        GPPoint to = p.vertices[k].to;
+        hidden &= to.x > island.x && to.x < island.x + island.w && to.y > island.y && to.y < island.y + island.h;
+    }
+    CHECK(hidden, "ends hidden behind the island");
+    if (effect == GPInk) { // the card may only vanish once it is all black
+        int covered = 1, n = GPDripsAt(s, 0.55, drips);
+        for (int i = 0; i <= 40; i++) for (int j = 0; j <= 80; j++) {
+            double x = c.x + c.w * (0.03 + 0.94 * i / 40), y = fmax(c.y, island.y + island.h) + 0.0;
+            y += (c.y + c.h * 0.97 - y) * j / 80;
+            int under = 0;
+            for (int k = 0; k < n; k++) under |= fabs(x - drips[k].x) <= drips[k].r && y >= drips[k].shoulder && y <= drips[k].y - drips[k].r;
+            for (int k = 0; k < n; k++) under |= hypot(x - drips[k].x, y - drips[k].y + drips[k].r) <= drips[k].r;
+            covered &= under;
+        }
+        CHECK(covered, "covers the card before it vanishes");
+    }
+}
+
 static void picture(double u, double v, double *rgb) { // stripes and a ring show how it bends
     int check = ((int)(u * 6) + (int)(v * 13)) & 1;
     double r = hypot(u - 0.5, (v - 0.4) * 2.16), ring = r > 0.28 && r < 0.36;
@@ -134,7 +228,10 @@ int main(int argc, char **argv) {
         {"iPad, landscape card", 1194, 834, {{100, 300, 420, 293}, {537, 8, 120, 32}, 14}},
         {"small grid card", 1024, 768, {{800, 500, 90, 120}, {452, 8, 120, 32}, 8}},
     };
-    for (size_t i = 0; i < sizeof phones / sizeof *phones; i++) test(&phones[i]);
+    for (size_t i = 0; i < sizeof phones / sizeof *phones; i++) {
+        test(&phones[i]);
+        for (int e = GPLiquid + 1; e < GP_EFFECTS; e++) testEffect(&phones[i], (GPEffect)e);
+    }
     if (argc > 1) draw(&phones[argc > 2 ? atoi(argv[2]) : 0], argv[1]);
     return failed;
 }

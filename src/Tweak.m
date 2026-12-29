@@ -68,6 +68,13 @@ static void prepareForReuse(Container *self, SEL _cmd) {
     origReuse(self, _cmd);
 }
 
+// On the way to the island all of a card shows, also what the one in front covered. Leaving it out has to stop
+// long before the card is copied, since waiting for a new picture then can take seconds.
+static void (*origTrim)(Container *, SEL, BOOL);
+static void setTrimmed(Container *self, SEL _cmd, BOOL trimmed) {
+    origTrim(self, _cmd, trimmed && !GPPrefs.shared.enabled);
+}
+
 #pragma mark - Setup
 
 // Hooks a method only if it exists and takes exactly the arguments expected,
@@ -118,6 +125,9 @@ __attribute__((constructor)) static void start(void) {
         hook(switcher, @selector(viewWillLayoutSubviews), "v@:", willLayout, &origLayout);
         hook(switcher, @selector(layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:), "v@:@@", didBegin, &origBegin);
         hook(switcher, @selector(layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:), "v@:@@", didEnd, &origEnd);
+
+        if ([container instancesRespondToSelector:@selector(setClipsToUnobscuredMargin:)])
+            hook(container, @selector(setClipsToUnobscuredMargin:), "v@:B", setTrimmed, &origTrim);
 
         GPNote(CFSTR("hooks"), missing.count ? [missing componentsJoinedByString:@", "] : @"all found");
 

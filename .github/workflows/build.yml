@@ -25,7 +25,7 @@ jobs:
 
       - name: Test the shape
         run: |
-          cc -O2 -Wall -o shape_test swallow/tools/tests/shape_test.c swallow/src/GPShape.c -lm
+          cc -O2 -Wall -o shape_test swallow/tools/tests/shape_test.c swallow/src/GPShape.c swallow/src/GPEffect.c -lm
           ./shape_test
 
       - name: Install build tools

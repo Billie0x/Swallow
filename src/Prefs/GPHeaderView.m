@@ -1,12 +1,9 @@
 #import "GPHeaderView.h"
 #import <QuartzCore/QuartzCore.h>
-#import "../GPShape.h"
+#import "GPMini.h"
+#import "GPPlayer.h"
 
-UIColor *GPAccent(void) {
-    return [UIColor colorWithRed:0.56 green:0.42 blue:0.98 alpha:1];
-}
-
-static UIColor *rgb(double r, double g, double b) { return [UIColor colorWithRed:r green:g blue:b alpha:1]; }
+static UIColor *rgb(double r, double g, double b) { return [UIColor colorWithRed:r / 255 green:g / 255 blue:b / 255 alpha:1]; }
 
 static UILabel *makeLabel(NSString *text, UIFont *font, UIColor *color) {
     UILabel *l = [UILabel new];
@@ -17,153 +14,87 @@ static UILabel *makeLabel(NSString *text, UIFont *font, UIColor *color) {
     return l;
 }
 
-#pragma mark - The small phone
+static UIImage *resource(NSString *name) {
+    return [UIImage imageNamed:name inBundle:[NSBundle bundleForClass:GPHeaderView.class] compatibleWithTraitCollection:nil];
+}
 
-static const CGSize kPhone = {124, 188};
-static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
+#pragma mark - The live preview
 
-@interface GPDemo : UIControl
-- (void)play;
+static const CGSize kDemo = {190, 216};
+static const CGFloat kDemoScale = 0.8;
+
+@interface GPDemo : UIControl <UIGestureRecognizerDelegate>
 @end
 
 @implementation GPDemo {
-    CAGradientLayer *_app;
-    CAShapeLayer *_outline, *_island;
-    CADisplayLink *_link;
-    CFTimeInterval _last;
-    double _t, _goal, _wait; // where the app is, where it goes, and how long it stays away
-    double _lift;
-    BOOL _dragging;
+    GPMini *_mini;
 }
 
 - (instancetype)initWithFrame:(CGRect)frame {
     if (!(self = [super initWithFrame:frame])) return nil;
-    self.clipsToBounds = YES;
-    self.backgroundColor = [UIColor colorWithWhite:1 alpha:0.1];
-    self.layer.cornerRadius = 24;
-    self.layer.cornerCurve = kCACornerCurveContinuous;
-    self.layer.borderWidth = 1;
-    self.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.22].CGColor;
+    _mini = [[GPMini alloc] initWithSize:kDemo scale:kDemoScale middle:kDemo.width * 0.6 top:2
+        back:[UIColor colorWithWhite:0.91 alpha:1] picture:^{ return GPAppPicture(0); }];
+    [self addSubview:_mini];
+    for (int side = -1; side <= 1; side += 2) {
+        UIView *app = GPAppPicture(side < 0 ? 1 : 2);
+        app.frame = CGRectMake(GPMiniCard.origin.x + 2 + side * 93, GPMiniCard.origin.y + 5, GPMiniCard.size.width * 0.95, GPMiniCard.size.height * 0.95);
+        app.clipsToBounds = YES;
+        app.layer.cornerRadius = 10.5;
+        app.layer.cornerCurve = kCACornerCurveContinuous;
+        app.alpha = 0.82;
+        [_mini.behind addSubview:app];
+    }
+    CAGradientLayer *fade = [CAGradientLayer layer]; // the left app gives way to the title
+    fade.frame = self.bounds;
+    fade.startPoint = CGPointMake(0, 0.5);
+    fade.endPoint = CGPointMake(0.36, 0.5);
+    fade.colors = @[(id)UIColor.clearColor.CGColor, (id)UIColor.blackColor.CGColor];
+    self.layer.mask = fade;
 
-    _app = [CAGradientLayer layer];
-    _app.frame = CGRectMake(0, 0, kPhone.width, kPhone.height);
-    _app.colors = @[(id)UIColor.blackColor.CGColor, (id)rgb(0.45, 0.76, 1).CGColor, (id)rgb(1, 0.55, 0.78).CGColor];
-    _outline = [CAShapeLayer layer];
-    _app.mask = _outline;
-    [self.layer addSublayer:_app];
-    _island = [CAShapeLayer layer];
-    _island.fillColor = UIColor.blackColor.CGColor;
-    [self.layer addSublayer:_island];
-
-    [self addGestureRecognizer:[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(dragged:)]];
-    [self addTarget:self action:@selector(play) forControlEvents:UIControlEventTouchUpInside];
+    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(dragged:)];
+    pan.delegate = self;
+    [self addGestureRecognizer:pan];
+    [self addTarget:GPPlayer.shared action:@selector(play) forControlEvents:UIControlEventTouchUpInside];
     self.isAccessibilityElement = YES;
     self.accessibilityLabel = @"Preview";
     self.accessibilityTraits = UIAccessibilityTraitButton;
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(draw) name:GPMoved object:nil];
     [self draw];
     return self;
 }
 
-- (void)dragged:(UIPanGestureRecognizer *)pan {
-    double lift = MAX(-[pan translationInView:self].y, 0);
-    if (pan.state == UIGestureRecognizerStateBegan) {
-        if (_wait > 0 || _goal >= 1) return;
-        _dragging = YES;
-    }
-    if (!_dragging) return;
-    if (pan.state == UIGestureRecognizerStateChanged) {
-        _lift = MIN(lift, 60) * 0.6;
-        _goal = MIN(lift / 40, 1) * GP_HELD;
-    } else if (pan.state != UIGestureRecognizerStateBegan) {
-        _dragging = NO;
-        if (lift > 45 || [pan velocityInView:self].y < -250) _goal = 1;
-        else _goal = _lift = 0;
-    }
-    [self run];
-}
-
-- (void)play {
-    if (_dragging || _wait > 0 || _goal >= 1) return;
-    _goal = 1;
-    [self run];
-}
-
-- (void)run {
-    if (_link) return;
-    _last = CACurrentMediaTime();
-    _link = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick)];
-    [_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
-}
-
-- (void)didMoveToWindow { // the link keeps this view alive, so it has to end with the page
-    [super didMoveToWindow];
-    if (self.window) return;
-    [_link invalidate];
-    _link = nil;
-    _t = _goal = _wait = _lift = 0;
-    _dragging = NO;
-    [self draw];
-}
-
-- (void)tick {
-    CFTimeInterval now = CACurrentMediaTime();
-    double step = MIN(now - _last, 0.05);
-    _last = now;
-    if (_wait > 0) {
-        _wait -= step;
-        if (_wait <= 0) _goal = _lift = 0;
-    } else if (_goal >= 1) { // in, as fast as in the App Switcher
-        _t += step / 0.42;
-        if (_t >= 1) {
-            _t = 1;
-            _wait = 0.7;
-            [[[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleSoft] impactOccurred];
-        }
-    } else {
-        _t += (_goal - _t) * (1 - exp(-step * (_dragging ? 26 : 9)));
-        if (!_dragging && _t < 0.002) {
-            _t = 0;
-            [_link invalidate];
-            _link = nil;
-        }
-    }
-    [self draw];
-}
-
 - (void)draw {
-    GPSetup setup = kSetup;
-    setup.card.y -= _lift;
-    GPShape shape = GPShapeAt(&setup, _t);
-    GPPoint edge[GP_OUTLINE_POINTS];
-    GPOutline(&setup, &shape, edge);
-    CGMutablePathRef path = CGPathCreateMutable();
-    CGPathMoveToPoint(path, NULL, edge[0].x, edge[0].y);
-    for (int i = 1; i < GP_OUTLINE_POINTS; i++) CGPathAddLineToPoint(path, NULL, edge[i].x, edge[i].y);
-    CGPathCloseSubpath(path);
+    [_mini show:GPPlayer.shared.t of:GPPlayer.shared.effect];
+}
 
-    double full = _t > 0.25 && _t < 1 ? 1 : 0;
-    CGRect at = CGRectInset(CGRectMake(kSetup.island.x, kSetup.island.y, kSetup.island.w, kSetup.island.h), -2 * full, -0.5 * full);
-    [CATransaction begin];
-    [CATransaction setDisableActions:YES];
-    _outline.path = path;
-    // Black where it touches the island
-    double stop = shape.top / kPhone.height, dark = shape.darkTop;
-    _app.locations = @[@(stop), @(stop + 0.02 + 0.28 * dark), @1];
-    _app.colors = @[(id)rgb(0.45 * (1 - dark), 0.76 * (1 - dark), 1 - dark).CGColor, _app.colors[1], _app.colors[2]];
-    CGPathRef pill = CGPathCreateWithRoundedRect(at, at.size.height / 2, at.size.height / 2, NULL);
-    _island.path = pill;
-    [CATransaction commit];
-    CGPathRelease(pill);
-    CGPathRelease(path);
+// Dragging the card up shouldn't scroll the page. Dragging down does.
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)recognizer {
+    if (![recognizer isKindOfClass:UIPanGestureRecognizer.class]) return [super gestureRecognizerShouldBegin:recognizer];
+    CGPoint v = [(UIPanGestureRecognizer *)recognizer velocityInView:self];
+    return v.y < 0 && fabs(v.y) > fabs(v.x);
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)mine shouldBeRequiredToFailByGestureRecognizer:(UIGestureRecognizer *)other {
+    return [other.view isKindOfClass:UIScrollView.class];
+}
+
+- (void)dragged:(UIPanGestureRecognizer *)pan {
+    GPPlayer *player = GPPlayer.shared;
+    switch (pan.state) {
+        case UIGestureRecognizerStateBegan: [player grab]; break;
+        case UIGestureRecognizerStateChanged: [player drag:-[pan translationInView:self].y / 120]; break;
+        default: [player letGo]; break;
+    }
 }
 
 @end
 
-#pragma mark - The header
+#pragma mark - The banner
 
 @implementation GPHeaderView {
     UIView *_card;
     CAGradientLayer *_background;
+    UIImageView *_logo;
     UILabel *_title, *_subtitle, *_version;
     GPDemo *_demo;
 }
@@ -177,26 +108,28 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     [self addSubview:_card];
 
     _background = [CAGradientLayer layer];
-    _background.colors = @[(id)rgb(0.36, 0.32, 0.93).CGColor, (id)rgb(0.48, 0.17, 0.55).CGColor, (id)rgb(0.08, 0.05, 0.16).CGColor];
+    _background.colors = @[(id)rgb(53, 87, 184).CGColor, (id)rgb(21, 36, 84).CGColor, (id)rgb(4, 6, 15).CGColor];
+    _background.locations = @[@0, @0.52, @1];
     _background.startPoint = CGPointZero;
     _background.endPoint = CGPointMake(1, 1);
     [_card.layer addSublayer:_background];
 
     NSBundle *bundle = [NSBundle bundleForClass:self.class];
+    _logo = [[UIImageView alloc] initWithImage:resource(@"logo")];
     UIFont *heavy = [UIFont systemFontOfSize:34 weight:UIFontWeightHeavy];
     UIFontDescriptor *rounded = [heavy.fontDescriptor fontDescriptorWithDesign:UIFontDescriptorSystemDesignRounded];
     _title = makeLabel([bundle objectForInfoDictionaryKey:@"CFBundleDisplayName"], rounded ? [UIFont fontWithDescriptor:rounded size:34] : heavy, UIColor.whiteColor);
     _title.numberOfLines = 1;
     _title.adjustsFontSizeToFitWidth = YES;
-    _subtitle = makeLabel(@"Feed your apps\nto the island.", [UIFont systemFontOfSize:15 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.75]);
+    _subtitle = makeLabel(@"Swipe it up.\nWatch it go.", [UIFont systemFontOfSize:15 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.75]);
     _version = makeLabel([@"Version " stringByAppendingString:[bundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?"],
         [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold], UIColor.whiteColor);
     _version.textAlignment = NSTextAlignmentCenter;
     _version.backgroundColor = [UIColor colorWithWhite:1 alpha:0.16];
-    _version.layer.cornerRadius = 12;
+    _version.layer.cornerRadius = 11;
     _version.clipsToBounds = YES;
-    _demo = [[GPDemo alloc] initWithFrame:(CGRect){CGPointZero, kPhone}];
-    for (UIView *v in @[_title, _subtitle, _version, _demo]) [_card addSubview:v];
+    _demo = [[GPDemo alloc] initWithFrame:(CGRect){CGPointZero, kDemo}];
+    for (UIView *v in @[_demo, _logo, _title, _subtitle, _version]) [_card addSubview:v];
     return self;
 }
 
@@ -208,27 +141,28 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     [CATransaction setDisableActions:YES];
     _background.frame = _card.bounds;
     [CATransaction commit];
-    CGFloat textWidth = size.width - 22 - kPhone.width - 32;
-    _title.frame = CGRectMake(22, 48, textWidth, 42);
-    _subtitle.frame = CGRectMake(22, 92, textWidth, 40);
-    _version.frame = CGRectMake(22, 148, 104, 24);
-    _demo.frame = (CGRect){{size.width - kPhone.width - 18, (size.height - kPhone.height) / 2}, kPhone};
+    CGFloat textWidth = MIN(size.width - kDemo.width * 0.72 - 22, 200);
+    _logo.frame = CGRectMake(22, 20, 56, 56);
+    _title.frame = CGRectMake(22, 82, textWidth, 42);
+    _subtitle.frame = CGRectMake(22, 122, textWidth, 38);
+    _version.frame = CGRectMake(22, 172, 98, 22);
+    _demo.frame = CGRectMake(size.width - kDemo.width, 0, kDemo.width, kDemo.height);
 }
 
-- (void)play {
-    [_demo play];
+- (void)didMoveToWindow { // the player keeps itself alive, so it has to end with the page
+    [super didMoveToWindow];
+    if (self.window) [GPPlayer.shared start];
+    else [GPPlayer.shared stop];
 }
 
 @end
-
 #pragma mark - The credit
 
 @implementation GPCreditView
 
 - (instancetype)initWithFrame:(CGRect)frame {
     if (!(self = [super initWithFrame:frame])) return nil;
-    UIImageView *avatar = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"avatar"
-        inBundle:[NSBundle bundleForClass:self.class] compatibleWithTraitCollection:nil]];
+    UIImageView *avatar = [[UIImageView alloc] initWithImage:resource(@"avatar")];
     avatar.contentMode = UIViewContentModeScaleAspectFill;
     avatar.clipsToBounds = YES;
     avatar.layer.cornerRadius = 24;

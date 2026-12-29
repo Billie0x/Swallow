@@ -1,11 +1,11 @@
-The first release.
+### New
 
-### What it does
+- **Six animations**: Liquid, Vortex, Noodles, Pixels, Ink and Fold. Bring them back plays the same one in reverse.
+- **Surprise Me**: a different animation each time.
+- **New settings page**: a banner with a live App Switcher that plays the chosen animation. Drag its card up to try it by hand.
+- **New icon and colors**.
 
-- **Swallowed by the island**: swipe an app up in the App Switcher and it stretches, sticks to the Dynamic Island and gets sucked in. On other iPhones it goes into the notch or the top edge.
-- **Pinch to close all**: pinch the cards together with two fingers and let go. Spread your fingers to cancel.
-- **Bring them back**: for five seconds after closing all, one tap returns every app as it was, also from the Home Screen.
-- **Keep the Playing App**: closing all leaves the app that is playing audio.
+Your settings are kept when you update.
 
 ### Which file?
 

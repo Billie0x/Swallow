@@ -6,7 +6,7 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = Swallow
 
-Swallow_FILES = src/Tweak.m src/GPSwitcher.m src/GPStage.m src/GPPill.m src/GPPrefs.m src/GPShape.c
+Swallow_FILES = src/Tweak.m src/GPSwitcher.m src/GPStage.m src/GPPill.m src/GPFigure.m src/GPPrefs.m src/GPShape.c src/GPEffect.c
 Swallow_CFLAGS = -fobjc-arc
 Swallow_FRAMEWORKS = UIKit QuartzCore
 

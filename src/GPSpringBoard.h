@@ -15,6 +15,7 @@
 - (UIView *)_pageView;
 - (BOOL)isDeceleratingTowardsKillZone;
 - (CGPoint)_contentOffsetAtRest;
+- (void)setClipsToUnobscuredMargin:(BOOL)clips; // leaves out what the card in front covers; not on every iOS
 @end
 
 @interface SBFluidSwitcherViewController : UIViewController

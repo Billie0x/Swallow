@@ -1,23 +1,9 @@
 #import "GPStage.h"
 #import <QuartzCore/QuartzCore.h>
+#import "GPFigure.h"
 #import "GPPrefs.h"
-#import "GPShape.h"
 
-// Private parts of QuartzCore, the same from iOS 15 to 26.
-typedef struct { CGFloat x, y, z; } GPPoint3D;
-typedef struct { CGPoint from; GPPoint3D to; } GPMeshVertex;
-typedef struct { unsigned int indices[4]; float w[4]; } GPMeshFace;
-
-@interface CAMeshTransform : NSObject
-+ (instancetype)meshTransformWithVertexCount:(NSUInteger)vertexCount vertices:(const GPMeshVertex *)vertices
-    faceCount:(NSUInteger)faceCount faces:(const GPMeshFace *)faces depthNormalization:(NSString *)normalization;
-@end
-
-@interface CALayer (GPPrivate)
-@property (copy) CAMeshTransform *meshTransform;
-@end
-
-static const CFTimeInterval kSwallowTime = 0.32, kPourTime = 0.42, kStagger = 0.075, kPhoneGap = 0.09;
+static const CFTimeInterval kStagger = 0.075, kPhoneGap = 0.09;
 
 static CGFloat displayCorner(void) {
     static CGFloat corner;
@@ -90,7 +76,7 @@ static CGRect island(CGSize screen) {
 
 #pragma mark - One card
 
-@interface GPDrop : UIView
+@interface GPDrop : GPFigure
 @property (nonatomic) CFTimeInterval start, duration;
 @property (nonatomic) BOOL reversed, thumped, finished;
 @property (nonatomic) BOOL held, relaxing; // in the hand; on the way back to a plain card
@@ -99,95 +85,22 @@ static CGRect island(CGSize screen) {
 @end
 
 @implementation GPDrop {
-    UIView *_warped;
-    CAShapeLayer *_outline;
-    CAGradientLayer *_shade;
     GPCard *_source;
-    CGRect _card;
-    GPSetup _setup;
 }
 
-- (instancetype)initWithCard:(GPCard *)card island:(CGRect)island bounds:(CGRect)bounds {
-    if (!(self = [super initWithFrame:bounds])) return nil;
-    _source = card;
-    CGRect f = _card = card.frame;
+- (instancetype)initWithCard:(GPCard *)card island:(CGRect)island bounds:(CGRect)bounds effect:(GPEffect)effect {
+    CGRect f = card.frame;
     CGFloat corner = MAX(displayCorner(), 24) * MIN(f.size.width / MIN(bounds.size.width, bounds.size.height), 1);
-    _setup = (GPSetup){{f.origin.x, f.origin.y, f.size.width, f.size.height},
-                       {island.origin.x, island.origin.y, island.size.width, island.size.height}, corner};
-
-    _warped = [[UIView alloc] initWithFrame:f];
-    card.picture.frame = _warped.bounds;
-    [_warped addSubview:card.picture];
-    [self addSubview:_warped];
-
-    _shade = [CAGradientLayer layer];
-    _shade.locations = @[@0, @0.35, @1];
-    [self.layer addSublayer:_shade];
-
-    _outline = [CAShapeLayer layer];
-    self.layer.mask = _outline;
+    self = [super initWithPicture:card.picture back:[UIColor colorWithWhite:0.93 alpha:1] card:f island:island corner:corner effect:effect bounds:bounds];
+    if (self) _source = card;
     return self;
 }
 
 - (void)follow {
-    CGRect f = _source.liveFrame;
-    _setup.card = (GPRect){f.origin.x, f.origin.y, f.size.width, f.size.height};
-}
-
-- (void)show:(double)t {
-    GPShape shape = GPShapeAt(&_setup, t);
-
-    GPPoint edge[GP_OUTLINE_POINTS];
-    GPOutline(&_setup, &shape, edge);
-    CGMutablePathRef path = CGPathCreateMutable();
-    CGPathMoveToPoint(path, NULL, edge[0].x, edge[0].y);
-    for (int i = 1; i < GP_OUTLINE_POINTS; i++) CGPathAddLineToPoint(path, NULL, edge[i].x, edge[i].y);
-    CGPathCloseSubpath(path);
-    _outline.path = path;
-    CGPathRelease(path);
-
-    [self bend:&shape];
-
-    _shade.frame = CGRectMake(0, shape.top, self.bounds.size.width, shape.bottom - shape.top);
-    double middle = shape.darkBottom + (shape.darkTop - shape.darkBottom) * 0.25;
-    _shade.colors = @[(id)[UIColor colorWithWhite:0 alpha:shape.darkTop].CGColor,
-                      (id)[UIColor colorWithWhite:0 alpha:middle].CGColor,
-                      (id)[UIColor colorWithWhite:0 alpha:shape.darkBottom].CGColor];
-}
-
-- (void)bend:(const GPShape *)shape {
-    static Class mesh;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        mesh = NSClassFromString(@"CAMeshTransform");
-        if (![mesh respondsToSelector:@selector(meshTransformWithVertexCount:vertices:faceCount:faces:depthNormalization:)] ||
-            ![CALayer instancesRespondToSelector:@selector(setMeshTransform:)]) mesh = nil;
-    });
-    if (!mesh) { // without it the picture only gets smaller, and the outline still bends
-        _warped.frame = CGRectMake(shape->bodyX - shape->body, shape->top, shape->body * 2, shape->bottom - shape->top);
-        _warped.subviews.firstObject.frame = _warped.bounds;
-        return;
-    }
-
-    enum { kVertices = (GP_ROWS + 1) * (GP_COLS + 1), kFaces = GP_ROWS * GP_COLS };
-    GPPoint grid[kVertices];
-    GPGrid(shape, grid);
-    GPMeshVertex vertices[kVertices];
-    for (int i = 0; i < kVertices; i++) {
-        vertices[i].from = CGPointMake((CGFloat)(i % (GP_COLS + 1)) / GP_COLS, (CGFloat)(i / (GP_COLS + 1)) / GP_ROWS);
-        vertices[i].to = (GPPoint3D){(grid[i].x - _card.origin.x) / _card.size.width, (grid[i].y - _card.origin.y) / _card.size.height, 0};
-    }
-    GPMeshFace faces[kFaces];
-    for (int i = 0; i < kFaces; i++) {
-        unsigned int a = (unsigned int)(i / GP_COLS * (GP_COLS + 1) + i % GP_COLS), below = a + GP_COLS + 1;
-        faces[i] = (GPMeshFace){{a, a + 1, below + 1, below}, {0, 0, 0, 0}};
-    }
-    _warped.layer.meshTransform = [mesh meshTransformWithVertexCount:kVertices vertices:vertices
-        faceCount:kFaces faces:faces depthNormalization:@"none"];
+    self.card = _source.liveFrame;
 }
 
 @end
-
 #pragma mark - The stage
 
 @interface GPWindow : UIWindow
@@ -208,6 +121,7 @@ static CGRect island(CGSize screen) {
     double _bulge, _bulgeSpeed; // a spring: 0 = the island at rest, 1 = mouth full
     double _shown;              // of the drop on phones without an island
     void (^_back)(void);
+    GPEffect _effect; // of the cards that went last, which is also how they come back
 }
 
 + (instancetype)shared {
@@ -220,6 +134,13 @@ static CGRect island(CGSize screen) {
 - (instancetype)init {
     if ((self = [super init])) _drops = [NSMutableArray new];
     return self;
+}
+
+// Before cards start moving
+- (void)chooseEffect {
+    GPPrefs *prefs = GPPrefs.shared;
+    if (prefs.surprise) _effect = (GPEffect)((_effect + 1 + arc4random_uniform(GP_EFFECTS - 1)) % GP_EFFECTS); // never the same twice
+    else _effect = (GPEffect)prefs.animation;
 }
 
 - (void)openInScene:(UIWindowScene *)scene {
@@ -248,7 +169,7 @@ static CGRect island(CGSize screen) {
 - (NSArray<GPDrop *> *)add:(NSArray<GPCard *> *)cards below:(GPDrop *)above {
     NSMutableArray *added = [NSMutableArray new];
     for (GPCard *card in cards) {
-        GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds];
+        GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds effect:_effect];
         if (above) [_window insertSubview:drop belowSubview:above];
         else [_window addSubview:drop];
         above = drop;
@@ -266,7 +187,7 @@ static CGRect island(CGSize screen) {
     double speed = GPPrefs.shared.speed;
     CFTimeInterval start = CACurrentMediaTime();
     for (GPDrop *drop in drops) {
-        drop.duration = kSwallowTime / speed;
+        drop.duration = GPDuration(drop.effect) / speed;
         drop.start = start - drop.pull * drop.duration;
         start += kStagger / speed;
     }
@@ -276,6 +197,7 @@ static CGRect island(CGSize screen) {
 
 - (void)swallow:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene done:(void (^)(void))done {
     if (cards.count) [self openInScene:scene];
+    if (!self.held.count) [self chooseEffect];
     [self send:[self add:cards below:nil] done:done];
 }
 
@@ -288,7 +210,7 @@ static CGRect island(CGSize screen) {
     [drops enumerateObjectsWithOptions:NSEnumerationReverse usingBlock:^(GPDrop *drop, NSUInteger i, BOOL *stop) {
         drop.reversed = YES;
         drop.start = start + (drops.count - 1 - i) * kStagger / speed; // the front one lands last, on top
-        drop.duration = kPourTime / speed;
+        drop.duration = GPDuration(drop.effect) * 1.3 / speed;
         drop.done = ^{ landed(i); };
     }];
     [self draw:CACurrentMediaTime()];
@@ -305,6 +227,7 @@ static CGRect island(CGSize screen) {
 - (void)hold:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene {
     [self dropHeld];
     [self openInScene:scene];
+    [self chooseEffect];
     for (GPDrop *drop in [self add:cards below:nil]) drop.held = YES;
     [self draw:CACurrentMediaTime()];
 }
@@ -338,6 +261,7 @@ static CGRect island(CGSize screen) {
     _back = nil;
     for (GPDrop *drop in held) drop.held = drop.relaxing = drop.thumped = NO;
     if (held.count || others.count) [self openInScene:scene];
+    if (!held.count) [self chooseEffect];
     [self send:[held arrayByAddingObjectsFromArray:[self add:others below:held.lastObject]] done:done];
 }
 
@@ -397,8 +321,9 @@ static CGRect island(CGSize screen) {
             t = drop.reversed ? (1 - t) * (1 - t * 0.35) : MAX(t, drop.pull); // slower as it lands; goes on from the hand
         }
         [drop show:t];
-        full |= t > 0.25 && !drop.finished;
-        if (!drop.thumped && (drop.reversed ? t < 0.7 : t > 0.28)) {
+        double arrival = GPArrival(drop.effect);
+        full |= t > arrival && !drop.finished;
+        if (!drop.thumped && (drop.reversed ? t < MAX(arrival, 0.7) : t > arrival + 0.03)) {
             drop.thumped = YES;
             [self thump];
         }

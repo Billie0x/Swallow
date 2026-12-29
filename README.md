@@ -3,31 +3,45 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Billie0x/Swallow/releases"><img src="https://img.shields.io/github/v/release/Billie0x/Swallow?include_prereleases&label=download&color=e0609a" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/iOS-15%20to%2026-6a5cff" alt="Made for iOS 15 to 26">
-  <img src="https://img.shields.io/badge/jailbreak-rootless%20%7C%20roothide-7a2b8c" alt="Rootless and roothide">
+  <a href="https://github.com/Billie0x/Swallow/releases"><img src="https://img.shields.io/github/v/release/Billie0x/Swallow?include_prereleases&label=download&color=4c7dff" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/iOS-15%20to%2026-3557b8" alt="Made for iOS 15 to 26">
+  <img src="https://img.shields.io/badge/jailbreak-rootless%20%7C%20roothide-152454" alt="Rootless and roothide">
 </p>
 
 <p align="center">
   <b>Swallow feeds your apps to the Dynamic Island.</b><br>
-  Swipe one away and it stretches, sticks and gets sucked in. Pinch, and they all go.
+  Swipe one away and it melts, twists, crumbles or folds its way in. Pinch, and they all go.
 </p>
 
 <p align="center">
   <a href="https://github.com/Billie0x/Swallow/releases"><b>⬇️ Download Swallow</b></a>
 </p>
 
+## Six animations
+
+<p align="center">
+  <img src="docs/animations.svg" alt="Liquid, Vortex, Noodles, Pixels, Ink and Fold" width="100%">
+</p>
+
+Pick one in Settings, or turn on **Surprise Me** for a different one each time. Bring them back plays it in reverse.
+
 ## What it does
 
 | | |
 |---|---|
-| 🏝️ **Swallowed, not swiped** | Swipe an app up in the App Switcher and it pinches, turns liquid and drains into the island. |
-| 💧 **Connected while you drag** | The card stretches and sticks to the island while your finger still holds it. Pull back down and it springs free. |
+| 🏝️ **Swallowed, not swiped** | Swipe an app up in the App Switcher and the island pulls it in, with the animation you picked. |
+| 💧 **Connected while you drag** | The card reaches for the island while your finger still holds it. Pull back down and it springs free. |
 | 🤏 **Pinch to close all** | Pinch the cards together with two fingers and they all lean in. Let go to close them, or spread your fingers to cancel. |
 | ↩️ **Bring them back** | For five seconds after closing all, one tap pours every card back out, just as it was. It waits for you on the Home Screen too. |
 | 🎵 **Keeps the music** | Closing all leaves the app that is playing audio. |
 | ✋ **One-finger way** | Turn on Hold a Card Up: drag a card up, keep still, and let go to close all. |
-| ⚙️ **Your way** | Slow, normal or fast, with or without haptics. Every part has its own switch in Settings. |
+| ⚙️ **Your way** | Slow, normal or fast, with or without haptics. The settings page plays every animation live, and every part has its own switch. |
+
+<p align="center">
+  <img src="docs/settings-light.png" width="300" alt="Swallow's settings page, with a live preview in the banner">
+  &nbsp;&nbsp;
+  <img src="docs/settings-dark.png" width="300" alt="The same page in dark mode">
+</p>
 
 **No Dynamic Island?** The cards go into the notch. On iPhones with a Home button and on iPad, a small drop comes out of the top edge for them.
 
@@ -66,11 +80,12 @@ Packages built on Linux or Windows only work on A11 and older iPhones (iPhone X 
 |---|---|
 | `src/Tweak.m` | The hooks |
 | `src/GPSwitcher.m` | Dragging, pinching, closing all and bringing back |
-| `src/GPStage.m` | Draws the liquid cards, in a window above the App Switcher |
-| `src/GPShape.c` | The liquid shape, tested by `tools/tests/shape_test.c` |
-| `src/Prefs/` | The settings page. Its preview uses the same shape |
+| `src/GPStage.m` | Runs the animations, in a window above the App Switcher |
+| `src/GPFigure.m` | Draws one card |
+| `src/GPShape.c`, `src/GPEffect.c` | The shapes of Liquid and of the other five, tested by `tools/tests/shape_test.c` |
+| `src/Prefs/` | The settings page. Its preview uses the same shapes |
 | `tools/tests/sim/` | Tries Swallow in the App Switcher of simulated iPhones |
-| `tools/make_hero.py` | Draws the moving picture above |
+| `tools/make_hero.py` | Draws the moving pictures above |
 
 </details>
 

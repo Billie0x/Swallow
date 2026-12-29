@@ -5,8 +5,12 @@ cd "$(dirname "$0")/../../.."
 OUT="${OUT:-/tmp/swallow-sim}"; mkdir -p "$OUT"
 xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -include tools/tests/sim/log.h \
   -Itools/tests/sim -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -Wno-objc-method-access -Wno-undeclared-selector \
-  -o "$OUT/swallow.dylib" src/*.m tools/tests/sim/harness.m -x c src/GPShape.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
-codesign -f -s - "$OUT/swallow.dylib"
+  -o "$OUT/swallow.dylib" src/*.m tools/tests/sim/harness.m -x c src/GPShape.c src/GPEffect.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
+P="$OUT/SwallowPrefs.bundle"; mkdir -p "$P"; python3 tools/make_plists.py; cp src/Prefs/Resources/* "$P/"
+xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -Itools/tests/sim -undefined dynamic_lookup \
+  -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -o "$P/SwallowPrefs" src/Prefs/*.m -x c src/Prefs/*.c \
+  2>> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
+codesign -f -s - "$OUT/swallow.dylib" "$P/SwallowPrefs"
 W=$(mktemp -d)
 command -v xcodegen > /dev/null || brew install -q xcodegen > /dev/null
 (cd tools/tests/sim && xcodegen -q)
@@ -27,19 +31,22 @@ for id in $ids; do
   sim() { xcrun simctl spawn "$dev" "$@"; }
   say() { sim notifyutil -p "com.swallow.test.$1"; }
   sim launchctl setenv SWALLOW_LOG "$D/log.txt"
+  sim launchctl setenv SWALLOW_PREFS "$P/SwallowPrefs"
   sim launchctl setenv DYLD_INSERT_LIBRARIES "$OUT/swallow.dylib"
   sim launchctl stop com.apple.SpringBoard; sleep 15
   sim launchctl unsetenv DYLD_INSERT_LIBRARIES
   say methods
-  xcrun simctl io "$dev" recordVideo --codec=h264 -f "$D/video.mp4" > /dev/null 2>&1 & rec=$!
   wait "$build"
+  xcrun simctl io "$dev" recordVideo --codec=h264 -f "$W/video.mp4" > /dev/null 2>&1 & rec=$!
   TEST_RUNNER_PICTURES="$D" xcodebuild test-without-building -project tools/tests/sim/Touches.xcodeproj -scheme Touches \
     -derivedDataPath "$W" -destination "id=$dev" > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
   sleep 1; kill -INT $rec; wait $rec
+  ls -l "$W/video.mp4"
+  avconvert --preset Preset960x540 --source "$W/video.mp4" --output "$D/video.mp4" --replace > /dev/null; ls -l "$D/video.mp4"
   sips -Z 900 "$D"/*.jpg > /dev/null
   cp ~/Library/Logs/DiagnosticReports/SpringBoard* "$D/" 2>/dev/null
   xcrun simctl shutdown "$dev"; xcrun simctl delete "$dev"
   cat "$D/log.txt" | grep -v -- '-\['
 done
-rm -rf "$OUT"/swallow.dylib*
+rm -rf "$OUT"/swallow.dylib* "$P"
 exit 0

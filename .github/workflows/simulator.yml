@@ -13,9 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: # one has iOS 26, the other 18
-          - {pick: 0, os: macos-latest}
-          - {pick: 1, os: macos-15}
+        include: # iOS 26 on two kinds of Mac, since one is often taken, and iOS 18
+          - {pick: 0, os: macos-latest, name: 0}
+          - {pick: 1, os: macos-15, name: 1}
+          - {pick: 0, os: macos-15, name: 2}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -26,6 +27,7 @@ jobs:
         if: always()
         run: |
           cd "$RUNNER_TEMP/sim"
-          git init -q -b sim-results-${{ matrix.pick }} && git add -A
+          find . -type f -size +90M -print -delete # GitHub takes nothing over 100 MB
+          git init -q -b sim-results-${{ matrix.name }} && git add -A
           git -c user.name=Swallow -c user.email=actions@users.noreply.github.com commit -q -m "Results of $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" sim-results-${{ matrix.pick }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" sim-results-${{ matrix.name }}
