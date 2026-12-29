@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Swipe an app up in the App Switcher and the island swallows it. Without a Dynamic Island, the notch or the top edge does.</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enabled</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Close all</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>button</string>
+			<key>label</key>
+			<string>Close All Button</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Drag any card up a little and keep still. When it says “Let go to close all”, let go. Pull back down to cancel.</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>hold</string>
+			<key>label</key>
+			<string>Hold a Card Up</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Shows “Bring them back” for five seconds. The cards return to the App Switcher; the apps start fresh when you open them.</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>undo</string>
+			<key>label</key>
+			<string>Bring Them Back</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Closing all leaves the app that is playing music or a podcast.</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>keepPlaying</string>
+			<key>label</key>
+			<string>Keep the Playing App</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Speed</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSegmentCell</string>
+			<key>default</key>
+			<real>1.0</real>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>speed</string>
+			<key>validTitles</key>
+			<array>
+				<string>Slow</string>
+				<string>Normal</string>
+				<string>Fast</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<real>0.5</real>
+				<real>1.0</real>
+				<real>1.5</real>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Swallow 1.0.0</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>haptics</string>
+			<key>label</key>
+			<string>Haptics</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>Swallow</string>
+</dict>
+</plist>

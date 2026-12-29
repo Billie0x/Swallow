@@ -1,0 +1,59 @@
+"""Writes the settings page and the other property lists. The version comes from the control file."""
+import plistlib
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parent.parent
+version = re.search(r"^Version: (.+)$", (root / "control").read_text(), re.M).group(1)
+
+
+def group(label=None, footer=None):
+    row = {"cell": "PSGroupCell"}
+    if label:
+        row["label"] = label
+    if footer:
+        row["footerText"] = footer
+    return row
+
+
+def switch(key, label):  # defaults must match src/GPPrefs.m
+    return {"cell": "PSSwitchCell", "key": key, "label": label, "default": True,
+            "defaults": "com.swallow.tweak", "PostNotification": "com.swallow.tweak/changed"}
+
+
+items = [
+    group(footer="Swipe an app up in the App Switcher and the island swallows it. "
+                 "Without a Dynamic Island, the notch or the top edge does."),
+    switch("enabled", "Enabled"),
+    group("Close all"),
+    switch("button", "Close All Button"),
+    group(footer="Drag any card up a little and keep still. When it says “Let go to close all”, let go. "
+                 "Pull back down to cancel."),
+    switch("hold", "Hold a Card Up"),
+    group(footer="Shows “Bring them back” for five seconds. The cards return to the App Switcher; "
+                 "the apps start fresh when you open them."),
+    switch("undo", "Bring Them Back"),
+    group(footer="Closing all leaves the app that is playing music or a podcast."),
+    switch("keepPlaying", "Keep the Playing App"),
+    group("Speed"),
+    {"cell": "PSSegmentCell", "key": "speed", "default": 1.0, "defaults": "com.swallow.tweak",
+     "PostNotification": "com.swallow.tweak/changed", "validValues": [0.5, 1.0, 1.5], "validTitles": ["Slow", "Normal", "Fast"]},
+    group(footer=f"Swallow {version}"),
+    switch("haptics", "Haptics"),
+]
+
+
+def write(path, value):
+    path = root / path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(plistlib.dumps(value))
+
+
+write("Prefs/Resources/Root.plist", {"title": "Swallow", "items": items})
+write("Prefs/Resources/Info.plist", {
+    "CFBundleDevelopmentRegion": "en", "CFBundleExecutable": "SwallowPrefs", "CFBundleIdentifier": "com.swallow.tweak.prefs",
+    "CFBundleInfoDictionaryVersion": "6.0", "CFBundlePackageType": "BNDL", "CFBundleShortVersionString": version,
+    "CFBundleVersion": "1", "NSPrincipalClass": "GPRootListController"})
+write("layout/Library/PreferenceLoader/Preferences/Swallow.plist", {"entry": {
+    "bundle": "SwallowPrefs", "cell": "PSLinkCell", "detail": "GPRootListController", "icon": "icon.png",
+    "isController": True, "label": "Swallow"}})

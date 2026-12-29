@@ -1,0 +1,62 @@
+# Builds the real packages on a Mac. Only a Mac can build for A12 and newer iPhones.
+# Start it with "Run workflow" on the Actions page, then download the packages from the finished run.
+name: Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      THEOS: ${{ github.workspace }}/theos
+      THEOS_COMMIT: 038e89b
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: swallow
+
+      - name: Test the shape
+        run: |
+          cc -O2 -Wall -o shape_test swallow/tests/shape_test.c swallow/src/GPShape.c -lm
+          ./shape_test
+
+      - name: Install build tools
+        run: brew install ldid-procursus dpkg make
+
+      - name: Get Theos (roothide's version builds both kinds)
+        run: |
+          git clone https://github.com/roothide/theos.git "$THEOS"
+          git -C "$THEOS" checkout "$THEOS_COMMIT"
+          git -C "$THEOS" submodule update --init --recursive --depth 1
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git sdks
+          git -C sdks sparse-checkout set iPhoneOS16.5.sdk
+          mv sdks/iPhoneOS16.5.sdk "$THEOS/sdks/"
+
+      - name: Build
+        run: |
+          python3 swallow/tools/make_plists.py
+          for scheme in rootless roothide; do
+            cp -R swallow "build-$scheme"
+            gmake -C "build-$scheme" package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME="$scheme"
+          done
+
+      - name: Check both are safe on A12 and newer
+        run: |
+          version="$(sed -n 's/^Version: //p' swallow/control)"
+          for scheme in rootless roothide; do
+            dpkg-deb -x "build-$scheme"/packages/*.deb "unpacked-$scheme"
+            python3 swallow/tools/check_abi.py "unpacked-$scheme"
+            mkdir -p out
+            cp "build-$scheme"/packages/*.deb "out/Swallow_${version}_$scheme.deb"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Swallow
+          path: out/*.deb
+          if-no-files-found: error

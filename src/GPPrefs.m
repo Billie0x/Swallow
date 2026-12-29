@@ -1,0 +1,31 @@
+#import "GPPrefs.h"
+
+static double number(CFStringRef key, double fallback) {
+    id value = CFBridgingRelease(CFPreferencesCopyAppValue(key, GP_DOMAIN));
+    return [value respondsToSelector:@selector(doubleValue)] ? [value doubleValue] : fallback;
+}
+
+@implementation GPPrefs
+
++ (instancetype)shared {
+    static GPPrefs *shared;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        shared = [self new];
+        [shared reload];
+    });
+    return shared;
+}
+
+- (void)reload {
+    CFPreferencesAppSynchronize(GP_DOMAIN);
+    self.enabled = number(CFSTR("enabled"), 1) != 0;
+    self.button = number(CFSTR("button"), 1) != 0;
+    self.hold = number(CFSTR("hold"), 1) != 0;
+    self.undo = number(CFSTR("undo"), 1) != 0;
+    self.keepPlaying = number(CFSTR("keepPlaying"), 1) != 0;
+    self.haptics = number(CFSTR("haptics"), 1) != 0;
+    self.speed = MIN(MAX(number(CFSTR("speed"), 1), 0.25), 3);
+}
+
+@end
