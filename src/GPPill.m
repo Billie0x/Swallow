@@ -73,72 +73,40 @@ static UIVisualEffect *glass(void) {
 
 #pragma mark -
 
-@interface GPToastWindow : UIWindow
-@end
-@implementation GPToastWindow
-- (BOOL)canBecomeKeyWindow { return NO; }
-- (BOOL)_canBecomeKeyWindow { return NO; }
-- (BOOL)_canAffectStatusBarAppearance { return NO; }
-@end
-
-static GPToastWindow *window;
-static NSUInteger turn; // tells an old toast's timer that a newer one took over
-static void (^whenGone)(void);
-
-@implementation GPToast
-
-+ (void)showInScene:(UIWindowScene *)scene count:(NSUInteger)count undo:(void (^)(void))undo gone:(void (^)(void))gone {
-    [self hide];
-    NSUInteger mine = ++turn;
-    whenGone = [gone copy];
-
-    CGRect screen = scene ? scene.coordinateSpace.bounds : UIScreen.mainScreen.bounds;
-    CGSize size = CGSizeMake(260, 104);
-    // Only as large as the toast, so the rest of the screen keeps working.
-    CGRect frame = CGRectMake((screen.size.width - size.width) / 2, screen.size.height * 0.5 - size.height / 2, size.width, size.height);
-    window = scene ? [[GPToastWindow alloc] initWithWindowScene:scene] : [[GPToastWindow alloc] initWithFrame:frame];
-    window.frame = frame;
-    window.windowLevel = UIWindowLevelStatusBar + 10;
-    window.backgroundColor = UIColor.clearColor;
-
-    UILabel *title = [UILabel new];
-    title.text = count == 1 ? @"All clear · 1 app closed" : [NSString stringWithFormat:@"All clear · %lu apps closed", (unsigned long)count];
-    title.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
-    title.textColor = UIColor.whiteColor;
-    title.textAlignment = NSTextAlignmentCenter;
-    title.layer.shadowOpacity = 0.45;
-    title.layer.shadowRadius = 5;
-    title.layer.shadowOffset = CGSizeMake(0, 1);
-    title.frame = CGRectMake(0, 10, size.width, 24);
-    [window addSubview:title];
-
-    GPPill *pill = [GPPill pillWithSymbol:@"arrow.counterclockwise" text:@"Bring them back" action:^{
-        whenGone = nil;
-        [GPToast hide];
-        undo();
-    }];
-    [pill sizeToFit];
-    pill.center = CGPointMake(size.width / 2, 70);
-    [window addSubview:pill];
-
-    window.alpha = 0;
-    window.hidden = NO;
-    [UIView animateWithDuration:0.25 delay:0 options:UIViewAnimationOptionAllowUserInteraction animations:^{ window.alpha = 1; } completion:nil];
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 5 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
-        if (turn == mine) [self hide];
-    });
+@implementation GPClear {
+    UILabel *_title;
+    GPPill *_pill;
+    void (^_done)(void);
 }
 
-+ (void)hide {
-    turn++;
-    void (^gone)(void) = whenGone;
-    whenGone = nil;
-    if (gone) gone();
-    GPToastWindow *old = window;
-    window = nil;
-    if (!old) return;
-    old.userInteractionEnabled = NO;
-    [UIView animateWithDuration:0.2 animations:^{ old.alpha = 0; } completion:^(BOOL finished) { old.hidden = YES; }];
+- (instancetype)initWithFrame:(CGRect)frame count:(NSUInteger)count undo:(void (^)(void))undo done:(void (^)(void))done {
+    if (!(self = [super initWithFrame:frame])) return nil;
+    _done = [done copy];
+    _title = [UILabel new];
+    _title.text = count == 1 ? @"All clear · 1 app" : [NSString stringWithFormat:@"All clear · %lu apps", (unsigned long)count];
+    _title.font = [UIFont systemFontOfSize:20 weight:UIFontWeightSemibold];
+    _title.textColor = UIColor.whiteColor;
+    _title.textAlignment = NSTextAlignmentCenter;
+    _title.layer.shadowOpacity = 0.45;
+    _title.layer.shadowRadius = 5;
+    _title.layer.shadowOffset = CGSizeMake(0, 1);
+    [self addSubview:_title];
+    _pill = [GPPill pillWithSymbol:@"arrow.counterclockwise" text:@"Bring them back" action:undo];
+    [_pill sizeToFit];
+    [self addSubview:_pill];
+    [self addTarget:self action:@selector(tapped) forControlEvents:UIControlEventTouchUpInside];
+    return self;
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    CGSize size = self.bounds.size;
+    _title.frame = CGRectMake(0, size.height / 2 - 48, size.width, 28);
+    _pill.center = CGPointMake(size.width / 2, size.height / 2 + 18);
+}
+
+- (void)tapped {
+    if (_done) _done();
 }
 
 @end

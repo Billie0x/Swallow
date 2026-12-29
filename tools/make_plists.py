@@ -16,8 +16,8 @@ def group(label=None, footer=None):
     return row
 
 
-def switch(key, label):  # defaults must match src/GPPrefs.m
-    return {"cell": "PSSwitchCell", "key": key, "label": label, "default": True,
+def switch(key, label, on=True):  # defaults must match src/GPPrefs.m
+    return {"cell": "PSSwitchCell", "key": key, "label": label, "default": on,
             "defaults": "com.swallow.tweak", "PostNotification": "com.swallow.tweak/changed"}
 
 
@@ -25,13 +25,14 @@ items = [
     group(footer="Swipe an app up in the App Switcher and the island swallows it. "
                  "Without a Dynamic Island, the notch or the top edge does."),
     switch("enabled", "Enabled"),
-    group("Close all"),
-    switch("button", "Close All Button"),
-    group(footer="Drag any card up a little and keep still. When it says “Let go to close all”, let go. "
-                 "Pull back down to cancel."),
-    switch("hold", "Hold a Card Up"),
-    group(footer="Shows “Bring them back” for five seconds. The cards return to the App Switcher; "
-                 "the apps start fresh when you open them."),
+    group(footer="The card stretches and sticks to the island while your finger still holds it."),
+    switch("connect", "Connect While Dragging"),
+    group("Close all", footer="Pinch the cards together with two fingers. They all lean into the island. "
+                              "Let go to close them, or spread your fingers to cancel."),
+    switch("pinch", "Pinch to Close All"),
+    group(footer="The one-finger way: drag a card up and keep still until it says “Let go to close all”."),
+    switch("hold", "Hold a Card Up", on=False),
+    group(footer="Waits four seconds before the apps really close, so “Bring them back” returns them just as they were."),
     switch("undo", "Bring Them Back"),
     group(footer="Closing all leaves the app that is playing music or a podcast."),
     switch("keepPlaying", "Keep the Playing App"),
@@ -40,6 +41,8 @@ items = [
      "PostNotification": "com.swallow.tweak/changed", "validValues": [0.5, 1.0, 1.5], "validTitles": ["Slow", "Normal", "Fast"]},
     group(),
     switch("haptics", "Haptics"),
+    group(),
+    {"cell": "PSButtonCell", "label": "Reset Settings", "action": "resetSettings"},
 ]
 
 
@@ -52,6 +55,7 @@ def write(path, value):
 write("Prefs/Resources/Root.plist", {"title": "Swallow", "items": items})
 write("Prefs/Resources/Info.plist", {
     "CFBundleDevelopmentRegion": "en", "CFBundleExecutable": "SwallowPrefs", "CFBundleIdentifier": "com.swallow.tweak.prefs",
+    "CFBundleDisplayName": "Swallow",
     "CFBundleInfoDictionaryVersion": "6.0", "CFBundlePackageType": "BNDL", "CFBundleShortVersionString": version,
     "CFBundleVersion": "1", "NSPrincipalClass": "GPRootListController"})
 write("layout/Library/PreferenceLoader/Preferences/Swallow.plist", {"entry": {

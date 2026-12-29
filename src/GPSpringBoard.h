@@ -14,6 +14,7 @@
 - (SBAppLayout *)appLayout;
 - (UIView *)_pageView;
 - (BOOL)isDeceleratingTowardsKillZone;
+- (CGPoint)_contentOffsetAtRest;
 @end
 
 @interface SBFluidSwitcherViewController : UIViewController
@@ -30,21 +31,13 @@
 - (long long)unlockedEnvironmentMode; // 1 = Home Screen, 2 = App Switcher, 3 = an app
 @end
 
-@interface SBRecentAppLayouts : NSObject
-- (void)addAppLayout:(SBAppLayout *)layout atIndex:(unsigned long long)index;
-@end
-
 // SBMainSwitcherViewController on iOS 15, SBMainSwitcherControllerCoordinator from iOS 16.
 @interface SBMainSwitcherControllerCoordinator : NSObject
 + (instancetype)sharedInstance;
 - (NSArray<SBAppLayout *> *)recentAppLayouts;
-- (SBRecentAppLayouts *)_recentAppLayoutsController;
-- (void)_rebuildAppListCache;
 - (void)_removeAppLayout:(SBAppLayout *)layout forReason:(long long)reason;
 - (BOOL)isAnySwitcherVisible;
 - (BOOL)dismissMainSwitcherNoninteractivelyAnimated:(BOOL)animated;
-- (BOOL)toggleMainSwitcherNoninteractivelyWithSource:(long long)source animated:(BOOL)animated;
-- (BOOL)toggleMainSwitcherNoninteractivelyWithSource:(long long)source animated:(BOOL)animated windowScene:(UIWindowScene *)scene;
 @end
 
 @interface SBApplication : NSObject
@@ -55,4 +48,8 @@
 + (instancetype)sharedInstance;
 - (SBApplication *)nowPlayingApplication;
 - (BOOL)isPlaying;
+@end
+
+@interface UIApplication (GPPrivate)
+- (SBApplication *)_accessibilityFrontMostApplication;
 @end

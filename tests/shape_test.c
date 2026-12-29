@@ -56,6 +56,18 @@ static void test(const Phone *ph) {
     double trip = hypot(s->card.x + s->card.w - s->island.x, s->card.y + s->card.h - s->island.y);
     check(jump < trip / 100, ph->name, "no sudden jumps"); // even speed would be a 600th of the trip
 
+    // In the hand: stuck to the island wherever the finger takes the card.
+    int stuck = 1;
+    for (int lift = 0; lift <= 400; lift += 5) {
+        GPSetup moved = *s;
+        moved.card.y -= lift;
+        GPShape k = GPShapeAt(&moved, GP_HELD);
+        GPOutline(&moved, &k, out);
+        stuck &= k.attach == 1 && k.top < s->island.y + s->island.h && k.neck < s->island.w / 2 && k.bottom > k.top;
+        for (int p = 0; p < GP_OUTLINE_POINTS; p++) stuck &= isfinite(out[p].x) && isfinite(out[p].y);
+    }
+    check(stuck, ph->name, "stays connected while dragged");
+
     GPShape a = GPShapeAt(s, 0), z = GPShapeAt(s, 1);
     GPOutline(s, &a, out);
     GPGrid(&a, grid);

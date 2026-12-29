@@ -47,7 +47,7 @@ static void didScroll(Container *self, SEL _cmd, UIScrollView *scrollView) {
 static void (*origLetGo)(Container *, SEL, UIScrollView *, CGPoint, CGPoint *);
 static void willLetGo(Container *self, SEL _cmd, UIScrollView *scrollView, CGPoint velocity, CGPoint *target) {
     origLetGo(self, _cmd, scrollView, velocity, target); // may change the target
-    if (target) [GPSwitcher.shared lettingGo:self of:scrollView toward:*target];
+    if (target) [GPSwitcher.shared lettingGo:self of:scrollView toward:target];
 }
 
 static void (*origSlow)(Container *, SEL, UIScrollView *);

@@ -26,8 +26,9 @@ void GPNote(CFStringRef key, NSString *text) {
 - (void)reload {
     CFPreferencesAppSynchronize(GP_DOMAIN);
     self.enabled = number(CFSTR("enabled"), 1) != 0;
-    self.button = number(CFSTR("button"), 1) != 0;
-    self.hold = number(CFSTR("hold"), 1) != 0;
+    self.connect = number(CFSTR("connect"), 1) != 0;
+    self.pinch = number(CFSTR("pinch"), 1) != 0;
+    self.hold = number(CFSTR("hold"), 0) != 0; // easy to set off by accident
     self.undo = number(CFSTR("undo"), 1) != 0;
     self.keepPlaying = number(CFSTR("keepPlaying"), 1) != 0;
     self.haptics = number(CFSTR("haptics"), 1) != 0;

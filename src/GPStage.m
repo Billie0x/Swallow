@@ -71,7 +71,19 @@ static CGRect island(CGSize screen) {
     GPCard *card = [self new];
     card.picture = picture;
     card.frame = frame;
+    card.view = view;
     return card;
+}
+
+// Where the real card is on the screen right now, also in the middle of an animation
+- (CGRect)liveFrame {
+    UIView *view = self.view;
+    UIWindow *window = view.window;
+    if (!window) return self.frame;
+    CALayer *shown = view.layer.presentationLayer, *root = window.layer.presentationLayer;
+    CGRect r = shown && root ? [window convertRect:[shown convertRect:shown.bounds toLayer:root] toWindow:nil] : [GPCard frameOfView:view];
+    BOOL usable = isfinite(r.origin.x) && isfinite(r.origin.y) && r.size.width > 40 && r.size.height > 40 && r.size.height < 1e4;
+    return usable ? r : self.frame;
 }
 
 @end
@@ -81,6 +93,8 @@ static CGRect island(CGSize screen) {
 @interface GPDrop : UIView
 @property (nonatomic) CFTimeInterval start, duration;
 @property (nonatomic) BOOL reversed, thumped, finished;
+@property (nonatomic) BOOL held, relaxing; // in the hand; on the way back to a plain card
+@property (nonatomic) double pull, goal;   // how far it is stretched, and should be
 @property (nonatomic, copy) void (^done)(void);
 @end
 
@@ -88,12 +102,14 @@ static CGRect island(CGSize screen) {
     UIView *_warped;
     CAShapeLayer *_outline;
     CAGradientLayer *_shade;
+    GPCard *_source;
     CGRect _card;
     GPSetup _setup;
 }
 
 - (instancetype)initWithCard:(GPCard *)card island:(CGRect)island bounds:(CGRect)bounds {
     if (!(self = [super initWithFrame:bounds])) return nil;
+    _source = card;
     CGRect f = _card = card.frame;
     CGFloat corner = MAX(displayCorner(), 24) * MIN(f.size.width / MIN(bounds.size.width, bounds.size.height), 1);
     _setup = (GPSetup){{f.origin.x, f.origin.y, f.size.width, f.size.height},
@@ -111,6 +127,11 @@ static CGRect island(CGSize screen) {
     _outline = [CAShapeLayer layer];
     self.layer.mask = _outline;
     return self;
+}
+
+- (void)follow {
+    CGRect f = _source.liveFrame;
+    _setup.card = (GPRect){f.origin.x, f.origin.y, f.size.width, f.size.height};
 }
 
 - (void)show:(double)t {
@@ -186,6 +207,7 @@ static CGRect island(CGSize screen) {
     CFTimeInterval _last;
     double _bulge, _bulgeSpeed; // a spring: 0 = the island at rest, 1 = mouth full
     double _shown;              // of the drop on phones without an island
+    void (^_back)(void);
 }
 
 + (instancetype)shared {
@@ -222,39 +244,101 @@ static CGRect island(CGSize screen) {
     [_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
 }
 
-- (void)swallow:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene done:(void (^)(void))done {
-    if (!cards.count) {
+// Puts them on the stage, each below the one before.
+- (NSArray<GPDrop *> *)add:(NSArray<GPCard *> *)cards below:(GPDrop *)above {
+    NSMutableArray *added = [NSMutableArray new];
+    for (GPCard *card in cards) {
+        GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds];
+        if (above) [_window insertSubview:drop belowSubview:above];
+        else [_window addSubview:drop];
+        above = drop;
+        [added addObject:drop];
+        [_drops addObject:drop];
+    }
+    return added;
+}
+
+- (void)send:(NSArray<GPDrop *> *)drops done:(void (^)(void))done {
+    if (!drops.count) {
         if (done) done();
         return;
     }
     double speed = GPPrefs.shared.speed;
-    [self openInScene:scene];
     CFTimeInterval start = CACurrentMediaTime();
-    GPDrop *above = nil;
-    for (GPCard *card in cards) {
-        GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds];
-        drop.start = start;
+    for (GPDrop *drop in drops) {
         drop.duration = kSwallowTime / speed;
-        if (card == cards.lastObject) drop.done = done;
+        drop.start = start - drop.pull * drop.duration;
         start += kStagger / speed;
-        if (above) [_window insertSubview:drop belowSubview:above];
-        else [_window addSubview:drop];
-        above = drop;
-        [_drops addObject:drop];
     }
+    drops.lastObject.done = done;
     [self draw:CACurrentMediaTime()];
 }
 
-- (void)pour:(GPCard *)card inScene:(UIWindowScene *)scene landed:(void (^)(void))landed {
+- (void)swallow:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene done:(void (^)(void))done {
+    if (cards.count) [self openInScene:scene];
+    [self send:[self add:cards below:nil] done:done];
+}
+
+- (void)pour:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene landed:(void (^)(NSUInteger))landed {
     [self openInScene:scene];
-    GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds];
-    drop.reversed = YES;
-    drop.start = CACurrentMediaTime() + kPhoneGap; // the island bulges first
-    drop.duration = kPourTime / GPPrefs.shared.speed;
-    drop.done = landed;
-    [_window addSubview:drop];
-    [_drops addObject:drop];
+    for (GPCard *card in cards) card.frame = card.view.window ? [GPCard frameOfView:card.view] : card.frame; // it may have moved
+    NSArray<GPDrop *> *drops = [self add:cards below:nil];
+    double speed = GPPrefs.shared.speed;
+    CFTimeInterval start = CACurrentMediaTime() + kPhoneGap; // the island bulges first
+    [drops enumerateObjectsWithOptions:NSEnumerationReverse usingBlock:^(GPDrop *drop, NSUInteger i, BOOL *stop) {
+        drop.reversed = YES;
+        drop.start = start + (drops.count - 1 - i) * kStagger / speed; // the front one lands last, on top
+        drop.duration = kPourTime / speed;
+        drop.done = ^{ landed(i); };
+    }];
     [self draw:CACurrentMediaTime()];
+}
+
+#pragma mark In the hand
+
+- (NSArray<GPDrop *> *)held {
+    NSMutableArray *held = [NSMutableArray new];
+    for (GPDrop *drop in _drops) if (drop.held) [held addObject:drop];
+    return held;
+}
+
+- (void)hold:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene {
+    [self dropHeld];
+    [self openInScene:scene];
+    for (GPDrop *drop in [self add:cards below:nil]) drop.held = YES;
+    [self draw:CACurrentMediaTime()];
+}
+
+- (void)pull:(double)amount {
+    _back = nil;
+    for (GPDrop *drop in self.held) {
+        drop.relaxing = NO;
+        drop.goal = MIN(MAX(amount, 0), 1) * GP_HELD;
+    }
+}
+
+- (void)letGo:(void (^)(void))back {
+    _back = [back copy]; // called by the next tick at the latest
+    for (GPDrop *drop in self.held) {
+        drop.relaxing = YES;
+        drop.goal = 0;
+    }
+}
+
+- (void)dropHeld {
+    _back = nil;
+    for (GPDrop *drop in self.held) {
+        [drop removeFromSuperview];
+        [_drops removeObject:drop];
+    }
+}
+
+- (void)swallowHeldAnd:(NSArray<GPCard *> *)others inScene:(UIWindowScene *)scene done:(void (^)(void))done {
+    NSArray<GPDrop *> *held = self.held;
+    _back = nil;
+    for (GPDrop *drop in held) drop.held = drop.relaxing = drop.thumped = NO;
+    if (held.count || others.count) [self openInScene:scene];
+    [self send:[held arrayByAddingObjectsFromArray:[self add:others below:held.lastObject]] done:done];
 }
 
 - (void)tick {
@@ -264,12 +348,17 @@ static CGRect island(CGSize screen) {
         if (!drop.finished) continue;
         [_drops removeObject:drop];
         if (drop.reversed) {
-            [UIView animateWithDuration:0.25 delay:0.3 options:UIViewAnimationOptionCurveEaseOut
+            [UIView animateWithDuration:0.2 delay:0.05 options:UIViewAnimationOptionCurveEaseOut
                 animations:^{ drop.alpha = 0; } completion:^(BOOL finished) { [drop removeFromSuperview]; [self closeIfIdle]; }];
         } else {
             [drop removeFromSuperview];
         }
         if (drop.done) drop.done();
+    }
+    void (^back)(void) = _back;
+    if (back && !self.held.count) {
+        _back = nil;
+        back();
     }
     [self closeIfIdle];
 }
@@ -291,10 +380,22 @@ static CGRect island(CGSize screen) {
 
     BOOL full = NO;
     for (GPDrop *drop in _drops) {
-        double t = (now - drop.start) / drop.duration;
-        drop.finished = t >= 1;
-        t = MIN(MAX(t, 0), 1);
-        if (drop.reversed) t = (1 - t) * (1 - t * 0.35); // slower as it lands
+        double t;
+        if (drop.held) {
+            drop.pull += (drop.goal - drop.pull) * (1 - exp(-step * (drop.relaxing ? 14 : 26)));
+            if (drop.relaxing && drop.pull < 0.004) {
+                drop.pull = 0;
+                drop.finished = YES;
+            }
+            t = drop.pull;
+            [drop follow];
+            if (t < 0.2) drop.thumped = NO; // so it is felt again the next time it sticks
+        } else {
+            t = (now - drop.start) / drop.duration;
+            drop.finished = t >= 1;
+            t = MIN(MAX(t, 0), 1);
+            t = drop.reversed ? (1 - t) * (1 - t * 0.35) : MAX(t, drop.pull); // slower as it lands; goes on from the hand
+        }
         [drop show:t];
         full |= t > 0.25 && !drop.finished;
         if (!drop.thumped && (drop.reversed ? t < 0.7 : t > 0.28)) {

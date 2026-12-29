@@ -27,6 +27,28 @@
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>The card stretches and sticks to the island while your finger still holds it.</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>connect</string>
+			<key>label</key>
+			<string>Connect While Dragging</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Pinch the cards together with two fingers. They all lean into the island. Let go to close them, or spread your fingers to cancel.</string>
 			<key>label</key>
 			<string>Close all</string>
 		</dict>
@@ -40,15 +62,15 @@
 			<key>defaults</key>
 			<string>com.swallow.tweak</string>
 			<key>key</key>
-			<string>button</string>
+			<string>pinch</string>
 			<key>label</key>
-			<string>Close All Button</string>
+			<string>Pinch to Close All</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Drag any card up a little and keep still. When it says “Let go to close all”, let go. Pull back down to cancel.</string>
+			<string>The one-finger way: drag a card up and keep still until it says “Let go to close all”.</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -56,7 +78,7 @@
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
-			<true/>
+			<false/>
 			<key>defaults</key>
 			<string>com.swallow.tweak</string>
 			<key>key</key>
@@ -68,7 +90,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Shows “Bring them back” for five seconds. The cards return to the App Switcher; the apps start fresh when you open them.</string>
+			<string>Waits four seconds before the apps really close, so “Bring them back” returns them just as they were.</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -151,6 +173,18 @@
 			<string>haptics</string>
 			<key>label</key>
 			<string>Haptics</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>resetSettings</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Reset Settings</string>
 		</dict>
 	</array>
 	<key>title</key>

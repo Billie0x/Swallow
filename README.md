@@ -4,10 +4,12 @@ Swipe an app away in the App Switcher and the Dynamic Island swallows it. For iO
 
 - **The effect**: the card pinches, sticks to the island and drains into it. On phones with a notch it goes into the
   notch; on phones with a Home button and on iPad, a small drop comes out of the top edge for it.
-- **Close All button** at the bottom of the App Switcher (at the top on iPad).
-- **Hold a card up**: drag any card up a little and keep still. Let go when it says so, and all of them close.
-- **Bring them back**: for five seconds after closing all, one tap pours the cards back into the App Switcher.
-  The apps themselves were closed, so they start fresh when opened.
+- **Connected while you drag**: the card stretches and sticks to the island while your finger still holds it.
+- **Pinch to close all**: pinch the cards together with two fingers and they all lean into the island. Let go to close
+  them, or spread your fingers to cancel.
+- **Hold a card up** (off at first): the one-finger way. Drag a card up, keep still, and let go when it says so.
+- **Bring them back**: the apps really close four seconds after closing all, so until then one tap returns them as
+  they were. Leaving the App Switcher or tapping elsewhere closes them right away.
 - The app that is playing audio stays open when closing all. Every part can be turned off in Settings > Swallow.
 
 ## Build
@@ -25,5 +27,6 @@ left out is listed under Status at the bottom of Settings > Swallow, with how th
 
 - `src/GPShape.c`: the liquid shape. Plain C, tested by `tests/shape_test.c`.
 - `src/GPStage.m`: draws it, in a window above the App Switcher.
-- `src/GPSwitcher.m`: the button, holding, closing all and bringing back.
+- `src/GPSwitcher.m`: dragging, pinching, closing all and bringing back.
+- `Prefs/`: the settings page. Its preview uses the same shape.
 - `src/Tweak.m`: the hooks.

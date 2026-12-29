@@ -6,8 +6,7 @@
 - (void)setSymbol:(NSString *)symbol text:(NSString *)text;
 @end
 
-// "All clear", with a button that brings the apps back.
-@interface GPToast : NSObject
-+ (void)showInScene:(UIWindowScene *)scene count:(NSUInteger)count undo:(void (^)(void))undo gone:(void (^)(void))gone;
-+ (void)hide;
+// "All clear" over the empty App Switcher, with a button that brings the apps back. A tap elsewhere is `done`.
+@interface GPClear : UIControl
+- (instancetype)initWithFrame:(CGRect)frame count:(NSUInteger)count undo:(void (^)(void))undo done:(void (^)(void))done;
 @end

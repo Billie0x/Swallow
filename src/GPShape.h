@@ -19,6 +19,7 @@ typedef struct {
     double darkTop, darkBottom; // how black it is there, 0 to 1
 } GPShape;
 
+#define GP_HELD 0.32 // t of a card that is stuck to the island but still in the hand
 #define GP_ROWS 32
 #define GP_COLS 8
 #define GP_OUTLINE_POINTS 128

@@ -9,7 +9,7 @@
 - (void)layout:(SBFluidSwitcherViewController *)switcher;
 
 - (void)scrolled:(SBFluidSwitcherItemContainer *)container with:(UIScrollView *)scrollView;
-- (void)lettingGo:(SBFluidSwitcherItemContainer *)container of:(UIScrollView *)scrollView toward:(CGPoint)target;
+- (void)lettingGo:(SBFluidSwitcherItemContainer *)container of:(UIScrollView *)scrollView toward:(CGPoint *)target; // may change it
 - (void)released:(SBFluidSwitcherItemContainer *)container;
 - (void)slowing:(SBFluidSwitcherItemContainer *)container;
 - (void)closing:(SBFluidSwitcherItemContainer *)container; // iOS is closing this card
