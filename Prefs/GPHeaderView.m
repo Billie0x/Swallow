@@ -45,14 +45,14 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     // The same scene as the icon
     CAGradientLayer *sky = [CAGradientLayer layer];
     sky.frame = CGRectMake(0, 0, kPhone.width, kPhone.height);
-    sky.colors = @[(id)UIColor.whiteColor.CGColor, (id)rgb(0.85, 0.87, 1).CGColor];
+    sky.colors = @[(id)rgb(0.42, 0.47, 0.97).CGColor, (id)rgb(0.93, 0.38, 0.6).CGColor];
     [self.layer addSublayer:sky];
     [self addApp:rgb(1, 0.62, 0.26) x:-50 icon:2];
     [self addApp:rgb(0.18, 0.78, 1) x:110 icon:112];
 
     _app = [CAGradientLayer layer];
     _app.frame = CGRectMake(0, 0, kPhone.width, kPhone.height);
-    _app.colors = @[(id)UIColor.blackColor.CGColor, (id)rgb(0.42, 0.24, 1).CGColor, (id)rgb(1, 0.37, 0.64).CGColor];
+    _app.colors = @[(id)UIColor.blackColor.CGColor, (id)UIColor.whiteColor.CGColor, (id)rgb(0.9, 0.87, 1).CGColor];
     _outline = [CAShapeLayer layer];
     _app.mask = _outline;
     [self.layer addSublayer:_app];
@@ -166,7 +166,7 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     // Black where it touches the island
     double stop = shape.top / kPhone.height, dark = shape.darkTop;
     _app.locations = @[@(stop), @(stop + 0.02 + 0.28 * dark), @1];
-    _app.colors = @[(id)rgb(0.42 * (1 - dark), 0.24 * (1 - dark), 1 - dark).CGColor, _app.colors[1], _app.colors[2]];
+    _app.colors = @[(id)rgb(1 - dark, 1 - dark, 1 - dark).CGColor, _app.colors[1], _app.colors[2]];
     CGPathRef pill = CGPathCreateWithRoundedRect(at, at.size.height / 2, at.size.height / 2, NULL);
     _island.path = pill;
     [CATransaction commit];
@@ -194,7 +194,7 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     [self addSubview:_card];
 
     _background = [CAGradientLayer layer];
-    _background.colors = @[(id)rgb(0.42, 0.24, 1).CGColor, (id)rgb(0.66, 0.27, 0.88).CGColor, (id)rgb(1, 0.37, 0.64).CGColor];
+    _background.colors = @[(id)rgb(0.36, 0.32, 0.93).CGColor, (id)rgb(0.48, 0.17, 0.55).CGColor, (id)rgb(0.08, 0.05, 0.16).CGColor];
     _background.startPoint = CGPointZero;
     _background.endPoint = CGPointMake(1, 1);
     [_card.layer addSublayer:_background];
@@ -205,7 +205,7 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     _title = makeLabel([bundle objectForInfoDictionaryKey:@"CFBundleDisplayName"], rounded ? [UIFont fontWithDescriptor:rounded size:34] : heavy, UIColor.whiteColor);
     _title.numberOfLines = 1;
     _title.adjustsFontSizeToFitWidth = YES;
-    _subtitle = makeLabel(@"Feed your apps\nto the island.", [UIFont systemFontOfSize:15 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.9]);
+    _subtitle = makeLabel(@"Feed your apps\nto the island.", [UIFont systemFontOfSize:15 weight:UIFontWeightMedium], [UIColor colorWithWhite:1 alpha:0.75]);
     _version = makeLabel([@"Version " stringByAppendingString:[bundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?"],
         [UIFont systemFontOfSize:12 weight:UIFontWeightSemibold], UIColor.whiteColor);
     _version.textAlignment = NSTextAlignmentCenter;
