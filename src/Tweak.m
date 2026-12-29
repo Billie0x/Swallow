@@ -32,16 +32,28 @@ static void willLayout(Switcher *self, SEL _cmd) {
     [GPSwitcher.shared layout:self];
 }
 
-static void (*origProgress)(Switcher *, SEL, double, CGPoint, BOOL, double, Container *);
-static void progressUpdated(Switcher *self, SEL _cmd, double progress, CGPoint moved, BOOL dragging, double target, Container *container) {
-    origProgress(self, _cmd, progress, moved, dragging, target, container);
-    if (dragging) [GPSwitcher.shared dragged:container by:progress in:self];
-}
-
 static void (*origKill)(Switcher *, SEL, Container *, long long);
 static void kill_(Switcher *self, SEL _cmd, Container *container, long long reason) {
     [GPSwitcher.shared closing:container]; // does nothing if letting go already started it
     origKill(self, _cmd, container, reason);
+}
+
+static void (*origScroll)(Container *, SEL, UIScrollView *);
+static void didScroll(Container *self, SEL _cmd, UIScrollView *scrollView) {
+    origScroll(self, _cmd, scrollView);
+    [GPSwitcher.shared scrolled:self with:scrollView];
+}
+
+static void (*origLetGo)(Container *, SEL, UIScrollView *, CGPoint, CGPoint *);
+static void willLetGo(Container *self, SEL _cmd, UIScrollView *scrollView, CGPoint velocity, CGPoint *target) {
+    origLetGo(self, _cmd, scrollView, velocity, target); // may change the target
+    if (target) [GPSwitcher.shared lettingGo:self of:scrollView toward:*target];
+}
+
+static void (*origSlow)(Container *, SEL, UIScrollView *);
+static void willSlow(Container *self, SEL _cmd, UIScrollView *scrollView) {
+    origSlow(self, _cmd, scrollView);
+    [GPSwitcher.shared slowing:self];
 }
 
 static void (*origRelease)(Container *, SEL, UIScrollView *, BOOL);
@@ -60,16 +72,18 @@ static void prepareForReuse(Container *self, SEL _cmd) {
 
 // Hooks a method only if it exists and takes exactly the arguments expected,
 // so an iOS version that changed it keeps its normal behavior instead of crashing.
+static NSMutableArray *missing;
 static BOOL hook(Class cls, SEL selector, const char *types, void *replacement, void *original) {
     Method method = cls ? class_getInstanceMethod(cls, selector) : NULL;
     const char *actual = method ? method_getTypeEncoding(method) : NULL;
     char plain[128] = {0};
     size_t n = 0;
     for (const char *c = actual; c && *c && n < sizeof plain - 1; c++) {
+        if (*c == 'N' && c[1] == '^') continue;    // says "inout", which changes nothing
         if (*c < '0' || *c > '9') plain[n++] = *c; // the numbers are only offsets
     }
     if (!actual || strcmp(plain, types)) {
-        NSLog(@"[Swallow] not hooking %@ (%s)", NSStringFromSelector(selector), actual ?: "missing");
+        [missing addObject:[NSString stringWithFormat:@"%@ (%s)", NSStringFromSelector(selector), actual ?: "missing"]];
         return NO;
     }
     MSHookMessageEx(cls, selector, (IMP)replacement, (IMP *)original);
@@ -86,19 +100,26 @@ __attribute__((constructor)) static void start(void) {
         Class switcher = NSClassFromString(@"SBFluidSwitcherViewController");
         Class container = NSClassFromString(@"SBFluidSwitcherItemContainer");
         if (!switcher || !container) {
-            NSLog(@"[Swallow] no App Switcher classes on this iOS version, doing nothing");
+            GPNote(CFSTR("hooks"), @"no App Switcher classes");
             return;
         }
+        missing = [NSMutableArray new];
         // Without this one a hidden card could stay hidden when it is used again.
-        if (!hook(container, @selector(prepareForReuse), "v@:", prepareForReuse, &origReuse)) return;
+        if (!hook(container, @selector(prepareForReuse), "v@:", prepareForReuse, &origReuse)) {
+            GPNote(CFSTR("hooks"), missing.firstObject);
+            return;
+        }
 
         hook(container, @selector(scrollViewDidEndDragging:willDecelerate:), "v@:@B", didRelease, &origRelease);
         hook(switcher, @selector(killContainer:forReason:), "v@:@q", kill_, &origKill);
-        hook(switcher, @selector(scrollViewKillingProgressUpdated:translation:isDragging:decelerationTargetProgress:forContainer:),
-             "v@:d{CGPoint=dd}Bd@", progressUpdated, &origProgress);
+        hook(container, @selector(scrollViewDidScroll:), "v@:@", didScroll, &origScroll);
+        hook(container, @selector(scrollViewWillEndDragging:withVelocity:targetContentOffset:), "v@:@{CGPoint=dd}^{CGPoint=dd}", willLetGo, &origLetGo);
+        hook(container, @selector(scrollViewWillBeginDecelerating:), "v@:@", willSlow, &origSlow);
         hook(switcher, @selector(viewWillLayoutSubviews), "v@:", willLayout, &origLayout);
         hook(switcher, @selector(layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:), "v@:@@", didBegin, &origBegin);
         hook(switcher, @selector(layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:), "v@:@@", didEnd, &origEnd);
+
+        GPNote(CFSTR("hooks"), missing.count ? [missing componentsJoinedByString:@", "] : @"all found");
 
         CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, prefsChanged, GP_CHANGED, NULL,
             CFNotificationSuspensionBehaviorCoalesce);

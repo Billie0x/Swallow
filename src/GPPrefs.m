@@ -5,6 +5,12 @@ static double number(CFStringRef key, double fallback) {
     return [value respondsToSelector:@selector(doubleValue)] ? [value doubleValue] : fallback;
 }
 
+void GPNote(CFStringRef key, NSString *text) {
+    NSLog(@"[Swallow] %@: %@", key, text);
+    CFPreferencesSetAppValue(key, (__bridge CFStringRef)text, GP_DOMAIN);
+    CFPreferencesAppSynchronize(GP_DOMAIN);
+}
+
 @implementation GPPrefs
 
 + (instancetype)shared {

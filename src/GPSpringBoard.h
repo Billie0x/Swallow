@@ -13,9 +13,7 @@
 @interface SBFluidSwitcherItemContainer : UIView
 - (SBAppLayout *)appLayout;
 - (UIView *)_pageView;
-- (double)killingProgress;
 - (BOOL)isDeceleratingTowardsKillZone;
-- (unsigned long long)killAxis;
 @end
 
 @interface SBFluidSwitcherViewController : UIViewController

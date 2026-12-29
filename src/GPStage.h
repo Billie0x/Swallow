@@ -4,6 +4,7 @@
 @interface GPCard : NSObject
 @property (nonatomic, strong) UIView *picture;
 @property (nonatomic) CGRect frame;
++ (CGRect)frameOfView:(UIView *)view; // on the screen
 + (instancetype)cardOfView:(UIView *)view; // nil if it can't be pictured or isn't on the screen
 @end
 

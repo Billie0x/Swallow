@@ -38,7 +38,7 @@ items = [
     group("Speed"),
     {"cell": "PSSegmentCell", "key": "speed", "default": 1.0, "defaults": "com.swallow.tweak",
      "PostNotification": "com.swallow.tweak/changed", "validValues": [0.5, 1.0, 1.5], "validTitles": ["Slow", "Normal", "Fast"]},
-    group(footer=f"Swallow {version}"),
+    group(),
     switch("haptics", "Haptics"),
 ]
 

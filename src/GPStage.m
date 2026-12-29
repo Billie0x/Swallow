@@ -53,12 +53,21 @@ static CGRect island(CGSize screen) {
 
 @implementation GPCard
 
++ (CGRect)frameOfView:(UIView *)view {
+    return [view.window convertRect:[view convertRect:view.bounds toView:nil] toWindow:nil];
+}
+
 + (instancetype)cardOfView:(UIView *)view {
     if (!view.window || view.bounds.size.width < 40 || view.bounds.size.height < 40) return nil;
-    CGRect frame = [view.window convertRect:[view convertRect:view.bounds toView:nil] toWindow:nil];
+    CGRect frame = [self frameOfView:view];
     if (!CGRectIntersectsRect(frame, view.window.screen.bounds)) return nil;
     UIView *picture = [view snapshotViewAfterScreenUpdates:NO];
-    if (!picture) return nil;
+    if (!picture) { // the slower way
+        UIImage *image = [[[UIGraphicsImageRenderer alloc] initWithSize:view.bounds.size] imageWithActions:^(UIGraphicsImageRendererContext *context) {
+            [view drawViewHierarchyInRect:view.bounds afterScreenUpdates:NO];
+        }];
+        picture = [[UIImageView alloc] initWithImage:image];
+    }
     GPCard *card = [self new];
     card.picture = picture;
     card.frame = frame;

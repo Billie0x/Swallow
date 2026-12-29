@@ -18,8 +18,8 @@ iPhones** (iPhone X, 8 and before). A12 and newer need a Mac: run the "Build" wo
 ## iOS versions
 
 The SpringBoard methods used were compared in headers of iOS 15.0, 16.0, 16.5 and 17.0. No SpringBoard headers for
-iOS 18 or 26 were at hand, so there Swallow checks each method as it loads and leaves out what doesn't match. To see what
-was left out, look for `[Swallow]` in the log.
+iOS 18 or 26 were at hand, so there Swallow checks each method as it loads and leaves out what doesn't match. What was
+left out is listed under Status at the bottom of Settings > Swallow, with how the last swipe was noticed.
 
 ## Code
 

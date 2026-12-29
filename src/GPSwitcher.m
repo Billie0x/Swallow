@@ -4,8 +4,8 @@
 #import "GPPrefs.h"
 #import "GPStage.h"
 
-static const double kHoldProgress = 0.18;    // how far up a card has to be
-static const double kHoldStill = 0.02;       // how much it may move meanwhile
+static const CGFloat kHoldLift = 50;         // how far up the finger has to be, in points
+static const CGFloat kHoldStill = 5;         // how much it may move meanwhile
 static const NSTimeInterval kHoldTime = 0.6;
 static const NSUInteger kMostCards = 8;      // more than this are never visible at once
 static NSString *const kHidden = @"com.swallow.hidden";
@@ -65,9 +65,13 @@ static BOOL swallowed(UIView *container) {
     return objc_getAssociatedObject(container, &swallowedKey) != nil;
 }
 
-static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
+static UIView *pageOf(SBFluidSwitcherItemContainer *container) {
     UIView *page = [container respondsToSelector:@selector(_pageView)] ? [container _pageView] : nil;
-    return [GPCard cardOfView:page ?: container];
+    return page ?: container;
+}
+
+static BOOL headedOut(SBFluidSwitcherItemContainer *container) {
+    return [container respondsToSelector:@selector(isDeceleratingTowardsKillZone)] && container.isDeceleratingTowardsKillZone;
 }
 
 @implementation GPSwitcher {
@@ -77,7 +81,7 @@ static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
     BOOL _open, _closing;
 
     __weak SBFluidSwitcherItemContainer *_held;
-    double _heldAt;
+    CGFloat _heldAt, _lastOffset;
     NSUInteger _hold; // tells an old timer that the finger has moved since
     BOOL _armed;
 
@@ -157,15 +161,19 @@ static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
 #pragma mark - One card
 
 - (BOOL)animates:(SBFluidSwitcherItemContainer *)container {
-    if (!GPPrefs.shared.enabled || UIAccessibilityIsReduceMotionEnabled() || !container.window) return NO;
-    if ([container respondsToSelector:@selector(killAxis)] && container.killAxis == UIAxisHorizontal) return NO;
+    if (!GPPrefs.shared.enabled || !container.window) return NO;
     CGSize size = container.window.bounds.size; // the island is at the side of a phone held sideways
     return UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad || size.height > size.width;
 }
 
 - (void)closing:(SBFluidSwitcherItemContainer *)container {
+    [self swallow:container because:@"closed"];
+}
+
+- (void)swallow:(SBFluidSwitcherItemContainer *)container because:(NSString *)reason {
     if (_closing || !container || swallowed(container) || ![self animates:container]) return;
-    GPCard *card = cardOf(container);
+    GPCard *card = [GPCard cardOfView:pageOf(container)];
+    GPNote(CFSTR("lastSwipe"), [reason stringByAppendingString:card ? @"" : @", too late"]);
     if (!card) return;
     _scene = container.window.windowScene ?: _scene;
     hide(container);
@@ -183,23 +191,49 @@ static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
     unhide(container);
 }
 
+#pragma mark - Following the finger
+
+// The finger lets go, and iOS has decided where the card goes: back, or off the screen.
+- (void)lettingGo:(SBFluidSwitcherItemContainer *)container of:(UIScrollView *)scrollView toward:(CGPoint)target {
+    if (_armed || !container.window) return;
+    CGFloat scale = [scrollView convertRect:CGRectMake(0, 0, 100, 100) toView:nil].size.height / 100; // cards are drawn smaller
+    CGFloat bottom = CGRectGetMaxY([GPCard frameOfView:pageOf(container)]) - (target.y - scrollView.contentOffset.y) * scale;
+    if (bottom < container.window.bounds.size.height * 0.15) [self swallow:container because:@"let go"];
+}
+
+- (void)slowing:(SBFluidSwitcherItemContainer *)container {
+    if (!_armed && headedOut(container)) [self swallow:container because:@"slowing"];
+}
+
+- (void)scrolled:(SBFluidSwitcherItemContainer *)container with:(UIScrollView *)scrollView {
+    CGFloat offset = scrollView.contentOffset.y;
+    BOOL up = offset > _lastOffset;
+    _lastOffset = offset;
+    if (scrollView.isTracking) {
+        [self held:container at:-[scrollView.panGestureRecognizer translationInView:nil].y];
+    } else if (scrollView.isDecelerating && up && !_closing && !swallowed(container) && container.window) {
+        // In case letting go didn't tell: catch the card before it is gone.
+        CGFloat bottom = CGRectGetMaxY([GPCard frameOfView:pageOf(container)]);
+        if (headedOut(container) || bottom < container.window.bounds.size.height * 0.4) [self swallow:container because:@"flying"];
+    }
+}
+
 #pragma mark - Holding a card up
 
-- (void)dragged:(SBFluidSwitcherItemContainer *)container by:(double)progress in:(SBFluidSwitcherViewController *)switcher {
+- (void)held:(SBFluidSwitcherItemContainer *)container at:(CGFloat)lift {
     if (!GPPrefs.shared.enabled || !GPPrefs.shared.hold || _closing) return;
-    _switcher = switcher;
     if (_armed) {
-        if (progress < kHoldProgress * 0.7) [self disarm]; // pulled back down
+        if (lift < kHoldLift * 0.6) [self disarm]; // pulled back down
         return;
     }
-    if (progress < kHoldProgress) {
+    if (lift < kHoldLift) {
         _hold++;
         _held = nil;
         return;
     }
-    if (_held == container && fabs(progress - _heldAt) < kHoldStill) return;
+    if (_held == container && fabs(lift - _heldAt) < kHoldStill) return;
     _held = container;
-    _heldAt = progress;
+    _heldAt = lift;
     NSUInteger mine = ++_hold;
     after(kHoldTime, ^{
         if (self->_hold != mine || !self->_held || self->_closing) return;
@@ -221,7 +255,7 @@ static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
     BOOL all = _armed;
     [self disarm];
     if (all) [self closeAll:_switcher];
-    else if ([container respondsToSelector:@selector(isDeceleratingTowardsKillZone)] && container.isDeceleratingTowardsKillZone) [self closing:container];
+    else if (headedOut(container)) [self swallow:container because:@"released"];
 }
 
 #pragma mark - All of them
@@ -254,7 +288,7 @@ static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
     }];
     NSMutableArray<GPCard *> *cards = [NSMutableArray new];
     for (SBFluidSwitcherItemContainer *container in visible) {
-        GPCard *card = cards.count < kMostCards ? cardOf(container) : nil;
+        GPCard *card = cards.count < kMostCards ? [GPCard cardOfView:pageOf(container)] : nil;
         if (card) [cards addObject:card];
     }
     for (UIView *container in visible) hide(container);
@@ -356,7 +390,7 @@ static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
         NSLog(@"[Swallow] bringing back failed: %@", e);
         return;
     }
-    if (front && !UIAccessibilityIsReduceMotionEnabled()) {
+    if (front) {
         [GPStage.shared pour:front inScene:_scene landed:^{ [self openSwitcher]; }];
     } else {
         [self openSwitcher];
