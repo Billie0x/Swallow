@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-version = re.search(r"^Version: (.+)$", (root / "control").read_text(), re.M).group(1)
+version = re.search(r"^Version: (.+)$", (root / "layout/DEBIAN/control").read_text(), re.M).group(1)
 
 
 def group(label=None, footer=None):
@@ -52,8 +52,8 @@ def write(path, value):
     path.write_bytes(plistlib.dumps(value))
 
 
-write("Prefs/Resources/Root.plist", {"title": "Swallow", "items": items})
-write("Prefs/Resources/Info.plist", {
+write("src/Prefs/Resources/Root.plist", {"title": "Swallow", "items": items})
+write("src/Prefs/Resources/Info.plist", {
     "CFBundleDevelopmentRegion": "en", "CFBundleExecutable": "SwallowPrefs", "CFBundleIdentifier": "com.swallow.tweak.prefs",
     "CFBundleDisplayName": "Swallow",
     "CFBundleInfoDictionaryVersion": "6.0", "CFBundlePackageType": "BNDL", "CFBundleShortVersionString": version,

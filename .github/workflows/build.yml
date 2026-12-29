@@ -25,7 +25,7 @@ jobs:
 
       - name: Test the shape
         run: |
-          cc -O2 -Wall -o shape_test swallow/tests/shape_test.c swallow/src/GPShape.c -lm
+          cc -O2 -Wall -o shape_test swallow/tools/tests/shape_test.c swallow/src/GPShape.c -lm
           ./shape_test
 
       - name: Install build tools
@@ -52,7 +52,7 @@ jobs:
 
       - name: Check both are safe on A12 and newer
         run: |
-          version="$(sed -n 's/^Version: //p' swallow/control)"
+          version="$(sed -n 's/^Version: //p' swallow/layout/DEBIAN/control)"
           for scheme in rootless roothide; do
             dpkg-deb -x "build-$scheme"/packages/*.deb "unpacked-$scheme"
             python3 swallow/tools/check_abi.py "unpacked-$scheme"
@@ -84,6 +84,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$GITHUB_REF_NAME" = "v$(sed -n 's/^Version: //p' control)"
+          test "$GITHUB_REF_NAME" = "v$(sed -n 's/^Version: //p' layout/DEBIAN/control)"
           gh release create "$GITHUB_REF_NAME" debs/*.deb --verify-tag --prerelease \
             --title "Swallow ${GITHUB_REF_NAME#v} (beta)" --notes-file docs/release-notes.md

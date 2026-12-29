@@ -12,5 +12,5 @@ Swallow_FRAMEWORKS = UIKit QuartzCore
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
-SUBPROJECTS += Prefs
+SUBPROJECTS += src/Prefs
 include $(THEOS_MAKE_PATH)/aggregate.mk

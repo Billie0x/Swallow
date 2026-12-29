@@ -1,6 +1,6 @@
 #import "GPHeaderView.h"
 #import <QuartzCore/QuartzCore.h>
-#import "../src/GPShape.h"
+#import "../GPShape.h"
 
 UIColor *GPAccent(void) {
     return [UIColor colorWithRed:0.56 green:0.42 blue:0.98 alpha:1];

@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - run: PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tests/sim/run.sh
+      - run: PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tools/tests/sim/run.sh
         timeout-minutes: 18
       - name: Keep the pictures
         if: always()

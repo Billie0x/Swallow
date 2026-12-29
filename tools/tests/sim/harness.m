@@ -2,8 +2,8 @@
 #import <notify.h>
 #import <objc/message.h>
 #import <objc/runtime.h>
-#import "../../src/GPPill.h"
-#import "../../src/GPSwitcher.h"
+#import "../../../src/GPPill.h"
+#import "../../../src/GPSwitcher.h"
 
 void GPTestLog(NSString *format, ...) {
     va_list args;

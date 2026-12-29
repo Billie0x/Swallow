@@ -1,16 +1,16 @@
 #!/bin/bash
 # Tries Swallow in the SpringBoard of simulated iPhones, on a Mac with Xcode. Pictures and logs go to $OUT.
 # PICK=0 tries only the newest iOS version, 1 the one before, and so on.
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../../.."
 OUT="${OUT:-/tmp/swallow-sim}"; mkdir -p "$OUT"
-xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -include tests/sim/log.h \
-  -Itests/sim -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -Wno-objc-method-access -Wno-undeclared-selector \
-  -o "$OUT/swallow.dylib" src/*.m tests/sim/harness.m -x c src/GPShape.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
+xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -include tools/tests/sim/log.h \
+  -Itools/tests/sim -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -Wno-objc-method-access -Wno-undeclared-selector \
+  -o "$OUT/swallow.dylib" src/*.m tools/tests/sim/harness.m -x c src/GPShape.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
 codesign -f -s - "$OUT/swallow.dylib"
 W=$(mktemp -d)
 command -v xcodegen > /dev/null || brew install -q xcodegen > /dev/null
-(cd tests/sim && xcodegen -q)
-xcodebuild build-for-testing -project tests/sim/Touches.xcodeproj -scheme Touches -derivedDataPath "$W" \
+(cd tools/tests/sim && xcodegen -q)
+xcodebuild build-for-testing -project tools/tests/sim/Touches.xcodeproj -scheme Touches -derivedDataPath "$W" \
   -destination "generic/platform=iOS Simulator" ARCHS=arm64 > "$OUT/build.txt" 2>&1 & build=$!
 xcrun simctl list runtimes | tee "$OUT/runtimes.txt"
 ids=$(xcrun simctl list runtimes -j | python3 -c '
@@ -33,7 +33,7 @@ for id in $ids; do
   say methods
   xcrun simctl io "$dev" recordVideo --codec=h264 -f "$D/video.mp4" > /dev/null 2>&1 & rec=$!
   wait "$build"
-  TEST_RUNNER_PICTURES="$D" xcodebuild test-without-building -project tests/sim/Touches.xcodeproj -scheme Touches \
+  TEST_RUNNER_PICTURES="$D" xcodebuild test-without-building -project tools/tests/sim/Touches.xcodeproj -scheme Touches \
     -derivedDataPath "$W" -destination "id=$dev" > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
   sleep 1; kill -INT $rec; wait $rec
   sips -Z 900 "$D"/*.jpg > /dev/null

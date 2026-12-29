@@ -1,5 +1,5 @@
 // Checks the liquid shape on several phones. With an argument, also draws the steps into a PPM file.
-#include "../src/GPShape.h"
+#include "../../src/GPShape.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>

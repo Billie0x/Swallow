@@ -67,9 +67,9 @@ Packages built on Linux or Windows only work on A11 and older iPhones (iPhone X 
 | `src/Tweak.m` | The hooks |
 | `src/GPSwitcher.m` | Dragging, pinching, closing all and bringing back |
 | `src/GPStage.m` | Draws the liquid cards, in a window above the App Switcher |
-| `src/GPShape.c` | The liquid shape, tested by `tests/shape_test.c` |
-| `Prefs/` | The settings page. Its preview uses the same shape |
-| `tests/sim/` | Tries Swallow in the App Switcher of simulated iPhones |
+| `src/GPShape.c` | The liquid shape, tested by `tools/tests/shape_test.c` |
+| `src/Prefs/` | The settings page. Its preview uses the same shape |
+| `tools/tests/sim/` | Tries Swallow in the App Switcher of simulated iPhones |
 | `tools/make_hero.py` | Draws the moving picture above |
 
 </details>

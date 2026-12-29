@@ -7,7 +7,7 @@ SRC="$(cd "$(dirname "$0")/.." && pwd)"
 export THEOS="${THEOS:-$HOME/pullcord-roothide-theos}"
 # Built on the Linux side: file permissions on Windows drives break packaging.
 WORK="$HOME/.cache/swallow-build"
-VERSION="$(sed -n 's/^Version: //p' "$SRC/control")"
+VERSION="$(sed -n 's/^Version: //p' "$SRC/layout/DEBIAN/control")"
 mkdir -p "$SRC/packages" "$WORK"
 python3 "$SRC/tools/make_plists.py"
 
@@ -21,7 +21,7 @@ build() { # one scheme, in its own copy so both can run at the same time
 
 test_c() {
     cc -O1 -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover \
-        -o "$WORK/shape_test" "$SRC/tests/shape_test.c" "$SRC/src/GPShape.c" -lm && "$WORK/shape_test"
+        -o "$WORK/shape_test" "$SRC/tools/tests/shape_test.c" "$SRC/src/GPShape.c" -lm && "$WORK/shape_test"
 }
 
 test_c > "$WORK/test.log" 2>&1 & t=$!

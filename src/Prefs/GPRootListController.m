@@ -2,7 +2,7 @@
 #import <Preferences/PSSpecifier.h>
 #import <Preferences/PSControlTableCell.h>
 #import "GPHeaderView.h"
-#import "../src/GPPrefs.h"
+#import "../GPPrefs.h"
 
 static const CGFloat kHeader = 236, kCredit = 96;
 
