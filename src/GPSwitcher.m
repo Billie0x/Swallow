@@ -10,7 +10,7 @@ static const double kPinchArm = 0.8, kPinchDisarm = 0.55;
 static const CGFloat kHoldLift = 50;         // how far up the finger has to be, in points
 static const CGFloat kHoldStill = 5;         // how much it may move meanwhile
 static const NSTimeInterval kHoldTime = 0.6;
-static const NSTimeInterval kUndoTime = 4;
+static const NSTimeInterval kUndoTime = 5;
 static const NSUInteger kMostCards = 8;      // more than this are never visible at once
 static NSString *const kHidden = @"com.swallow.hidden";
 
@@ -122,6 +122,8 @@ static void stopScrolling(UIView *view, int depth) {
     NSArray<SBAppLayout *> *_toClose;
     NSArray<SBFluidSwitcherItemContainer *> *_gone;
     NSArray<GPCard *> *_goneCards;
+    NSArray<UIView *> *_goneNames;
+    BOOL _finishing;
     GPClear *_clear;
 }
 
@@ -135,6 +137,7 @@ static void stopScrolling(UIView *view, int depth) {
 #pragma mark - The App Switcher opens and closes
 
 - (void)opened:(SBFluidSwitcherViewController *)switcher {
+    BOOL again = !_open;
     _switcher = switcher;
     _scene = switcher.viewIfLoaded.window.windowScene ?: _scene;
     _open = YES;
@@ -143,15 +146,14 @@ static void stopScrolling(UIView *view, int depth) {
         _pinch.delegate = self;
     }
     if (_pinch.view != switcher.view) [switcher.view addGestureRecognizer:_pinch]; // also takes it off the old one
+    if (again && _clear.small) [self closeForReal]; // back in the App Switcher without having asked for them
 }
 
 - (void)leaving {
     _open = NO;
     [self disarm];
     if (!_closing) [self letGo];
-    if (!_clear) return;
-    [self removeClear];
-    after(0.6, ^{ [self closeForReal]; }); // not in the middle of iOS's own animation
+    [_clear shrink]; // the offer stands, also on the Home Screen
 }
 
 - (void)settingsChanged {
@@ -424,6 +426,20 @@ static void stopScrolling(UIView *view, int depth) {
     return [switcher respondsToSelector:@selector(_itemContainerForAppLayoutIfExists:)] ? [switcher _itemContainerForAppLayoutIfExists:layout] : nil;
 }
 
+- (NSArray<UIView *> *)namesOf:(NSArray<SBAppLayout *> *)layouts in:(SBFluidSwitcherViewController *)switcher {
+    NSMutableArray *names = [NSMutableArray new];
+    NSDictionary *over = [switcher respondsToSelector:@selector(visibleOverlayAccessoryViews)] ? [switcher visibleOverlayAccessoryViews] : nil;
+    NSDictionary *under = [switcher respondsToSelector:@selector(visibleUnderlayAccessoryViews)] ? [switcher visibleUnderlayAccessoryViews] : nil;
+    for (NSDictionary *views in @[over ?: @{}, under ?: @{}]) {
+        if (![views isKindOfClass:NSDictionary.class]) continue;
+        for (SBAppLayout *layout in layouts) {
+            UIView *view = views[layout];
+            if ([view isKindOfClass:UIView.class]) [names addObject:view];
+        }
+    }
+    return names;
+}
+
 // The cards on the screen, from front to back
 - (NSArray<SBFluidSwitcherItemContainer *> *)visible:(NSArray<SBAppLayout *> *)layouts in:(SBFluidSwitcherViewController *)switcher {
     NSMutableArray<SBFluidSwitcherItemContainer *> *visible = [NSMutableArray new];
@@ -474,45 +490,50 @@ static void stopScrolling(UIView *view, int depth) {
     _pulledCards = nil;
     _gone = containers;
     _goneCards = cards;
+    _goneNames = [self namesOf:closing in:switcher];
+    for (UIView *name in _goneNames) hide(name);
+    if (GPPrefs.shared.undo && cards.count) {
+        _clear = [GPClear clearInScene:_scene orView:switcher.view count:closing.count undo:^{ [self bringBack]; } done:^{ [self closeForReal]; }];
+    }
     [GPStage.shared swallowHeldAnd:others inScene:_scene done:^{
-        if (GPPrefs.shared.undo && self->_open && cards.count) [self offerUndo];
+        if (self->_clear) [self offerUndo];
         else [self closeForReal];
     }];
 }
 
 // Everything looks closed now, but isn't yet.
 - (void)offerUndo {
-    UIView *root = _switcher.view;
-    GPClear *clear = [[GPClear alloc] initWithFrame:root.bounds count:_toClose.count
-        undo:^{ [self bringBack]; } done:^{ [self closeForReal]; }];
-    _clear = clear;
-    clear.alpha = 0;
-    [root addSubview:clear];
-    [UIView animateWithDuration:0.25 delay:0 options:UIViewAnimationOptionAllowUserInteraction animations:^{ clear.alpha = 1; } completion:nil];
+    GPClear *clear = _clear;
+    [clear appear];
     GPNote(CFSTR("lastAll"), @"waiting for Bring them back");
     after(kUndoTime, ^{
         if (self->_clear == clear) [self closeForReal];
     });
 }
 
-- (void)removeClear {
-    GPClear *old = _clear;
-    _clear = nil;
-    old.userInteractionEnabled = NO;
-    [UIView animateWithDuration:0.15 animations:^{ old.alpha = 0; } completion:^(BOOL finished) { [old removeFromSuperview]; }];
+- (void)showAgain {
+    for (UIView *container in _gone) unhide(container);
+    for (UIView *name in _goneNames) unhide(name);
 }
 
 // Nothing was closed yet, so the cards only have to come out again.
 - (void)bringBack {
     if (!_clear) return;
-    [self removeClear];
+    BOOL home = _clear.small;
+    [_clear leaveSaying:home ? @"Still open" : nil];
+    _clear = nil;
     GPNote(CFSTR("lastAll"), [NSString stringWithFormat:@"brought back %lu", (unsigned long)_toClose.count]);
+    if (home) { // no App Switcher to pour them into
+        [self showAgain];
+        [self forget];
+        return;
+    }
     NSArray *containers = _gone;
     __block NSUInteger left = _goneCards.count;
     [GPStage.shared pour:_goneCards inScene:_scene landed:^(NSUInteger place) {
         unhide(containers[place]);
         if (--left) return;
-        for (UIView *container in containers) unhide(container);
+        [self showAgain];
         [self forget];
     }];
 }
@@ -521,11 +542,15 @@ static void stopScrolling(UIView *view, int depth) {
     _toClose = nil;
     _gone = nil;
     _goneCards = nil;
-    _closing = NO;
+    _goneNames = nil;
+    _closing = _finishing = NO;
 }
 
 - (void)closeForReal {
-    [self removeClear];
+    if (!_closing || _finishing) return;
+    _finishing = YES;
+    [_clear leaveSaying:nil];
+    _clear = nil;
     SBFluidSwitcherViewController *switcher = _switcher;
     NSString *opened = _open ? nil : openApp(); // opened meanwhile, so it stays
     NSMutableArray<SBAppLayout *> *closing = [NSMutableArray new];
@@ -560,7 +585,7 @@ static void stopScrolling(UIView *view, int depth) {
             NSLog(@"[Swallow] closing failed: %@", e);
         }
         GPNote(CFSTR("lastAll"), [NSString stringWithFormat:@"closed %lu, %lu left", (unsigned long)closing.count, (unsigned long)recents().count]);
-        for (UIView *container in self->_gone) unhide(container); // any that iOS kept have to be visible
+        [self showAgain]; // any that iOS kept have to be visible
         [self forget];
     });
 }

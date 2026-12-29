@@ -1,0 +1,10 @@
+name: Touches
+options: {bundleIdPrefix: com.swallow.test, deploymentTarget: {iOS: "15.0"}}
+settings: {CODE_SIGNING_ALLOWED: "NO", GENERATE_INFOPLIST_FILE: "YES", SWIFT_VERSION: "5"}
+targets:
+  Host: {type: application, platform: iOS, sources: [Host.swift]}
+  Touches: {type: bundle.ui-testing, platform: iOS, sources: [Touches.swift], dependencies: [{target: Host}]}
+schemes:
+  Touches:
+    build: {targets: {Host: all, Touches: all}}
+    test: {targets: [Touches], environmentVariables: {PICTURES: "$(PICTURES)"}}

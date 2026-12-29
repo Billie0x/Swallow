@@ -11,5 +11,5 @@
 - (void)reload;
 @end
 
-// Remembers what happened last, for the status at the bottom of the settings page.
+// Writes what happened to the log.
 void GPNote(CFStringRef key, NSString *text);

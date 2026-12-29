@@ -1,16 +1,10 @@
 #import <Preferences/PSListController.h>
 #import <Preferences/PSSpecifier.h>
 #import <Preferences/PSControlTableCell.h>
-#import <sys/utsname.h>
 #import "GPHeaderView.h"
 #import "../src/GPPrefs.h"
 
 static const CGFloat kHeader = 236, kCredit = 96;
-
-static NSString *note(NSString *key) {
-    id value = CFBridgingRelease(CFPreferencesCopyAppValue((__bridge CFStringRef)key, GP_DOMAIN));
-    return [value isKindOfClass:NSString.class] ? value : @"nothing yet";
-}
 
 // Symbol and tile color for each row that has an icon.
 static NSDictionary<NSString *, NSArray *> *rowIcons(void) {
@@ -58,11 +52,6 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
     _credit = [[GPCreditView alloc] initWithFrame:CGRectMake(0, 0, 320, kCredit)];
 }
 
-- (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated];
-    [self reloadSpecifiers]; // shows the latest status
-}
-
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [_header play];
@@ -99,13 +88,6 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
             NSArray *icon = icons[[s propertyForKey:@"key"] ?: @""];
             if (icon) [s setProperty:iconTile(icon[0], icon[1]) forKey:@"iconImage"];
         }
-        CFPreferencesAppSynchronize(GP_DOMAIN);
-        struct utsname phone;
-        uname(&phone);
-        PSSpecifier *status = [PSSpecifier groupSpecifierWithName:@"Status"];
-        [status setProperty:[NSString stringWithFormat:@"iOS %@, %s\nHooks: %@\nLast swipe: %@\nLast close all: %@",
-            UIDevice.currentDevice.systemVersion, phone.machine, note(@"hooks"), note(@"lastSwipe"), note(@"lastAll")] forKey:@"footerText"];
-        [_specifiers addObject:status];
     }
     return _specifiers;
 }

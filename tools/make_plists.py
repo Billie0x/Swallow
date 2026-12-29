@@ -32,7 +32,7 @@ items = [
     switch("pinch", "Pinch to Close All"),
     group(footer="The one-finger way: drag a card up and keep still until it says “Let go to close all”."),
     switch("hold", "Hold a Card Up", on=False),
-    group(footer="Waits four seconds before the apps really close, so “Bring them back” returns them just as they were."),
+    group(footer="Waits five seconds before the apps really close, so “Bring them back” returns them just as they were."),
     switch("undo", "Bring Them Back"),
     group(footer="Closing all leaves the app that is playing music or a podcast."),
     switch("keepPlaying", "Keep the Playing App"),

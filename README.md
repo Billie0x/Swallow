@@ -1,32 +1,82 @@
-# Swallow
+<p align="center">
+  <img src="docs/hero.svg" alt="Swallow: app cards are pulled into the Dynamic Island, swallowed, and poured back out" width="100%">
+</p>
 
-Swipe an app away in the App Switcher and the Dynamic Island swallows it. For iOS 15 to 26, rootless and roothide.
+<p align="center">
+  <a href="https://github.com/Billie0x/Swallow/releases"><img src="https://img.shields.io/github/v/release/Billie0x/Swallow?include_prereleases&label=download&color=e0609a" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/iOS-15%20to%2026-6a5cff" alt="Made for iOS 15 to 26">
+  <img src="https://img.shields.io/badge/jailbreak-rootless%20%7C%20roothide-7a2b8c" alt="Rootless and roothide">
+</p>
 
-- **The effect**: the card pinches, sticks to the island and drains into it. On phones with a notch it goes into the
-  notch; on phones with a Home button and on iPad, a small drop comes out of the top edge for it.
-- **Connected while you drag**: the card stretches and sticks to the island while your finger still holds it.
-- **Pinch to close all**: pinch the cards together with two fingers and they all lean into the island. Let go to close
-  them, or spread your fingers to cancel.
-- **Hold a card up** (off at first): the one-finger way. Drag a card up, keep still, and let go when it says so.
-- **Bring them back**: the apps really close four seconds after closing all, so until then one tap returns them as
-  they were. Leaving the App Switcher or tapping elsewhere closes them right away.
-- The app that is playing audio stays open when closing all. Every part can be turned off in Settings > Swallow.
+<p align="center">
+  <b>Swallow feeds your apps to the Dynamic Island.</b><br>
+  Swipe one away and it stretches, sticks and gets sucked in. Pinch, and they all go.
+</p>
 
-## Build
+<p align="center">
+  <a href="https://github.com/Billie0x/Swallow/releases"><b>⬇️ Download Swallow</b></a>
+</p>
 
-`tools/build.sh` in WSL tests the shape and builds both packages, but **Linux builds only work on A11 and older
-iPhones** (iPhone X, 8 and before). A12 and newer need a Mac: run the "Build" workflow on GitHub Actions.
+## What it does
 
-## iOS versions
+| | |
+|---|---|
+| 🏝️ **Swallowed, not swiped** | Swipe an app up in the App Switcher and it pinches, turns liquid and drains into the island. |
+| 💧 **Connected while you drag** | The card stretches and sticks to the island while your finger still holds it. Pull back down and it springs free. |
+| 🤏 **Pinch to close all** | Pinch the cards together with two fingers and they all lean in. Let go to close them, or spread your fingers to cancel. |
+| ↩️ **Bring them back** | For five seconds after closing all, one tap pours every card back out, just as it was. It waits for you on the Home Screen too. |
+| 🎵 **Keeps the music** | Closing all leaves the app that is playing audio. |
+| ✋ **One-finger way** | Turn on Hold a Card Up: drag a card up, keep still, and let go to close all. |
+| ⚙️ **Your way** | Slow, normal or fast, with or without haptics. Every part has its own switch in Settings. |
 
-The SpringBoard methods used were compared in headers of iOS 15.0, 16.0, 16.5 and 17.0. No SpringBoard headers for
-iOS 18 or 26 were at hand, so there Swallow checks each method as it loads and leaves out what doesn't match. What was
-left out is listed under Status at the bottom of Settings > Swallow, with how the last swipe was noticed.
+**No Dynamic Island?** The cards go into the notch. On iPhones with a Home button and on iPad, a small drop comes out of the top edge for them.
 
-## Code
+## Install
 
-- `src/GPShape.c`: the liquid shape. Plain C, tested by `tests/shape_test.c`.
-- `src/GPStage.m`: draws it, in a window above the App Switcher.
-- `src/GPSwitcher.m`: dragging, pinching, closing all and bringing back.
-- `Prefs/`: the settings page. Its preview uses the same shape.
-- `src/Tweak.m`: the hooks.
+1. Open [Releases](https://github.com/Billie0x/Swallow/releases) on your iPhone and download the file for your jailbreak:
+
+   | Your jailbreak | File |
+   |---|---|
+   | Rootless | `Swallow_…_rootless.deb` |
+   | roothide | `Swallow_…_roothide.deb` |
+
+2. Open it in Sileo or Zebra and install it. It needs PreferenceLoader and your jailbreak's tweak loader.
+3. Respring, open the App Switcher and swipe an app up. Everything else is in **Settings → Swallow**.
+
+> [!NOTE]
+> Swallow is in beta. It is written for iOS 15 to 26, but not every version has been tried on a real iPhone. On a version where something doesn't match, that part stays off and the App Switcher works as usual. If something goes wrong, enter your jailbreak's safe mode and remove Swallow.
+
+**Found a bug?** [Open an issue](https://github.com/Billie0x/Swallow/issues) with your iPhone model, iOS version and jailbreak.
+
+<details>
+<summary><b>Build it yourself</b></summary>
+
+<br>
+
+You need a Mac with [roothide's Theos](https://github.com/roothide/theos), which builds both kinds of package, and the iPhoneOS 16.5 SDK.
+
+```sh
+python3 tools/make_plists.py
+gmake package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless   # or roothide
+```
+
+Packages built on Linux or Windows only work on A11 and older iPhones (iPhone X and earlier). `tools/check_abi.py` tells you which kind you have.
+
+| Where | What |
+|---|---|
+| `src/Tweak.m` | The hooks |
+| `src/GPSwitcher.m` | Dragging, pinching, closing all and bringing back |
+| `src/GPStage.m` | Draws the liquid cards, in a window above the App Switcher |
+| `src/GPShape.c` | The liquid shape, tested by `tests/shape_test.c` |
+| `Prefs/` | The settings page. Its preview uses the same shape |
+| `tests/sim/` | Tries Swallow in the App Switcher of simulated iPhones |
+| `tools/make_hero.py` | Draws the moving picture above |
+
+</details>
+
+<br>
+
+<p align="center">
+  <img src="docs/billie.png" width="64" alt=""><br>
+  <b>Made By Billie</b>
+</p>

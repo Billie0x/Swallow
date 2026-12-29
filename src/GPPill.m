@@ -73,10 +73,41 @@ static UIVisualEffect *glass(void) {
 
 #pragma mark -
 
+// Above the App Switcher and the Home Screen, so nothing they do can cover or remove what's in it
+@interface GPClearWindow : UIWindow
+@end
+@implementation GPClearWindow
+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
+    UIView *hit = [super hitTest:point withEvent:event];
+    return hit == self ? nil : hit;
+}
+- (BOOL)canBecomeKeyWindow { return NO; }
+- (BOOL)_canBecomeKeyWindow { return NO; }
+- (BOOL)_canAffectStatusBarAppearance { return NO; }
+@end
+
 @implementation GPClear {
     UILabel *_title;
     GPPill *_pill;
+    GPClearWindow *_window;
     void (^_done)(void);
+    BOOL _ready;
+}
+
++ (instancetype)clearInScene:(UIWindowScene *)scene orView:(UIView *)view count:(NSUInteger)count undo:(void (^)(void))undo done:(void (^)(void))done {
+    GPClear *clear = [[self alloc] initWithFrame:view.bounds count:count undo:undo done:done];
+    // On iPad the App Switcher turns with the screen, and a window here wouldn't.
+    if (!scene || UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        [view addSubview:clear];
+        return clear;
+    }
+    GPClearWindow *window = clear->_window = [[GPClearWindow alloc] initWithWindowScene:scene];
+    window.frame = clear.frame = scene.coordinateSpace.bounds;
+    window.windowLevel = UIWindowLevelStatusBar + 15; // below the animation
+    window.backgroundColor = UIColor.clearColor;
+    [window addSubview:clear];
+    window.hidden = NO;
+    return clear;
 }
 
 - (instancetype)initWithFrame:(CGRect)frame count:(NSUInteger)count undo:(void (^)(void))undo done:(void (^)(void))done {
@@ -93,7 +124,9 @@ static UIVisualEffect *glass(void) {
     [self addSubview:_title];
     _pill = [GPPill pillWithSymbol:@"arrow.counterclockwise" text:@"Bring them back" action:undo];
     [_pill sizeToFit];
+    _pill.userInteractionEnabled = NO;
     [self addSubview:_pill];
+    _title.alpha = _pill.alpha = 0;
     [self addTarget:self action:@selector(tapped) forControlEvents:UIControlEventTouchUpInside];
     return self;
 }
@@ -102,11 +135,48 @@ static UIVisualEffect *glass(void) {
     [super layoutSubviews];
     CGSize size = self.bounds.size;
     _title.frame = CGRectMake(0, size.height / 2 - 48, size.width, 28);
-    _pill.center = CGPointMake(size.width / 2, size.height / 2 + 18);
+    _pill.center = CGPointMake(size.width / 2, _small ? size.height - 150 : size.height / 2 + 18); // above the Dock
+}
+
+- (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
+    return _small ? CGRectContainsPoint(CGRectInset(_pill.frame, -8, -8), point) : [super pointInside:point withEvent:event];
+}
+
+- (void)appear {
+    _ready = YES;
+    _pill.userInteractionEnabled = YES;
+    [UIView animateWithDuration:0.25 delay:0 options:UIViewAnimationOptionAllowUserInteraction animations:^{
+        self->_title.alpha = self->_small ? 0 : 1;
+        self->_pill.alpha = 1;
+    } completion:nil];
+}
+
+- (void)shrink {
+    if (_small) return;
+    _small = YES;
+    [UIView animateWithDuration:0.3 delay:0 options:UIViewAnimationOptionAllowUserInteraction animations:^{
+        self->_title.alpha = 0;
+        [self setNeedsLayout];
+        [self layoutIfNeeded];
+    } completion:nil];
+}
+
+- (void)leaveSaying:(NSString *)text {
+    self.userInteractionEnabled = NO;
+    if (text) {
+        [_pill setSymbol:@"checkmark" text:text];
+        [_pill sizeToFit];
+        [self setNeedsLayout];
+    }
+    [UIView animateWithDuration:0.15 delay:text ? 0.9 : 0 options:0 animations:^{ self.alpha = 0; } completion:^(BOOL finished) {
+        [self removeFromSuperview];
+        self->_window.hidden = YES;
+        self->_window = nil;
+    }];
 }
 
 - (void)tapped {
-    if (_done) _done();
+    if (_ready && !_small && _done) _done();
 }
 
 @end

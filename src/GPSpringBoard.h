@@ -1,5 +1,5 @@
-// The private SpringBoard methods Swallow uses. Checked against headers of iOS 15.0, 16.0, 16.5 and 17.0.
-// Newer versions may differ, so every use is checked first with respondsToSelector:.
+// The private SpringBoard methods Swallow uses. Checked against headers of iOS 15.0, 16.0, 16.5 and 17.0,
+// and in the simulator of 18.6 and 26.5. Every use is still checked first with respondsToSelector:.
 #import <UIKit/UIKit.h>
 
 @interface SBDisplayItem : NSObject
@@ -20,6 +20,9 @@
 @interface SBFluidSwitcherViewController : UIViewController
 - (NSArray<SBAppLayout *> *)appLayouts;
 - (SBFluidSwitcherItemContainer *)_itemContainerForAppLayoutIfExists:(SBAppLayout *)layout;
+// The app names above the cards, which aren't part of the cards, by app layout
+- (NSDictionary *)visibleOverlayAccessoryViews;
+- (NSDictionary *)visibleUnderlayAccessoryViews;
 - (void)killContainer:(SBFluidSwitcherItemContainer *)container forReason:(long long)reason;
 @end
 

@@ -90,7 +90,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Waits four seconds before the apps really close, so “Bring them back” returns them just as they were.</string>
+			<string>Waits five seconds before the apps really close, so “Bring them back” returns them just as they were.</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>

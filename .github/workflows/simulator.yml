@@ -1,0 +1,31 @@
+# Tries Swallow in simulated iPhones when the sim-test branch is pushed. The pictures go to the sim-results branches.
+name: Simulator
+
+on:
+  push:
+    branches: [sim-test]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: # one has iOS 26, the other 18
+          - {pick: 0, os: macos-latest}
+          - {pick: 1, os: macos-15}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tests/sim/run.sh
+        timeout-minutes: 18
+      - name: Keep the pictures
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/sim"
+          git init -q -b sim-results-${{ matrix.pick }} && git add -A
+          git -c user.name=Swallow -c user.email=actions@users.noreply.github.com commit -q -m "Results of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" sim-results-${{ matrix.pick }}

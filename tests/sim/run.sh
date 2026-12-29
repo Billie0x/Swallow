@@ -1,0 +1,45 @@
+#!/bin/bash
+# Tries Swallow in the SpringBoard of simulated iPhones, on a Mac with Xcode. Pictures and logs go to $OUT.
+# PICK=0 tries only the newest iOS version, 1 the one before, and so on.
+cd "$(dirname "$0")/../.."
+OUT="${OUT:-/tmp/swallow-sim}"; mkdir -p "$OUT"
+xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -include tests/sim/log.h \
+  -Itests/sim -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -Wno-objc-method-access -Wno-undeclared-selector \
+  -o "$OUT/swallow.dylib" src/*.m tests/sim/harness.m -x c src/GPShape.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
+codesign -f -s - "$OUT/swallow.dylib"
+W=$(mktemp -d)
+command -v xcodegen > /dev/null || brew install -q xcodegen > /dev/null
+(cd tests/sim && xcodegen -q)
+xcodebuild build-for-testing -project tests/sim/Touches.xcodeproj -scheme Touches -derivedDataPath "$W" \
+  -destination "generic/platform=iOS Simulator" ARCHS=arm64 > "$OUT/build.txt" 2>&1 & build=$!
+xcrun simctl list runtimes | tee "$OUT/runtimes.txt"
+ids=$(xcrun simctl list runtimes -j | python3 -c '
+import json,sys
+best={}
+for r in json.load(sys.stdin)["runtimes"]:
+    if r["isAvailable"] and r["platform"]=="iOS": best[r["version"].split(".")[0]]=r["identifier"]
+ids=[best[k] for k in sorted(best,key=int,reverse=True)]; pick=sys.argv[1]
+print(*(ids[int(pick):int(pick)+1] if pick else ids))' "$PICK")
+for id in $ids; do
+  tag="${id##*.}"; D="$OUT/$tag"; mkdir -p "$D"; : > "$D/log.txt"; echo "== $tag"
+  dev=$(xcrun simctl create "swallow-$tag" "iPhone 16 Pro" "$id") || continue
+  xcrun simctl boot "$dev"; xcrun simctl bootstatus "$dev" > /dev/null
+  sim() { xcrun simctl spawn "$dev" "$@"; }
+  say() { sim notifyutil -p "com.swallow.test.$1"; }
+  sim launchctl setenv SWALLOW_LOG "$D/log.txt"
+  sim launchctl setenv DYLD_INSERT_LIBRARIES "$OUT/swallow.dylib"
+  sim launchctl stop com.apple.SpringBoard; sleep 15
+  sim launchctl unsetenv DYLD_INSERT_LIBRARIES
+  say methods
+  xcrun simctl io "$dev" recordVideo --codec=h264 -f "$D/video.mp4" > /dev/null 2>&1 & rec=$!
+  wait "$build"
+  TEST_RUNNER_PICTURES="$D" xcodebuild test-without-building -project tests/sim/Touches.xcodeproj -scheme Touches \
+    -derivedDataPath "$W" -destination "id=$dev" > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
+  sleep 1; kill -INT $rec; wait $rec
+  sips -Z 900 "$D"/*.jpg > /dev/null
+  cp ~/Library/Logs/DiagnosticReports/SpringBoard* "$D/" 2>/dev/null
+  xcrun simctl shutdown "$dev"; xcrun simctl delete "$dev"
+  cat "$D/log.txt" | grep -v -- '-\['
+done
+rm -rf "$OUT"/swallow.dylib*
+exit 0
