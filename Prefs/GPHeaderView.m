@@ -3,7 +3,7 @@
 #import "../src/GPShape.h"
 
 UIColor *GPAccent(void) {
-    return [UIColor colorWithRed:0.45 green:0.27 blue:1 alpha:1];
+    return [UIColor colorWithRed:0.56 green:0.42 blue:0.98 alpha:1];
 }
 
 static UIColor *rgb(double r, double g, double b) { return [UIColor colorWithRed:r green:g blue:b alpha:1]; }
@@ -39,20 +39,15 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
 - (instancetype)initWithFrame:(CGRect)frame {
     if (!(self = [super initWithFrame:frame])) return nil;
     self.clipsToBounds = YES;
+    self.backgroundColor = [UIColor colorWithWhite:1 alpha:0.1];
     self.layer.cornerRadius = 24;
     self.layer.cornerCurve = kCACornerCurveContinuous;
-
-    // The same scene as the icon
-    CAGradientLayer *sky = [CAGradientLayer layer];
-    sky.frame = CGRectMake(0, 0, kPhone.width, kPhone.height);
-    sky.colors = @[(id)rgb(0.42, 0.47, 0.97).CGColor, (id)rgb(0.93, 0.38, 0.6).CGColor];
-    [self.layer addSublayer:sky];
-    [self addApp:rgb(1, 0.62, 0.26) x:-50 icon:2];
-    [self addApp:rgb(0.18, 0.78, 1) x:110 icon:112];
+    self.layer.borderWidth = 1;
+    self.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.22].CGColor;
 
     _app = [CAGradientLayer layer];
     _app.frame = CGRectMake(0, 0, kPhone.width, kPhone.height);
-    _app.colors = @[(id)UIColor.blackColor.CGColor, (id)UIColor.whiteColor.CGColor, (id)rgb(0.9, 0.87, 1).CGColor];
+    _app.colors = @[(id)UIColor.blackColor.CGColor, (id)rgb(0.45, 0.76, 1).CGColor, (id)rgb(1, 0.55, 0.78).CGColor];
     _outline = [CAShapeLayer layer];
     _app.mask = _outline;
     [self.layer addSublayer:_app];
@@ -67,18 +62,6 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     self.accessibilityTraits = UIAccessibilityTraitButton;
     [self draw];
     return self;
-}
-
-// An app next to the one in the middle, with its icon above
-- (void)addApp:(UIColor *)color x:(CGFloat)x icon:(CGFloat)iconX {
-    for (int i = 0; i < 2; i++) {
-        CALayer *layer = [CALayer layer];
-        layer.frame = i ? CGRectMake(iconX, 45, 10, 10) : CGRectMake(x, 60, 64, 150);
-        layer.cornerRadius = i ? 3 : 13;
-        layer.cornerCurve = kCACornerCurveContinuous;
-        layer.backgroundColor = color.CGColor;
-        [self.layer addSublayer:layer];
-    }
 }
 
 - (void)dragged:(UIPanGestureRecognizer *)pan {
@@ -166,7 +149,7 @@ static const GPSetup kSetup = {{22, 46, 80, 142}, {40, 9, 44, 13}, 13};
     // Black where it touches the island
     double stop = shape.top / kPhone.height, dark = shape.darkTop;
     _app.locations = @[@(stop), @(stop + 0.02 + 0.28 * dark), @1];
-    _app.colors = @[(id)rgb(1 - dark, 1 - dark, 1 - dark).CGColor, _app.colors[1], _app.colors[2]];
+    _app.colors = @[(id)rgb(0.45 * (1 - dark), 0.76 * (1 - dark), 1 - dark).CGColor, _app.colors[1], _app.colors[2]];
     CGPathRef pill = CGPathCreateWithRoundedRect(at, at.size.height / 2, at.size.height / 2, NULL);
     _island.path = pill;
     [CATransaction commit];
