@@ -169,9 +169,38 @@ static CGRect island(CGSize screen) {
 - (BOOL)_canAffectStatusBarAppearance { return NO; }
 @end
 
+// iOS draws its own island above everything. While that shows something (a recording, music) it has a gray rim, and
+// what grows behind it would look like a second island. So the real one grows along.
+static NSArray<UIWindow *> *realIslands(void) {
+    NSMutableArray *found = [NSMutableArray new];
+    if (kind() != GPKindIsland) return found;
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class]) continue;
+        for (UIWindow *window in [(UIWindowScene *)scene windows]) {
+            if ([NSStringFromClass(window.class) isEqualToString:@"SBSystemApertureWindow"]) [found addObject:window];
+        }
+    }
+    return found;
+}
+
+static void growReal(NSArray<UIWindow *> *windows, CGRect rest, CGRect now) {
+    CGFloat taller = now.size.height - rest.size.height;
+    BOOL same = fabs(taller) < 0.05 && fabs(now.size.width - rest.size.width) < 0.05;
+    CGFloat x = 1 + (now.size.width / rest.size.width - 1) * 0.5; // it is wider already when it shows something
+    CGFloat y = 1 + (taller + MIN(MAX(taller, 0), 1.5)) / rest.size.height; // a little past ours, which stays hidden
+    for (UIWindow *window in windows) {
+        CGRect b = window.bounds;
+        CGPoint middle = CGPointMake(CGRectGetMidX(b) + window.frame.origin.x, CGRectGetMidY(b) + window.frame.origin.y);
+        CATransform3D t = CATransform3DMakeScale(x, y, 1); // around the middle of its top edge
+        t.m41 = (1 - x) * (CGRectGetMidX(rest) - middle.x);
+        t.m42 = (1 - y) * (rest.origin.y - middle.y);
+        window.layer.sublayerTransform = same ? CATransform3DIdentity : t;
+    }
+}
+
 @implementation GPStage {
     GPWindow *_window;
-    CAShapeLayer *_island;
+    NSArray<UIWindow *> *_real;    CAShapeLayer *_island;
     CADisplayLink *_link;
     NSMutableArray<GPDrop *> *_drops;
     CFTimeInterval _last;
@@ -221,6 +250,7 @@ static CGRect island(CGSize screen) {
     _window.frame = scene ? scene.coordinateSpace.bounds : UIScreen.mainScreen.bounds;
     _window.hidden = NO;
     if (_link) return;
+    _real = realIslands();
     _last = CACurrentMediaTime();
     _spring = (GPSpring){0, 0};
     _shown = 0;
@@ -417,6 +447,8 @@ static CGRect island(CGSize screen) {
     if (_drops.count || _belly || _pressed || _fat > 0.01 || fabs(_spring.bulge) > 0.01 || fabs(_spring.speed) > 0.05 || (kind() == GPKindPlain && _shown > 0.01)) return;
     [_link invalidate];
     _link = nil;
+    growReal(_real, CGRectMake(0, 0, 1, 1), CGRectMake(0, 0, 1, 1)); // as iOS made it
+    _real = nil;
     BOOL fading = NO;
     for (UIView *view in _window.subviews) fading |= [view isKindOfClass:GPDrop.class];
     if (!fading) _window.hidden = YES;
@@ -489,7 +521,7 @@ static CGRect island(CGSize screen) {
     GPSpringStep(&_spring, now - _burped < 1.2 ? GPElastic : motion, full || _pressed ? 1 : 0, step);
     _shown += ((_drops.count || _belly || _pressed ? 1 : 0) - _shown) * (1 - exp(-step * 28));
 
-    CGRect at = island(_window.bounds.size);
+    CGRect rest = island(_window.bounds.size), at = rest;
     at = CGRectInset(at, -at.size.width * 0.05 * _spring.bulge, 0);
     at.size.height *= 1 + 0.16 * _spring.bulge;
     at = CGRectInset(at, -34 * _fat, 0);
@@ -500,6 +532,7 @@ static CGRect island(CGSize screen) {
     CGPathRef path = CGPathCreateWithRoundedRect(at, MAX(round, 0), MAX(round, 0), NULL);
     _island.path = path;
     CGPathRelease(path);
+    growReal(_real, rest, at);
 
     [CATransaction commit];
 }

@@ -140,6 +140,26 @@ __attribute__((constructor)) static void start(void) {
     if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
     GPTestLog(@"in SpringBoard, iOS %@", NSProcessInfo.processInfo.operatingSystemVersionString);
     on("dump", ^{ dump(); });
+    on("rim", ^{ // iOS's own island as it looks during a recording, which a simulator can't do
+        for (UIWindow *w in windows()) if ([NSStringFromClass(w.class) isEqualToString:@"SBSystemApertureWindow"]) {
+            CGRect r = CGRectInset([GPStage islandIn:UIScreen.mainScreen.bounds.size], -20, 0.3);
+            UIView *rim = [[UIView alloc] initWithFrame:r];
+            rim.backgroundColor = UIColor.blackColor;
+            rim.layer.cornerRadius = r.size.height / 2;
+            rim.layer.borderWidth = 1;
+            rim.layer.borderColor = UIColor.lightGrayColor.CGColor;
+            UIView *dot = [[UIView alloc] initWithFrame:CGRectMake(12, r.size.height / 2 - 5, 10, 10)];
+            dot.backgroundColor = UIColor.redColor;
+            dot.layer.cornerRadius = 5;
+            [rim addSubview:dot];
+            [w addSubview:rim];
+            GPTestLog(@"  rim in %@ frame %@ hidden %d", w, NSStringFromCGRect(w.frame), w.hidden);
+        }
+    });
+    on("real", ^{
+        for (UIWindow *w in windows()) if ([NSStringFromClass(w.class) isEqualToString:@"SBSystemApertureWindow"])
+            GPTestLog(@"  real island %@", CATransform3DIsIdentity(w.layer.sublayerTransform) ? @"as iOS made it" : NSStringFromCGAffineTransform(CATransform3DGetAffineTransform(w.layer.sublayerTransform)));
+    });
     on("cards", ^{ for (UIWindow *w in windows()) cards(w); });
     for (int i = 0; i < 11; i++) {
         on([NSString stringWithFormat:@"animation%d", i].UTF8String, ^{ set(CFSTR("animation"), @(i)); set(CFSTR("speed"), @0.25); });

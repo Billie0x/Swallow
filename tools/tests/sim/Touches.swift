@@ -185,11 +185,12 @@ final class Touches: XCTestCase {
         XCTAssert(XCUIApplication(bundleIdentifier: "com.apple.Preferences").wait(for: .runningForeground, timeout: 10), "the app that came back doesn't open")
         sleep(1); picture("spit-opened")
         openSwitcher(); say("dump")
-        // Three in a row: a full belly
+        // Three in a row: a full belly, which the real island has to follow
+        say("rim")
         for i in 0..<3 {
             say("SWIPE")
             at(0.5, 0.6).press(forDuration: 0.05, thenDragTo: at(0.5, 0.1), withVelocity: 1500, thenHoldForDuration: 0)
-            usleep(250_000); picture("belly\(i)"); usleep(250_000)
+            usleep(250_000); picture("belly\(i)"); say("real"); usleep(150_000)
         }
         at(0.5, 0.998).press(forDuration: 0.02, thenDragTo: at(0.5, 0.6), withVelocity: 3000, thenHoldForDuration: 0)
         say("SPIT HOME"); let opened = logged("lastSpit: opened")
@@ -199,6 +200,9 @@ final class Touches: XCTestCase {
         XCTAssert(XCUIApplication(bundleIdentifier: last("lastSpit: opened ")).wait(for: .runningForeground, timeout: 10), "the app didn't open")
         sleep(2); picture("spit-home"); say("normal")
         XCTAssertEqual(logged("FROZEN"), frozen, "the phone froze")
+        XCTAssert(logged("real island [") > 0, "the real island didn't grow")
+        sleep(4); say("real"); picture("rim-after")
+        XCTAssert(last("real island ").hasPrefix("as iOS"), "the real island stayed big")
         XCTAssertEqual(logged("lastSpit: opened"), opened + 1, "the app didn't open")
     }
 

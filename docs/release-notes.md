@@ -1,16 +1,12 @@
-## New
+## Fixed
 
-- **Spit it back:** swiped the wrong app? Touch and hold the island within eight seconds and it pops back out.
-- **Black hole:** when you close all, the cards circle the island and spiral in one by one.
-- **An animation per app:** Burn for one, Smoke for another. It's in Settings → Swallow → Animation per App.
-- **App colors:** the liquid, smoke and embers take the color of the app.
-- **Full belly:** the island gets fatter with every app, and burps after three or more.
-- **Sounds:** one for every animation. They are off at first, and quiet in silent mode.
-- **Stats:** how many apps it has swallowed, and its favorite snack. Counted on your phone only.
+- **A second island behind the real one:** while the Dynamic Island was showing something, such as a screen recording, a black shape stuck out from under it when it swallowed an app. The real island now grows with it, so there is only one.
 
-Each one has its own switch or row in Settings. Your settings are kept when you update.
+## New in 1.5
 
-A spat-out app is back in the App Switcher, but it was closed, so it starts fresh when you open it. Bring them back, after closing all, still returns apps just as they were.
+Spit it back, Black hole, an animation per app, app colors, Full belly, sounds and stats. [Read about them here.](https://github.com/Billie0x/Swallow/releases/tag/v1.5.0)
+
+Your settings are kept when you update.
 
 ### Which file?
 
