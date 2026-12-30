@@ -7,6 +7,7 @@
 // picture: makes the card's content, asked for again when the effect changes
 - (instancetype)initWithSize:(CGSize)size scale:(CGFloat)scale middle:(CGFloat)middle top:(CGFloat)top
     back:(UIColor *)back picture:(UIView *(^)(void))picture;
+@property (nonatomic, strong) UIColor *tint; // of the app
 - (void)show:(GPPose)pose of:(GPEffect)effect bulge:(double)bulge;
 @end
 

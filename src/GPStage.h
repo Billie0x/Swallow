@@ -5,6 +5,9 @@
 @property (nonatomic, strong) UIView *picture;
 @property (nonatomic) CGRect frame;
 @property (nonatomic, weak) UIView *view; // the real one
+@property (nonatomic, copy) NSString *bundle; // the app
+@property (nonatomic, strong) NSNumber *effect; // the animation it went with, which is also how it comes back
+@property (nonatomic) BOOL hole; // it went with Black hole
 + (CGRect)frameOfView:(UIView *)view; // on the screen
 + (instancetype)cardOfView:(UIView *)view; // nil if it can't be pictured or isn't on the screen
 @end
@@ -18,9 +21,13 @@
 - (void)pour:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene landed:(void (^)(NSUInteger place))landed;
 
 // Cards in the hand: they follow the real ones and reach for the island. One set at a time.
-- (void)hold:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene;
+- (void)hold:(NSArray<GPCard *> *)cards all:(BOOL)all inScene:(UIWindowScene *)scene; // all: a pinch, to close all of them
 - (void)pull:(double)amount;              // 0 = plain cards, 1 = stuck to the island
 - (void)letGo:(void (^)(void))back;       // springs back; `back` runs when they are plain cards again
 - (void)dropHeld;                         // gone at once
-- (void)swallowHeldAnd:(NSArray<GPCard *> *)others inScene:(UIWindowScene *)scene done:(void (^)(void))done;
+- (void)swallowHeldAnd:(NSArray<GPCard *> *)others all:(BOOL)all inScene:(UIWindowScene *)scene done:(void (^)(void))done;
+
++ (CGRect)islandIn:(CGSize)screen;
+- (void)press:(BOOL)pressed inScene:(UIWindowScene *)scene; // a finger is on the island
+- (void)digest;                                             // no more to come: gets thin again
 @end

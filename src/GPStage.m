@@ -3,8 +3,11 @@
 #import "GPFigure.h"
 #import "GPMotion.h"
 #import "GPPrefs.h"
+#import "GPSound.h"
+#import "GPColor.h"
 
 static const CFTimeInterval kStagger = 0.075, kPhoneGap = 0.09;
+static const int kFull = 3; // cards that make it burp
 
 static CGFloat displayCorner(void) {
     static CGFloat corner;
@@ -82,13 +85,16 @@ static CGRect island(CGSize screen) {
 @property (nonatomic) BOOL reversed, thumped, finished;
 @property (nonatomic) GPMotion motion;
 @property (nonatomic) double from;          // how far it was when let go
+@property (nonatomic) int place, count;     // on its orbit
+@property (nonatomic) double end;           // when the last one is in, on Black hole's clock
+@property (nonatomic) BOOL hole, sounded, inHole; // inHole: was already circling in the hand
 @property (nonatomic) BOOL held, relaxing; // in the hand; on the way back to a plain card
 @property (nonatomic) double pull, goal;   // how far it is stretched, and should be
 @property (nonatomic, copy) void (^done)(void);
+@property (nonatomic, strong) GPCard *source;
 @end
 
 @implementation GPDrop {
-    GPCard *_source;
     CGRect _rest; // where the card is without the motion
 }
 
@@ -104,6 +110,42 @@ static CGRect island(CGSize screen) {
 
 - (void)follow {
     self.card = _rest = _source.liveFrame;
+    if (self.hole) [self orbitAt:self.pull / GP_HELD * GP_REACH];
+}
+
+- (GPRect)orbitAt:(double)seconds {
+    CGRect i = [GPStage islandIn:self.bounds.size];
+    GPOrbit at = GPOrbitAt((GPRect){_rest.origin.x, _rest.origin.y, _rest.size.width, _rest.size.height},
+        (GPRect){i.origin.x, i.origin.y, i.size.width, i.size.height}, MIN(self.bounds.size.width, self.bounds.size.height), self.place, self.count, seconds);
+    self.card = CGRectMake(at.card.x, at.card.y, at.card.w, at.card.h);
+    self.layer.zPosition = at.depth * 4 - self.place * 0.01; // those in front cover the others; the island is above all
+    return at.card;
+}
+
+- (double)plungeTime { return GPSeconds(self.motion, self.effect, NO, 0) * 0.75; }
+
+// Black hole, `gone` seconds after it began. Returns how far it is.
+- (double)circle:(double)gone {
+    double own = GPPlunge(self.place) + self.plungeTime, now;
+    if (self.reversed) {
+        now = self.end - gone;
+        if (now <= 0) { // back in its place
+            double settle = GPSettle(self.motion), s = settle > 0 ? -now / settle : 1;
+            self.finished = s >= 1;
+            GPRect r = GPPosed((GPRect){_rest.origin.x, _rest.origin.y, _rest.size.width, _rest.size.height}, GPSettleAt(self.motion, s));
+            self.card = CGRectMake(r.x, r.y, r.w, r.h);
+            return 0;
+        }
+    } else {
+        now = gone + (self.inHole ? self.from / GP_HELD * GP_REACH : 0);
+        self.finished = now >= own;
+    }
+    GPRect orbit = [self orbitAt:now];
+    GPPose pose = GPPoseAt(self.motion, self.effect, NO, 0, (now - GPPlunge(self.place)) / self.plungeTime);
+    GPRect r = GPPosed(orbit, pose);
+    self.card = CGRectMake(r.x, r.y, r.w, r.h);
+    double stretched = self.inHole || self.reversed ? 0 : self.from * MAX(1 - gone / 0.25, 0); // it was stuck to the island in the hand
+    return MAX(pose.t, stretched);
 }
 
 // Returns how far it is.
@@ -136,7 +178,11 @@ static CGRect island(CGSize screen) {
     GPSpring _spring;
     double _shown; // of the drop on phones without an island
     void (^_back)(void);
-    GPEffect _effect; // of the cards that went last, which is also how they come back
+    GPEffect _effect; // of the cards that went last, without one of their own
+    int _belly;       // cards eaten
+    double _fat;      // how much of it shows
+    CFTimeInterval _fed, _burped;
+    BOOL _pressed;
 }
 
 + (instancetype)shared {
@@ -157,6 +203,8 @@ static CGRect island(CGSize screen) {
     if (prefs.surprise) _effect = (GPEffect)((_effect + 1 + arc4random_uniform(GP_EFFECTS - 1)) % GP_EFFECTS); // never the same twice
     else _effect = (GPEffect)prefs.animation;
 }
+
++ (CGRect)islandIn:(CGSize)screen { return island(screen); }
 
 - (void)openInScene:(UIWindowScene *)scene {
     if (!_window || (scene && _window.windowScene != scene && !_drops.count)) {
@@ -185,7 +233,13 @@ static CGRect island(CGSize screen) {
 - (NSArray<GPDrop *> *)add:(NSArray<GPCard *> *)cards below:(GPDrop *)above {
     NSMutableArray *added = [NSMutableArray new];
     for (GPCard *card in cards) {
-        GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds effect:_effect];
+        if (!card.effect) {
+            id own = card.bundle ? GPPrefs.shared.perApp[card.bundle] : nil;
+            NSInteger effect = [own respondsToSelector:@selector(integerValue)] ? [own integerValue] : -1;
+            card.effect = effect >= 0 && effect < GP_EFFECTS ? @(effect) : @(_effect);
+        }
+        GPDrop *drop = [[GPDrop alloc] initWithCard:card island:island(_window.bounds.size) bounds:_window.bounds effect:(GPEffect)card.effect.intValue];
+        if (GPPrefs.shared.colors) drop.tint = GPAppColor(card.bundle);
         if (above) [_window insertSubview:drop belowSubview:above];
         else [_window addSubview:drop];
         above = drop;
@@ -209,8 +263,22 @@ static CGRect island(CGSize screen) {
         drop.start = start;
         start += kStagger / speed;
     }
-    drops.lastObject.done = done;
+    [self when:drops done:done];
     [self draw:CACurrentMediaTime()];
+}
+
+// The animations differ in length, so the last to start may not be the last to end.
+- (void)when:(NSArray<GPDrop *> *)drops done:(void (^)(void))done {
+    __block NSUInteger left = drops.count;
+    if (done) for (GPDrop *drop in drops) drop.done = ^{ if (!--left) done(); };
+}
+
+- (void)placeOnOrbit:(NSArray<GPDrop *> *)drops {
+    [drops enumerateObjectsUsingBlock:^(GPDrop *drop, NSUInteger i, BOOL *stop) {
+        drop.hole = YES;
+        drop.place = (int)i;
+        drop.count = (int)drops.count;
+    }];
 }
 
 - (void)swallow:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene done:(void (^)(void))done {
@@ -225,9 +293,19 @@ static CGRect island(CGSize screen) {
     NSArray<GPDrop *> *drops = [self add:cards below:nil];
     double speed = GPPrefs.shared.speed;
     CFTimeInterval start = CACurrentMediaTime() + kPhoneGap; // the island bulges first
+    BOOL hole = cards.firstObject.hole;
+    double end = 0;
+    if (hole) {
+        [self placeOnOrbit:drops];
+        for (GPDrop *drop in drops) {
+            drop.motion = (GPMotion)GPPrefs.shared.motion;
+            end = MAX(end, GPPlunge(drop.place) + drop.plungeTime);
+        }
+    }
     [drops enumerateObjectsWithOptions:NSEnumerationReverse usingBlock:^(GPDrop *drop, NSUInteger i, BOOL *stop) {
         drop.reversed = YES;
-        drop.start = start + (drops.count - 1 - i) * kStagger / speed; // the front one lands last, on top
+        drop.end = end;
+        drop.start = start + (hole ? 0 : (drops.count - 1 - i) * kStagger / speed); // the front one lands last, on top
         drop.motion = (GPMotion)GPPrefs.shared.motion;
         drop.duration = GPSeconds(drop.motion, drop.effect, YES, 0) / speed;
         drop.done = ^{ landed(i); };
@@ -243,11 +321,16 @@ static CGRect island(CGSize screen) {
     return held;
 }
 
-- (void)hold:(NSArray<GPCard *> *)cards inScene:(UIWindowScene *)scene {
+- (void)hold:(NSArray<GPCard *> *)cards all:(BOOL)all inScene:(UIWindowScene *)scene {
     [self dropHeld];
     [self openInScene:scene];
     [self chooseEffect];
-    for (GPDrop *drop in [self add:cards below:nil]) drop.held = YES;
+    NSArray<GPDrop *> *drops = [self add:cards below:nil];
+    for (GPDrop *drop in drops) drop.held = YES;
+    if (all && GPPrefs.shared.blackHole) {
+        [self placeOnOrbit:drops];
+        for (GPDrop *drop in drops) drop.inHole = YES;
+    }
     [self draw:CACurrentMediaTime()];
 }
 
@@ -275,13 +358,33 @@ static CGRect island(CGSize screen) {
     }
 }
 
-- (void)swallowHeldAnd:(NSArray<GPCard *> *)others inScene:(UIWindowScene *)scene done:(void (^)(void))done {
+- (void)swallowHeldAnd:(NSArray<GPCard *> *)others all:(BOOL)all inScene:(UIWindowScene *)scene done:(void (^)(void))done {
     NSArray<GPDrop *> *held = self.held;
     _back = nil;
     for (GPDrop *drop in held) drop.held = drop.relaxing = drop.thumped = NO;
     if (held.count || others.count) [self openInScene:scene];
     if (!held.count) [self chooseEffect];
-    [self send:[held arrayByAddingObjectsFromArray:[self add:others below:held.lastObject]] done:done];
+    NSArray<GPDrop *> *drops = [held arrayByAddingObjectsFromArray:[self add:others below:held.lastObject]];
+    if (!all || !GPPrefs.shared.blackHole) {
+        [self send:drops done:done];
+        return;
+    }
+    if (!drops.count) {
+        if (done) done();
+        return;
+    }
+    [self placeOnOrbit:drops];
+    double speed = GPPrefs.shared.speed;
+    CFTimeInterval start = CACurrentMediaTime();
+    for (GPDrop *drop in drops) {
+        drop.source.hole = YES;
+        drop.motion = (GPMotion)GPPrefs.shared.motion;
+        drop.from = drop.pull;
+        drop.start = start;
+        drop.duration = 1 / speed;
+    }
+    [self when:drops done:done];
+    [self draw:CACurrentMediaTime()];
 }
 
 - (void)tick {
@@ -290,6 +393,10 @@ static CGRect island(CGSize screen) {
     for (GPDrop *drop in _drops.copy) {
         if (!drop.finished) continue;
         [_drops removeObject:drop];
+        if (!drop.held) {
+            _belly = GPPrefs.shared.belly ? MAX(_belly + (drop.reversed ? -1 : 1), 0) : 0;
+            _fed = now;
+        }
         if (drop.reversed) {
             [UIView animateWithDuration:0.2 delay:0.05 options:UIViewAnimationOptionCurveEaseOut
                 animations:^{ drop.alpha = 0; } completion:^(BOOL finished) { [drop removeFromSuperview]; [self closeIfIdle]; }];
@@ -307,12 +414,30 @@ static CGRect island(CGSize screen) {
 }
 
 - (void)closeIfIdle {
-    if (_drops.count || fabs(_spring.bulge) > 0.01 || fabs(_spring.speed) > 0.05 || (kind() == GPKindPlain && _shown > 0.01)) return;
+    if (_drops.count || _belly || _pressed || _fat > 0.01 || fabs(_spring.bulge) > 0.01 || fabs(_spring.speed) > 0.05 || (kind() == GPKindPlain && _shown > 0.01)) return;
     [_link invalidate];
     _link = nil;
     BOOL fading = NO;
     for (UIView *view in _window.subviews) fading |= [view isKindOfClass:GPDrop.class];
     if (!fading) _window.hidden = YES;
+}
+
+- (void)press:(BOOL)pressed inScene:(UIWindowScene *)scene {
+    _pressed = pressed;
+    if (pressed) [self openInScene:scene];
+}
+
+- (void)digest {
+    if (_belly && _belly < kFull) _belly = 0; // a full one still burps
+}
+
+- (void)burpAt:(CFTimeInterval)now {
+    _belly = 0;
+    _burped = now;
+    _spring.speed = 34;
+    GPPlay(GP_BURP);
+    if (GPPrefs.shared.haptics) [[[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleRigid] impactOccurred];
+    GPNote(CFSTR("belly"), @"burped");
 }
 
 - (void)draw:(CFTimeInterval)now {
@@ -334,27 +459,41 @@ static CGRect island(CGSize screen) {
             t = drop.pull;
             [drop follow];
             if (t < 0.2) drop.thumped = NO; // so it is felt again the next time it sticks
+        } else if (drop.hole) {
+            t = [drop circle:MAX(now - drop.start, 0) * GPPrefs.shared.speed];
         } else {
             double p = (now - drop.start) / drop.duration;
             drop.finished = p >= 1;
             t = [drop poseAt:p];
         }
         [drop show:t];
+        if (!drop.held && !drop.sounded && !drop.reversed && now >= drop.start && (!drop.hole || t > 0.02)) {
+            drop.sounded = YES;
+            GPPlay(drop.effect);
+        }
         double arrival = GPArrival(drop.effect);
         full |= t > arrival && !drop.finished;
         if (!drop.thumped && (drop.reversed ? t < MAX(arrival, 0.7) : t > arrival + 0.03)) {
             drop.thumped = YES;
             GPSpringKick(&_spring, motion);
             [self thump];
+            if (drop.reversed) GPPlay(GP_POP);
         }
     }
 
-    GPSpringStep(&_spring, motion, full ? 1 : 0, step);
-    _shown += ((_drops.count ? 1 : 0) - _shown) * (1 - exp(-step * 28));
+    if (_belly && !_drops.count) {
+        if (_belly >= kFull && now - _fed > 0.7) [self burpAt:now];
+        else if (now - _fed > 6) _belly = 0;
+    }
+    _fat += (MIN(_belly, 6) / 6.0 - _fat) * (1 - exp(-step * (_belly ? 9 : 16)));
+    GPSpringStep(&_spring, now - _burped < 1.2 ? GPElastic : motion, full || _pressed ? 1 : 0, step);
+    _shown += ((_drops.count || _belly || _pressed ? 1 : 0) - _shown) * (1 - exp(-step * 28));
 
     CGRect at = island(_window.bounds.size);
     at = CGRectInset(at, -at.size.width * 0.05 * _spring.bulge, 0);
     at.size.height *= 1 + 0.16 * _spring.bulge;
+    at = CGRectInset(at, -34 * _fat, 0);
+    at.size.height += 24 * _fat;
     if (kind() == GPKindPlain) at.origin.y -= (1 - _shown) * (CGRectGetMaxY(at) + 2);
     CGFloat round = MIN(at.size.height, at.size.width) / 2;
     if (kind() == GPKindNotch) round = MIN(round, 20);

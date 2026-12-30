@@ -46,6 +46,7 @@ static const CGSize kStage = {150, 290};
         _figure.tag = effect; // the figure itself may have settled for Liquid
         [_stage addSubview:_figure];
     }
+    if (_figure.tint != _tint) _figure.tint = _tint;
     GPRect r = GPPosed((GPRect){GPMiniCard.origin.x, GPMiniCard.origin.y, GPMiniCard.size.width, GPMiniCard.size.height}, pose);
     _figure.card = CGRectMake(r.x, r.y, r.w, r.h);
     [_figure show:pose.t];

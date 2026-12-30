@@ -55,9 +55,12 @@ static const GPPose kRest = {0, 0, 1, 1};
     _effect = (GPEffect)MIN(MAX((NSInteger)stored(CFSTR("animation"), 0), 0), GP_EFFECTS - 1);
     _motion = (GPMotion)MIN(MAX((NSInteger)stored(CFSTR("motion"), GPBounce), 0), GP_MOTIONS - 1);
     _surprise = stored(CFSTR("surprise"), 0) != 0;
+    [self loadColors];
     _speed = stored(CFSTR("speed"), 1);
     [NSNotificationCenter.defaultCenter postNotificationName:GPMoved object:nil];
 }
+
+- (void)loadColors { _colors = stored(CFSTR("colors"), 1) != 0; }
 
 - (void)choose:(GPEffect)effect {
     [[UISelectionFeedbackGenerator new] selectionChanged];

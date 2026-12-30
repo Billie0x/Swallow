@@ -246,6 +246,43 @@ static void testMotion(GPMotion motion) {
     check(most > 0.5 && most < 2.2 && rest < 0.05, kMotions[motion], "lets the island come to rest");
 }
 
+static void testOrbit(void) {
+    const GPRect island = {138, 14, 126, 37.3}, cards[] = {{66, 140, 270, 587}, {-200, 140, 270, 587}, {330, 140, 270, 587}, {70, 90, 120, 200}};
+    static GPPieces p;
+    int inPlace = 1, steady = 1, near = 1, open = 1, turns = 1;
+    for (int c = 0; c < 4; c++) for (int n = 1; n <= 8; n++) for (int k = 0; k < n; k++) {
+        GPOrbit was = GPOrbitAt(cards[c], island, 402, k, n, 0);
+        inPlace &= fabs(was.card.x - cards[c].x) + fabs(was.card.y - cards[c].y) + fabs(was.card.w - cards[c].w) + fabs(was.card.h - cards[c].h) < 1e-6;
+        int front = 0, behind = 0;
+        double end = GPPlunge(k) + 1;
+        for (double s = 0; s < end; s += 1 / 1000.0) {
+            GPOrbit now = GPOrbitAt(cards[c], island, 402, k, n, s);
+            double x = now.card.x + now.card.w / 2, y = now.card.y + now.card.h / 2;
+            steady &= hypot(x - was.card.x - was.card.w / 2, y - was.card.y - was.card.h / 2) < 6 && fabs(now.card.w - was.card.w) < 2;
+            steady &= isfinite(x + y) && now.card.w > 20 && now.card.w <= cards[c].w * 1.05;
+            if (s > GP_GATHER) near &= x > 0 && x < 402 && y > -60 && y < 200;
+            front |= now.depth > 0.3;
+            behind |= now.depth < -0.3;
+            was = now;
+        }
+        turns &= front && behind;
+    }
+    for (int e = GPVortex; e < GP_EFFECTS; e++) for (int i = 0; i <= 200; i++) { // on the way in from there
+        GPSetup small = {GPOrbitAt(cards[0], island, 402, i % 8, 8, 0.8 + i / 200.0).card, island, 8};
+        GPPiecesAt((GPEffect)e, &small, i / 200.0, &p);
+        for (int k = 0; k < p.faceCount; k++) open &= openness(&p, p.faces[k]) > -0.01;
+    }
+    check(inPlace, "Black hole", "starts exactly on the card");
+    check(steady, "Black hole", "never jumps");
+    check(near, "Black hole", "stays around the island");
+    check(turns, "Black hole", "goes around it");
+    check(open, "Black hole", "turns no piece inside out");
+    for (int m = 0; m < GP_MOTIONS; m++) {
+        GPPose a = GPSettleAt((GPMotion)m, 0), z = GPSettleAt((GPMotion)m, 1);
+        check(fabs(a.t) + fabs(a.down) + fabs(a.wide - 1) + fabs(a.tall - 1) < 1e-6 && z.t == 0 && z.down == 0, kMotions[m], "settles in place");
+    }
+}
+
 static void picture(double u, double v, double *rgb) { // stripes and a ring show how it bends
     int check = ((int)(u * 6) + (int)(v * 13)) & 1;
     double r = hypot(u - 0.5, (v - 0.4) * 2.16), ring = r > 0.28 && r < 0.36;
@@ -304,6 +341,7 @@ int main(int argc, char **argv) {
         for (int e = GPLiquid + 1; e < GP_EFFECTS; e++) testEffect(&phones[i], (GPEffect)e);
     }
     for (int m = 0; m < GP_MOTIONS; m++) testMotion((GPMotion)m);
+    testOrbit();
     if (argc > 1) draw(&phones[argc > 2 ? atoi(argv[2]) : 0], argv[1]);
     return failed;
 }

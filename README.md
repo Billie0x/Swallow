@@ -41,14 +41,21 @@ How the cards move is up to you too. **Bounce** crouches, jumps in, and bounces 
 | 💧 **Connected while you drag** | The card reaches for the island while your finger still holds it. Pull back down and it springs free. |
 | 🤏 **Pinch to close all** | Pinch the cards together with two fingers and they all lean in. Let go to close them, or spread your fingers to cancel. |
 | ↩️ **Bring them back** | For five seconds after closing all, one tap pours every card back out, just as it was. It waits for you on the Home Screen too. |
+| 👅 **Spit it back** | Swiped the wrong app? Touch and hold the island within eight seconds and it pops back out. |
+| 🌀 **Black hole** | Close them all and the cards circle the island, then spiral in one by one. |
 | 🎵 **Keeps the music** | Closing all leaves the app that is playing audio. |
 | ✋ **One-finger way** | Turn on Hold a Card Up: drag a card up, keep still, and let go to close all. |
+| 🎨 **App colors** | The liquid, smoke and embers take the color of the app that is being swallowed. |
+| 📱 **An animation per app** | Burn for one, Smoke for another. The rest use the one you picked. |
+| 🫃 **Full belly** | The island gets fatter with every app you feed it. After three or more, it burps. |
+| 🔊 **Sounds** | A gulp, a crackle, breaking glass: one for every animation. Off at first, and quiet in silent mode. |
+| 📊 **Stats** | How many apps it has swallowed, and its favorite snack. Counted on your phone only. |
 | ⚙️ **Your way** | Slow, normal or fast, with or without haptics. The settings page plays every animation and motion live, and every part has its own switch. |
 
 <p align="center">
   <img src="docs/settings-light.png" width="300" alt="Swallow's settings page, with a live preview in the banner">
   &nbsp;&nbsp;
-  <img src="docs/settings-dark.png" width="300" alt="The same page in dark mode">
+  <img src="docs/settings-dark.png" width="300" alt="The end of the page in dark mode, with the stats">
 </p>
 
 **No Dynamic Island?** The cards go into the notch. On iPhones with a Home button and on iPad, a small drop comes out of the top edge for them.
@@ -90,11 +97,14 @@ Packages built on Linux or Windows only work on A11 and older iPhones (iPhone X 
 | `src/GPSwitcher.m` | Dragging, pinching, closing all and bringing back |
 | `src/GPStage.m` | Runs the animations, in a window above the App Switcher |
 | `src/GPFigure.m` | Draws one card |
-| `src/GPMotion.c` | The four motions, and the island's spring |
+| `src/GPMotion.c` | The four motions, Black hole's orbit, and the island's spring |
+| `src/GPMouth.m` | Feels a finger on the island, for Spit it back |
+| `src/GPColor.m`, `src/GPSound.m` | The colors of the apps, and the sounds |
 | `src/GPShape.c`, `src/GPEffect.c` | The shapes of Liquid and of the others, tested by `tools/tests/shape_test.c` |
 | `src/Prefs/` | The settings page. Its preview uses the same shapes |
 | `tools/tests/sim/` | Tries Swallow in the App Switcher of simulated iPhones |
 | `tools/make_hero.py` | Draws the moving pictures above |
+| `tools/make_sounds.py` | Makes every sound from scratch |
 
 </details>
 

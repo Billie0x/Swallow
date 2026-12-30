@@ -26,7 +26,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Swipe left for more. Surprise Me plays a different one each time.</string>
+			<string>Swipe left for more. Surprise Me plays a different one each time. App Colors gives the liquid, smoke and embers the color of the app.</string>
 			<key>label</key>
 			<string>Animation</string>
 		</dict>
@@ -45,6 +45,28 @@
 			<string>GPSurpriseCell</string>
 			<key>height</key>
 			<integer>70</integer>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>id</key>
+			<string>perAppRow</string>
+			<key>label</key>
+			<string>Animation per App</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>colors</string>
+			<key>label</key>
+			<string>App Colors</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -76,7 +98,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>The card reaches for the island while your finger still holds it.</string>
+			<string>The card reaches for the island while your finger still holds it. To get an app back, touch and hold the island within 8 seconds.</string>
 			<key>label</key>
 			<string>Swiping</string>
 		</dict>
@@ -104,15 +126,65 @@
 			<key>defaults</key>
 			<string>com.swallow.tweak</string>
 			<key>key</key>
-			<string>haptics</string>
+			<string>spitBack</string>
 			<key>label</key>
-			<string>Haptics</string>
+			<string>Spit It Back</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Pinch the cards together with two fingers and let go. Spread your fingers to cancel. With Hold a Card Up, one finger is enough: drag a card up and keep still.</string>
+			<string>With Full Belly, the island grows with every app and burps after three or more. Sounds stay quiet in silent mode.</string>
+			<key>label</key>
+			<string>Island</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>belly</string>
+			<key>label</key>
+			<string>Full Belly</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>haptics</string>
+			<key>label</key>
+			<string>Haptics</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
+			<string>sounds</string>
+			<key>label</key>
+			<string>Sounds</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Pinch the cards together with two fingers and let go. Spread your fingers to cancel. With Hold a Card Up, one finger is enough: drag a card up and keep still. With Black Hole, the cards circle the island before they go in.</string>
 			<key>label</key>
 			<string>Closing all</string>
 		</dict>
@@ -154,6 +226,20 @@
 			<key>defaults</key>
 			<string>com.swallow.tweak</string>
 			<key>key</key>
+			<string>blackHole</string>
+			<key>label</key>
+			<string>Black Hole</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.swallow.tweak/changed</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.swallow.tweak</string>
+			<key>key</key>
 			<string>undo</string>
 			<key>label</key>
 			<string>Bring Them Back</string>
@@ -175,6 +261,22 @@
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Counted on this phone only.</string>
+			<key>label</key>
+			<string>Stats</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSStaticTextCell</string>
+			<key>cellClass</key>
+			<string>GPStatsCell</string>
+			<key>height</key>
+			<integer>88</integer>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -183,6 +285,14 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Reset Settings</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>resetStats</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Reset Stats</string>
 		</dict>
 	</array>
 	<key>title</key>

@@ -1,5 +1,6 @@
 #import "GPSwitcher.h"
 #import <objc/runtime.h>
+#import "GPMouth.h"
 #import "GPPill.h"
 #import "GPPrefs.h"
 #import "GPStage.h"
@@ -11,6 +12,7 @@ static const CGFloat kHoldLift = 50;         // how far up the finger has to be,
 static const CGFloat kHoldStill = 5;         // how much it may move meanwhile
 static const NSTimeInterval kHoldTime = 0.6;
 static const NSTimeInterval kUndoTime = 5;
+static const NSTimeInterval kSpitTime = 8;    // how long a swiped app can come back out
 static const NSUInteger kMostCards = 8;      // more than this are never visible at once
 static NSString *const kHidden = @"com.swallow.hidden";
 
@@ -41,6 +43,17 @@ static NSSet<NSString *> *bundles(SBAppLayout *layout) {
     return found;
 }
 
+@interface NSObject (GPWorkspace)
++ (id)defaultWorkspace;
+- (BOOL)openApplicationWithBundleID:(NSString *)bundle;
+- (void)_addAppLayoutToFront:(SBAppLayout *)layout;
+- (void)_insertAppLayout:(SBAppLayout *)layout atIndex:(NSUInteger)index contentViewController:(id)controller modelMutationBlock:(void (^)(void))change completion:(void (^)(void))completion;
+- (void)noteAppLayoutsDidChange;@end
+
+static SBAppLayout *layoutOf(SBFluidSwitcherItemContainer *container) {
+    return [container respondsToSelector:@selector(appLayout)] ? container.appLayout : nil;
+}
+
 static NSString *bundleOf(SBApplication *app) {
     return [app respondsToSelector:@selector(bundleIdentifier)] ? app.bundleIdentifier : nil;
 }
@@ -65,7 +78,7 @@ static void hide(UIView *container) {
     a.fillMode = kCAFillModeForwards;
     a.removedOnCompletion = NO;
     [container.layer addAnimation:a forKey:kHidden];
-    objc_setAssociatedObject(container, &swallowedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(container, &swallowedKey, [NSObject new], OBJC_ASSOCIATION_RETAIN_NONATOMIC); // a new one each time
 }
 
 static void unhide(UIView *container) {
@@ -80,6 +93,21 @@ static BOOL hidden(UIView *container) {
 static UIView *pageOf(SBFluidSwitcherItemContainer *container) {
     UIView *page = [container respondsToSelector:@selector(_pageView)] ? [container _pageView] : nil;
     return page ?: container;
+}
+
+static GPCard *cardOf(SBFluidSwitcherItemContainer *container) {
+    GPCard *card = [GPCard cardOfView:pageOf(container)];
+    card.bundle = bundles(layoutOf(container)).anyObject;
+    return card;
+}
+
+static char spareKey;
+
+// For one card on its own. iOS may delete its picture of an app that closes, so this keeps one for the way back.
+static GPCard *cardToKeep(SBFluidSwitcherItemContainer *container) {
+    GPCard *card = cardOf(container);
+    if (card && GPPrefs.shared.spitBack) objc_setAssociatedObject(card, &spareKey, [pageOf(container) snapshotViewAfterScreenUpdates:NO], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    return card;
 }
 
 static BOOL headedOut(SBFluidSwitcherItemContainer *container) {
@@ -97,6 +125,17 @@ static void stopScrolling(UIView *view, int depth) {
     }
     if (depth > 0) for (UIView *inner in view.subviews) stopScrolling(inner, depth - 1);
 }
+
+// An app that was swiped away, and can still come back out
+@interface GPMeal : NSObject
+@property (nonatomic, strong) SBAppLayout *layout;
+@property (nonatomic, strong) GPCard *card;
+@property (nonatomic) CFTimeInterval at;
+@property (nonatomic) NSUInteger place; // among all apps, the newest first
+@property (nonatomic, strong) UIView *picture;
+@end
+@implementation GPMeal
+@end
 
 @interface GPSwitcher () <UIGestureRecognizerDelegate>
 @end
@@ -124,6 +163,9 @@ static void stopScrolling(UIView *view, int depth) {
     NSArray<GPCard *> *_goneCards;
     NSArray<UIView *> *_goneNames;
     BOOL _finishing;
+    NSMutableArray<GPMeal *> *_meals; // the last one is the newest
+    NSMapTable<SBFluidSwitcherItemContainer *, UIView *> *_pictures; // on cards that came back
+    GPMouth *_mouth;
     GPClear *_clear;
 }
 
@@ -151,16 +193,21 @@ static void stopScrolling(UIView *view, int depth) {
 
 - (void)leaving {
     _open = NO;
+    [self takeOffPictures:nil]; // the app itself is about to show
     [self disarm];
     if (!_closing) [self letGo];
     [_clear shrink]; // the offer stands, also on the Home Screen
+    [GPStage.shared digest];
+    after(0.6, ^{ if (!self->_open && openApp()) [self forgetMeals]; }); // the island belongs to that app now
 }
 
 - (void)settingsChanged {
     [self disarm];
+    if (!GPPrefs.shared.enabled || !GPPrefs.shared.spitBack) [self forgetMeals];
 }
 
 - (void)layout:(SBFluidSwitcherViewController *)switcher {
+    [self keepPictures];
     UIView *root = switcher.view;
     if (_hint.superview == root) {
         CGSize size = root.bounds.size, own = [_hint sizeThatFits:size];
@@ -195,35 +242,188 @@ static void stopScrolling(UIView *view, int depth) {
     // iOS goes on closing the card by itself; only its look is replaced.
     if (pulled) {
         GPNote(CFSTR("lastSwipe"), [reason stringByAppendingString:@", connected"]);
+        [self ate:_pulledCards.firstObject of:container];
         _pulled = nil;
         _pulledCards = nil;
-        [GPStage.shared swallowHeldAnd:@[] inScene:_scene done:nil];
+        [GPStage.shared swallowHeldAnd:@[] all:NO inScene:_scene done:nil];
     } else {
-        GPCard *card = [GPCard cardOfView:pageOf(container)];
+        GPCard *card = cardToKeep(container);
         GPNote(CFSTR("lastSwipe"), [reason stringByAppendingString:card ? @"" : @", too late"]);
         if (!card) return;
         hide(container);
+        [self ate:card of:container];
         [GPStage.shared swallow:@[card] inScene:_scene done:nil];
     }
     __weak SBFluidSwitcherItemContainer *weak = container;
+    __weak id mine = objc_getAssociatedObject(container, &swallowedKey);
     after(3, ^{ // if iOS kept it after all, show it again
         SBFluidSwitcherItemContainer *left = weak;
-        if (left && !self->_closing && ![self->_pulled containsObject:left]) unhide(left);
+        id now = left ? objc_getAssociatedObject(left, &swallowedKey) : nil;
+        if (now && now == mine && !self->_closing && ![self->_pulled containsObject:left]) unhide(left);
     });
+}
+
+#pragma mark - Spit it back
+
+- (void)ate:(GPCard *)card of:(SBFluidSwitcherItemContainer *)container {
+    SBAppLayout *layout = layoutOf(container);
+    GPCount(bundles(layout), 1);
+    if (!layout || !card || !GPPrefs.shared.spitBack) return;
+    GPMeal *meal = [GPMeal new];
+    meal.layout = layout;
+    meal.card = card;
+    meal.picture = objc_getAssociatedObject(card, &spareKey);
+    meal.at = CACurrentMediaTime();
+    meal.place = [recents() indexOfObject:layout];
+    if (!_meals) _meals = [NSMutableArray new];
+    [_meals addObject:meal];
+    if (_meals.count > 5) [_meals removeObjectAtIndex:0];
+    [self offerMeals];
+}
+
+- (void)offerMeals {
+    GPMeal *newest = _meals.lastObject;
+    if (!newest) {
+        [_mouth close];
+        _mouth = nil;
+        return;
+    }
+    if (!_mouth) _mouth = [GPMouth mouthInScene:_scene held:^{ [self spit]; }];
+    CFTimeInterval now = CACurrentMediaTime();
+    after(kSpitTime, ^{
+        if (self->_meals.lastObject == newest && CACurrentMediaTime() - now >= kSpitTime - 0.1) [self forgetMeals];
+    });
+}
+
+- (void)forgetMeals {
+    [_meals removeAllObjects];
+    [self offerMeals];
+}
+
+- (void)spit {
+    GPMeal *meal = _meals.lastObject;
+    if (!meal || _closing || _pinching || _pulled) return;
+    [_meals removeLastObject];
+    NSTimeInterval early = 0.8 - (CACurrentMediaTime() - meal.at); // iOS may still be closing it
+    after(MAX(early, 0), ^{ [self putBack:meal]; });
+    [self offerMeals];
+}
+
+- (void)putBack:(GPMeal *)meal {
+    if (_closing) return;
+    GPCount(bundles(meal.layout), -1);
+    id c = coordinator();
+    if (!_open || ![c respondsToSelector:@selector(_addAppLayoutToFront:)]) {
+        [self reopen:meal];
+        return;
+    }
+    @try {
+        NSArray *now = recents();
+        NSUInteger place = meal.place == NSNotFound ? 0 : MIN(meal.place, now.count);
+        void (^add)(void) = ^{ // where it was: iOS makes no card for a place that is off the screen
+            if ([recents() containsObject:meal.layout]) return;
+            [c _addAppLayoutToFront:meal.layout];
+            for (NSUInteger i = place; i > 0; i--) [c _addAppLayoutToFront:now[i - 1]]; // those that were before it go before it again
+        };
+        if ([c respondsToSelector:@selector(_insertAppLayout:atIndex:contentViewController:modelMutationBlock:completion:)])
+            [c _insertAppLayout:meal.layout atIndex:place contentViewController:_switcher modelMutationBlock:add completion:^{}];
+        add(); // where that is missing, or didn't
+    } @catch (NSException *e) {
+        NSLog(@"[Swallow] putting back failed: %@", e);
+    }
+    [self wait:meal tries:20];
+}
+
+// The App Switcher makes a new card for it, which stays hidden until ours has landed on it.
+- (void)wait:(GPMeal *)meal tries:(int)tries {
+    SBFluidSwitcherItemContainer *container = _open ? [self containerFor:meal.layout in:_switcher] : nil;
+    if (!container.window) {
+        if (tries == 14 && [_switcher respondsToSelector:@selector(noteAppLayoutsDidChange)]) { // it only knows of it when told
+            GPNote(CFSTR("lastSpit"), @"telling the App Switcher");
+            @try { [(id)_switcher noteAppLayoutsDidChange]; } @catch (NSException *e) { NSLog(@"[Swallow] telling failed: %@", e); }
+        }
+        if (tries > 0 && _open) after(0.05, ^{ [self wait:meal tries:tries - 1]; });
+        else if (_open && [recents() containsObject:meal.layout]) [self slip:meal];
+        else [self reopen:meal];
+        return;
+    }
+    hide(container);
+    [self show:meal.picture on:container];
+    after(0.3, ^{ // the others make room for it first
+        CGRect place = [GPCard frameOfView:pageOf(container)];
+        GPNote(CFSTR("lastSpit"), [@"back in its place " stringByAppendingString:NSStringFromCGRect(place)]);
+        if (!container.window || place.size.width < 40 || self->_closing) {
+            unhide(container);
+            return;
+        }
+        meal.card.view = pageOf(container);
+        [GPStage.shared pour:@[meal.card] inScene:self->_scene landed:^(NSUInteger place) { unhide(container); }];
+    });
+}
+
+- (void)show:(UIView *)picture on:(SBFluidSwitcherItemContainer *)container {
+    if (!picture) return;
+    picture.userInteractionEnabled = NO;
+    picture.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    picture.layer.zPosition = 100; // iOS adds an empty page of its own a moment later
+    if (!_pictures) _pictures = [NSMapTable weakToStrongObjectsMapTable];
+    [_pictures setObject:picture forKey:container];
+    [self keepPictures];
+    for (int i = 1; i <= 12; i++) after(i * 0.25, ^{ [self keepPictures]; });
+}
+
+// iOS may also give the card another page altogether.
+- (void)keepPictures {
+    for (SBFluidSwitcherItemContainer *container in _pictures.keyEnumerator.allObjects) {
+        UIView *picture = [_pictures objectForKey:container], *page = pageOf(container);
+        if (picture.superview == page) continue;
+        picture.frame = page.bounds;
+        [page addSubview:picture];
+    }
+}
+
+// All of them, or the one on a card that is used for something else now
+- (void)takeOffPictures:(SBFluidSwitcherItemContainer *)only {
+    for (SBFluidSwitcherItemContainer *container in only ? @[only] : _pictures.keyEnumerator.allObjects) {
+        [[_pictures objectForKey:container] removeFromSuperview];
+        [_pictures removeObjectForKey:container];
+    }
+}
+// It is back, but further along than what shows, so it goes off to that side.
+- (void)slip:(GPMeal *)meal {
+    GPNote(CFSTR("lastSpit"), @"back, off the screen");
+    meal.card.view = nil;
+    meal.card.frame = CGRectOffset(meal.card.frame, UIScreen.mainScreen.bounds.size.width, 0);
+    [GPStage.shared pour:@[meal.card] inScene:_scene landed:^(NSUInteger place) {}];
+}
+
+// Without an App Switcher to land in, it grows to the whole screen and opens.
+- (void)reopen:(GPMeal *)meal {
+    NSString *bundle = meal.card.bundle;
+    id workspace = [NSClassFromString(@"LSApplicationWorkspace") respondsToSelector:@selector(defaultWorkspace)] ? [NSClassFromString(@"LSApplicationWorkspace") defaultWorkspace] : nil;
+    if (!bundle || ![workspace respondsToSelector:@selector(openApplicationWithBundleID:)]) return;
+    GPNote(CFSTR("lastSpit"), [@"opened " stringByAppendingString:bundle]);
+    meal.card.view = nil;
+    meal.card.frame = _scene ? _scene.coordinateSpace.bounds : UIScreen.mainScreen.bounds;
+    [GPStage.shared pour:@[meal.card] inScene:_scene landed:^(NSUInteger place) {}];
+    // It waits for SpringBoard to answer, so SpringBoard's main thread must not be the one that asks.
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ [workspace openApplicationWithBundleID:bundle]; });
+    [self forgetMeals];
 }
 
 - (void)reused:(SBFluidSwitcherItemContainer *)container {
     if ([_pulled containsObject:container]) [self dropPulled];
+    [self takeOffPictures:container];
     unhide(container);
 }
 
 #pragma mark - Connected to the island
 
-- (void)take:(NSArray<SBFluidSwitcherItemContainer *> *)containers cards:(NSArray<GPCard *> *)cards {
+- (void)take:(NSArray<SBFluidSwitcherItemContainer *> *)containers cards:(NSArray<GPCard *> *)cards all:(BOOL)all {
     [self dropPulled];
     if (!containers.count) return;
     _scene = containers.firstObject.window.windowScene ?: _scene;
-    [GPStage.shared hold:cards inScene:_scene];
+    [GPStage.shared hold:cards all:all inScene:_scene];
     for (UIView *container in containers) hide(container);
     _pulled = containers;
     _pulledCards = cards;
@@ -252,16 +452,16 @@ static void stopScrolling(UIView *view, int depth) {
 
 - (GPCard *)cardOf:(SBFluidSwitcherItemContainer *)container {
     NSUInteger place = _pulled ? [_pulled indexOfObjectIdenticalTo:container] : NSNotFound;
-    return place == NSNotFound ? [GPCard cardOfView:pageOf(container)] : _pulledCards[place];
+    return place == NSNotFound ? cardOf(container) : _pulledCards[place];
 }
 
 - (void)pull:(SBFluidSwitcherItemContainer *)container by:(CGFloat)lift {
     if (!GPPrefs.shared.connect || ![self animates:container]) return;
     if (![_pulled containsObject:container]) {
         if (lift <= kPullFrom || hidden(container)) return;
-        GPCard *card = [GPCard cardOfView:pageOf(container)];
+        GPCard *card = cardToKeep(container);
         if (!card) return;
-        [self take:@[container] cards:@[card]];
+        [self take:@[container] cards:@[card] all:NO];
     }
     [GPStage.shared pull:(lift - kPullFrom) / (kPullFull - kPullFrom)];
 }
@@ -380,7 +580,7 @@ static void stopScrolling(UIView *view, int depth) {
                 [with addObject:container];
                 [cards addObject:card];
             }
-            [self take:with cards:cards];
+            [self take:with cards:cards all:YES];
             break;
         }
         case UIGestureRecognizerStateChanged: {
@@ -466,6 +666,7 @@ static void stopScrolling(UIView *view, int depth) {
         visible = [self visible:closing in:switcher];
     }
 
+    [self forgetMeals];
     _closing = YES;
     _toClose = closing;
     _scene = switcher.view.window.windowScene ?: _scene;
@@ -475,7 +676,7 @@ static void stopScrolling(UIView *view, int depth) {
     NSMutableArray *others = [NSMutableArray new], *plain = [NSMutableArray new];
     for (SBFluidSwitcherItemContainer *container in visible) {
         if ([_pulled containsObject:container]) continue;
-        GPCard *card = cards.count < kMostCards ? [GPCard cardOfView:pageOf(container)] : nil;
+        GPCard *card = cards.count < kMostCards ? cardOf(container) : nil;
         if (!card) {
             [plain addObject:container];
             continue;
@@ -495,7 +696,7 @@ static void stopScrolling(UIView *view, int depth) {
     if (GPPrefs.shared.undo && cards.count) {
         _clear = [GPClear clearInScene:_scene orView:switcher.view count:closing.count undo:^{ [self bringBack]; } done:^{ [self closeForReal]; }];
     }
-    [GPStage.shared swallowHeldAnd:others inScene:_scene done:^{
+    [GPStage.shared swallowHeldAnd:others all:YES inScene:_scene done:^{
         if (self->_clear) [self offerUndo];
         else [self closeForReal];
     }];
@@ -557,6 +758,7 @@ static void stopScrolling(UIView *view, int depth) {
     for (SBAppLayout *layout in _toClose) {
         if (!opened || ![bundles(layout) containsObject:opened]) [closing addObject:layout];
     }
+    for (SBAppLayout *layout in closing) GPCount(bundles(layout), 1);
     BOOL kills = _open && [switcher respondsToSelector:@selector(killContainer:forReason:)];
     @try {
         NSArray *now = recents();

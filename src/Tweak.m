@@ -1,6 +1,8 @@
 #import <objc/runtime.h>
 #import <substrate.h>
+#import "GPMouth.h"
 #import "GPPrefs.h"
+#import "GPSound.h"
 #import "GPSwitcher.h"
 
 typedef SBFluidSwitcherViewController Switcher;
@@ -75,6 +77,12 @@ static void setTrimmed(Container *self, SEL _cmd, BOOL trimmed) {
     origTrim(self, _cmd, trimmed && !GPPrefs.shared.enabled);
 }
 
+static void (*origEvent)(UIApplication *, SEL, UIEvent *);
+static void sendEvent(UIApplication *self, SEL _cmd, UIEvent *event) {
+    [GPMouth saw:event];
+    origEvent(self, _cmd, event);
+}
+
 #pragma mark - Setup
 
 // Hooks a method only if it exists and takes exactly the arguments expected,
@@ -98,7 +106,11 @@ static BOOL hook(Class cls, SEL selector, const char *types, void *replacement, 
 }
 
 static void prefsChanged(CFNotificationCenterRef center, void *observer, CFNotificationName name, const void *object, CFDictionaryRef info) {
-    [GPPrefs.shared reload];
+    GPPrefs *prefs = GPPrefs.shared;
+    BOOL sounded = prefs.sounds;
+    NSInteger was = prefs.animation;
+    [prefs reload];
+    if (prefs.sounds && (!sounded || was != prefs.animation)) GPPlay((int)prefs.animation); // so it can be heard while choosing
     [GPSwitcher.shared settingsChanged];
 }
 
@@ -125,6 +137,8 @@ __attribute__((constructor)) static void start(void) {
         hook(switcher, @selector(viewWillLayoutSubviews), "v@:", willLayout, &origLayout);
         hook(switcher, @selector(layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:), "v@:@@", didBegin, &origBegin);
         hook(switcher, @selector(layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:), "v@:@@", didEnd, &origEnd);
+
+        hook(NSClassFromString(@"SpringBoard"), @selector(sendEvent:), "v@:@", sendEvent, &origEvent);
 
         if ([container instancesRespondToSelector:@selector(setClipsToUnobscuredMargin:)])
             hook(container, @selector(setClipsToUnobscuredMargin:), "v@:B", setTrimmed, &origTrim);

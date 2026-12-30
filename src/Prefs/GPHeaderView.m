@@ -64,6 +64,9 @@ static const CGFloat kDemoScale = 0.8;
 }
 
 - (void)draw {
+    static UIColor *green;
+    if (!green) green = rgb(52, 199, 89); // it is Messages
+    _mini.tint = GPPlayer.shared.colors ? green : nil;
     [_mini show:GPPlayer.shared.pose of:GPPlayer.shared.effect bulge:GPPlayer.shared.bulge];
 }
 

@@ -75,6 +75,25 @@ GPPose GPPoseAt(GPMotion motion, GPEffect effect, int back, double done, double 
     return going(motion, done, extra > 0 ? unit(now / extra) : 1, way > 0 ? unit((now - extra) / way) : 1);
 }
 
+double GPSettle(GPMotion motion) { return kSettle[motion]; }
+GPPose GPSettleAt(GPMotion motion, double s) {
+    if (s >= 1) return (GPPose){0, 0, 1, 1};
+    return returning(motion, 0, 1, unit(s));
+}
+
+double GPPlunge(int place) { return GP_GATHER + 0.12 + place * 0.17; }
+
+GPOrbit GPOrbitAt(GPRect card, GPRect island, double width, int place, int count, double seconds) {
+    double s = fmax(seconds, 0), on = ease(s / GP_GATHER);
+    double radius = fmin(width * 0.33, 170) * (1 - 0.25 * ease((s - GP_GATHER) / 1.6)), small = fmin(width * 0.15, 70) / card.w;
+    double angle = M_PI_2 + 2 * M_PI * place / (count > 0 ? count : 1) + 6 * s * s / (s + 0.5);
+    double depth = sin(angle) * on, size = (1 + (fmin(small, 1) - 1) * on) * (1 + 0.22 * depth);
+    double x = card.x + card.w / 2, y = card.y + card.h / 2;
+    x += (island.x + island.w / 2 + cos(angle) * radius - x) * on;
+    y += (island.y + island.h / 2 + 24 + sin(angle) * radius * 0.5 - y) * on; // seen from the side
+    return (GPOrbit){{x - card.w * size / 2, y - card.h * size / 2, card.w * size, card.h * size}, depth};
+}
+
 GPRect GPPosed(GPRect card, GPPose pose) {
     double w = card.w * pose.wide, h = card.h * pose.tall;
     return (GPRect){card.x + (card.w - w) / 2, card.y + (card.h - h) / 2 + pose.down * card.h, w, h};

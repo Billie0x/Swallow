@@ -31,16 +31,26 @@ static Class meshClass(void) { // nil if this iOS can't bend layers
 }
 
 // The strip of colors, see GPPaint
-static UIImage *paints(void) {
-    static UIImage *image;
+static UIImage *paints(UIColor *tint) {
+    static NSMutableDictionary<id, UIImage *> *made;
+    if (!made) made = [NSMutableDictionary new];
+    UIImage *image = made[tint ?: (id)NSNull.null];
     if (image) return image;
+    if (made.count > 12) [made removeAllObjects];
     const CGFloat cell = 32;
     UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
     format.opaque = NO;
     format.scale = 2;
     image = [[[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(cell * GP_PAINTS, cell) format:format] imageWithActions:^(UIGraphicsImageRendererContext *context) {
-        const double colors[GP_PAINTS][4] = {{1, 0.45, 0.05, 1}, {1, 0.85, 0.35, 1}, {0.8, 0.81, 0.84, 0.62}, {0.5, 0.51, 0.55, 0.6},
+        double colors[GP_PAINTS][4] = {{1, 0.45, 0.05, 1}, {1, 0.85, 0.35, 1}, {0.8, 0.81, 0.84, 0.62}, {0.5, 0.51, 0.55, 0.6},
                                              {1, 0.1, 0.25, 0.75}, {0, 0.9, 1, 0.75}, {1, 1, 1, 0.45}, {1, 0.55, 0.1, 1}};
+        CGFloat own[3];
+        if ([tint getRed:&own[0] green:&own[1] blue:&own[2] alpha:NULL]) for (int k = 0; k < 3; k++) {
+            colors[GPEmber][k] = colors[GPFlame][k] = own[k];
+            colors[GPSpark][k] = own[k] + (1 - own[k]) * 0.55;
+            colors[GPHaze][k] = own[k] * 0.6 + 0.8 * 0.4;
+            colors[GPSoot][k] = own[k] * 0.6;
+        }
         CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
         for (int i = 0; i < GP_PAINTS; i++) {
             const double *c = colors[i];
@@ -57,6 +67,7 @@ static UIImage *paints(void) {
         }
         CGColorSpaceRelease(space);
     }];
+    made[tint ?: (id)NSNull.null] = image;
     return image;
 }
 
@@ -65,6 +76,8 @@ static UIImage *paints(void) {
     CAShapeLayer *_outline;   // Liquid's shape
     CAGradientLayer *_shade;  // and how black it is
     CAShapeLayer *_ink;
+    UIImageView *_colors;
+    CGFloat _corner;
     CGRect _start;
     GPSetup _setup;
 }
@@ -74,7 +87,9 @@ static UIImage *paints(void) {
     if (!(self = [super initWithFrame:bounds])) return nil;
     _effect = meshClass() ? effect : GPLiquid;
     _setup = (GPSetup){{0}, {island.origin.x, island.origin.y, island.size.width, island.size.height}, corner};
-    self.card = _start = card;
+    _corner = corner;
+    _start = card;
+    self.card = card;
     if (_effect == GPLiquid) {
         _warped = [[UIView alloc] initWithFrame:card];
         picture.frame = _warped.bounds;
@@ -118,15 +133,21 @@ static UIImage *paints(void) {
     shadow.endPoint = CGPointMake(1 - GP_SHADE_EDGE, 0.5);
     [_warped.layer addSublayer:shadow];
     if (_effect >= GPBurn) {
-        UIImageView *colors = [[UIImageView alloc] initWithImage:paints()];
+        UIImageView *colors = _colors = [[UIImageView alloc] initWithImage:paints(nil)];
         colors.frame = CGRectMake(0, h * GP_PAINT, w, h * GP_STRIP);
         [_warped addSubview:colors];
     }
     [self addSubview:_warped];
 }
 
+- (void)setTint:(UIColor *)tint {
+    _tint = tint;
+    _colors.image = paints(tint);
+}
+
 - (void)setCard:(CGRect)card {
     _card = card;
+    if (_start.size.width > 0) _setup.corner = _corner * card.size.width / _start.size.width;
     _setup.card = (GPRect){card.origin.x, card.origin.y, card.size.width, card.size.height};
 }
 
@@ -161,6 +182,12 @@ static UIImage *paints(void) {
     _shade.colors = @[(id)[UIColor colorWithWhite:0 alpha:shape.darkTop].CGColor,
                       (id)[UIColor colorWithWhite:0 alpha:middle].CGColor,
                       (id)[UIColor colorWithWhite:0 alpha:shape.darkBottom].CGColor];
+    CGFloat r, g, b;
+    if (![_tint getRed:&r green:&g blue:&b alpha:NULL]) return;
+    double lit = 1 - 0.75 * shape.darkBottom; // it still gets black at the end
+    _shade.colors = @[_shade.colors[0],
+                      (id)[UIColor colorWithRed:r * lit green:g * lit blue:b * lit alpha:MAX(middle, 0.8 * shape.darkTop)].CGColor,
+                      (id)[UIColor colorWithRed:r * lit green:g * lit blue:b * lit alpha:MAX(shape.darkBottom, 0.38 * shape.darkTop)].CGColor];
 }
 
 - (void)bend:(const GPShape *)shape {

@@ -8,5 +8,6 @@
 // All in this view's own coordinates. `back` is the color of the card's back, seen in Fold.
 - (instancetype)initWithPicture:(UIView *)picture back:(UIColor *)back card:(CGRect)card island:(CGRect)island
     corner:(CGFloat)corner effect:(GPEffect)effect bounds:(CGRect)bounds;
+@property (nonatomic, strong) UIColor *tint; // of the liquid, the smoke and the embers; nil = their own colors
 - (void)show:(double)t; // 0 = a resting card, 1 = swallowed
 @end

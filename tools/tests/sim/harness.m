@@ -9,6 +9,14 @@
 #import "../../../src/GPSwitcher.h"
 #import "../../../src/GPStage.h"
 
+@interface NSObject (GPSettingsPage) // PSListController
+- (UIView *)_pageView; // SBFluidSwitcherItemContainer
+- (NSArray *)specifiers;
+- (NSInteger)indexOfSpecifier:(id)specifier;
+- (NSIndexPath *)indexPathForIndex:(NSInteger)index;
+- (id)propertyForKey:(NSString *)key;
+@end
+
 void GPTestLog(NSString *format, ...) {
     va_list args;
     va_start(args, format);
@@ -53,6 +61,7 @@ static UIView *anywhere(Class cls) {
 static void dump(void) {
     NSArray *recents = [coordinator() respondsToSelector:@selector(recentAppLayouts)] ? [coordinator() recentAppLayouts] : nil;
     GPTestLog(@"DUMP recents=%lu", (unsigned long)recents.count);
+    for (id layout in recents) GPTestLog(@"  app %@", [[layout valueForKey:@"allItems"] valueForKey:@"bundleIdentifier"]);
     for (UIWindow *w in windows()) if (!w.hidden) GPTestLog(@"  window %@ level %.0f alpha %.1f touch %d", NSStringFromClass(w.class), w.windowLevel, w.alpha, w.userInteractionEnabled);
     UIView *clear = anywhere(GPClear.class);
     if (!clear) { GPTestLog(@"  no undo screen"); return; }
@@ -65,6 +74,16 @@ static void dump(void) {
         UIView *hit = w.hidden ? nil : [w hitTest:[w convertPoint:p fromWindow:nil] withEvent:nil];
         if (hit) GPTestLog(@"  tap at %@ in %@ level %.0f hits %@", NSStringFromCGPoint(p), NSStringFromClass(w.class), w.windowLevel, NSStringFromClass(hit.class));
     }
+}
+
+static void cards(UIView *view) { // what lies on each card, from back to front
+    if ([view isKindOfClass:NSClassFromString(@"SBFluidSwitcherItemContainer")]) {
+        UIView *on = [view respondsToSelector:@selector(_pageView)] ? ((id (*)(id, SEL))objc_msgSend)(view, @selector(_pageView)) : nil;
+        GPTestLog(@"  card %@ page %@ %p", NSStringFromCGRect([view convertRect:view.bounds toView:nil]), on.class, on);
+        for (UIView *v in on.subviews) GPTestLog(@"    %@ z %.0f alpha %.1f hidden %d %@", v.class, v.layer.zPosition, v.alpha, v.hidden, v.layer.zPosition == 100 ? @"PICTURE" : @"");
+        return;
+    }
+    for (UIView *inner in view.subviews) cards(inner);
 }
 
 static void on(const char *name, void (^block)(void)) {
@@ -121,15 +140,27 @@ __attribute__((constructor)) static void start(void) {
     if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
     GPTestLog(@"in SpringBoard, iOS %@", NSProcessInfo.processInfo.operatingSystemVersionString);
     on("dump", ^{ dump(); });
+    on("cards", ^{ for (UIWindow *w in windows()) cards(w); });
     for (int i = 0; i < 11; i++) {
         on([NSString stringWithFormat:@"animation%d", i].UTF8String, ^{ set(CFSTR("animation"), @(i)); set(CFSTR("speed"), @0.25); });
     }
     for (int i = 0; i < 4; i++) {
         on([NSString stringWithFormat:@"motion%d", i].UTF8String, ^{ set(CFSTR("animation"), nil); set(CFSTR("motion"), @(i)); set(CFSTR("speed"), @0.25); });
     }
-    on("normal", ^{ for (NSString *key in @[@"animation", @"speed", @"motion", @"surprise"]) set((__bridge CFStringRef)key, nil); });
+    on("normal", ^{ for (NSString *key in @[@"animation", @"speed", @"motion", @"surprise", @"perApp", @"blackHole", @"sounds"]) set((__bridge CFStringRef)key, nil); });
     on("which", ^{ GPTestLog(@"  played animation %@", [GPStage.shared valueForKey:@"_effect"]); });
-    on("motionrow", ^{ [table() setContentOffset:CGPointMake(0, 430) animated:NO]; });
+    for (NSString *name in @[@"GPMotionCell", @"GPStatsCell"]) on([@"to" stringByAppendingString:name].UTF8String, ^{
+        id list = ((UINavigationController *)page.rootViewController).viewControllers.firstObject;
+        for (id s in [list specifiers]) if ([NSStringFromClass([s propertyForKey:@"cellClass"]) ?: @"" isEqual:name] || [[s propertyForKey:@"cellClass"] isEqual:name])
+            [table() scrollToRowAtIndexPath:[list indexPathForIndex:[list indexOfSpecifier:s]] atScrollPosition:UITableViewScrollPositionMiddle animated:NO];
+    });
+    on("perapp", ^{ set(CFSTR("animation"), nil); set(CFSTR("speed"), @0.25); set(CFSTR("perApp"), @{@"com.apple.mobilesafari": @(6), @"com.apple.MobileAddressBook": @(10)}); });
+    on("hole", ^{ set(CFSTR("blackHole"), @YES); });
+    on("nohole", ^{ set(CFSTR("blackHole"), @NO); });
+    on("sounds", ^{ set(CFSTR("sounds"), @YES); });
+    on("stats", ^{ GPTestLog(@"  stats %@", CFBridgingRelease(CFPreferencesCopyAppValue(GP_STATS, GP_DOMAIN))); });
+    on("manystats", ^{ set(GP_STATS, @{@"total": @1204, @"apps": @{@"com.apple.mobilesafari": @311, @"com.apple.Preferences": @40}}); });
+    on("clearstats", ^{ set(GP_STATS, nil); });
     on("surprise", ^{ set(CFSTR("surprise"), @YES); set(CFSTR("motion"), nil); set(CFSTR("speed"), nil); });
     on("page", ^{ openPage(); });
     on("dark", ^{ page.overrideUserInterfaceStyle = UIUserInterfaceStyleDark; });
@@ -162,14 +193,28 @@ __attribute__((constructor)) static void start(void) {
     Method draw = class_getInstanceMethod(stage, NSSelectorFromString(@"draw:"));
     void (*old)(id, SEL, CFTimeInterval) = (void *)method_getImplementation(draw);
     method_setImplementation(draw, imp_implementationWithBlock(^(id me, CFTimeInterval now) { old(me, NSSelectorFromString(@"draw:"), now); counted(); }));
-    for (NSString *name in @[@"SWIPE", @"PINCH", @"TAP", @"PINCH AGAIN", @"PINCH AND LEAVE"]) on(name.UTF8String, ^{});
+    Method send = class_getInstanceMethod(NSClassFromString(@"SpringBoard"), @selector(sendEvent:));
+    void (*sent)(id, SEL, UIEvent *) = (void *)method_getImplementation(send);
+    class_replaceMethod(NSClassFromString(@"SpringBoard"), @selector(sendEvent:), imp_implementationWithBlock(^(id me, UIEvent *event) {
+        if (event.type == UIEventTypeTouches) for (UITouch *t in event.allTouches) {
+            CGPoint p = [t.window convertPoint:[t locationInView:nil] toWindow:nil];
+            if (p.y < 70 && t.phase != UITouchPhaseMoved && t.phase != UITouchPhaseStationary)
+                GPTestLog(@"  touch %ld at %@ goes to %@", (long)t.phase, NSStringFromCGPoint(p), NSStringFromClass(t.window.class));
+        }
+        sent(me, @selector(sendEvent:), event);
+    }), method_getTypeEncoding(send));
+    for (NSString *name in @[@"SPIT", @"SPIT HOME", @"SWIPE", @"PINCH", @"TAP", @"PINCH AGAIN", @"PINCH AND LEAVE"]) on(name.UTF8String, ^{});
     [NSTimer scheduledTimerWithTimeInterval:0.1 repeats:YES block:^(NSTimer *timer) { // tells when the undo screen comes and goes
         static BOOL was;
+        static CFTimeInterval last;
+        CFTimeInterval now = CACurrentMediaTime();
+        if (last && now - last > 5) GPTestLog(@"FROZEN for %.1f s", now - last);
+        last = now;
         BOOL is = anywhere(GPClear.class) != nil;
         if (is != was) { was = is; GPTestLog(@"undo screen %@", is ? @"shown" : @"gone"); if (is) dump(); }
     }];
     on("methods", ^{
-        for (NSString *name in @[@"SBMainSwitcherControllerCoordinator", @"SBFluidSwitcherViewController", @"SBFluidSwitcherItemContainer"]) {
+        for (NSString *name in @[@"SBMainSwitcherControllerCoordinator", @"SBFluidSwitcherViewController", @"SBFluidSwitcherItemContainer", @"SBRecentAppLayouts", @"SBAppSwitcherModel"]) {
             unsigned n = 0;
             Method *m = class_copyMethodList(NSClassFromString(name), &n);
             for (unsigned i = 0; i < n; i++) GPTestLog(@"  -[%@ %@] %s", name, NSStringFromSelector(method_getName(m[i])), method_getTypeEncoding(m[i]));

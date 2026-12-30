@@ -1,5 +1,6 @@
 #import <Preferences/PSListController.h>
 #import <Preferences/PSSpecifier.h>
+#import "GPApps.h"
 #import "GPHeaderView.h"
 #import "GPPlayer.h"
 #import "../GPPrefs.h"
@@ -16,6 +17,12 @@ static NSDictionary<NSString *, NSArray *> *rowIcons(void) {
         @"undo": @[@"arrow.counterclockwise", UIColor.systemGrayColor],
         @"keepPlaying": @[@"music.note", UIColor.systemPinkColor],
         @"haptics": @[@"waveform", UIColor.systemCyanColor],
+        @"perAppRow": @[@"square.grid.2x2.fill", UIColor.systemBlueColor],
+        @"colors": @[@"paintpalette.fill", UIColor.systemOrangeColor],
+        @"spitBack": @[@"arrow.uturn.down", UIColor.systemTealColor],
+        @"belly": @[@"mouth.fill", UIColor.systemRedColor],
+        @"sounds": @[@"speaker.wave.2.fill", UIColor.systemPinkColor],
+        @"blackHole": @[@"hurricane", [UIColor colorWithWhite:0.22 alpha:1]],
         @"speedRow": @[@"gauge", UIColor.systemOrangeColor],
     };
 }
@@ -79,9 +86,37 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
     return _specifiers;
 }
 
+- (void)tableView:(UITableView *)table didSelectRowAtIndexPath:(NSIndexPath *)path {
+    PSSpecifier *s = [self specifierAtIndex:[self indexForIndexPath:path]];
+    if (![[s propertyForKey:@"id"] isEqual:@"perAppRow"]) {
+        [super tableView:table didSelectRowAtIndexPath:path];
+        return;
+    }
+    [table deselectRowAtIndexPath:path animated:YES];
+    [self.navigationController pushViewController:[GPAppsController new] animated:YES];
+}
+
+- (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
+    [super setPreferenceValue:value specifier:specifier];
+    if (![[specifier propertyForKey:@"key"] isEqual:@"colors"]) return;
+    [GPPlayer.shared loadColors];
+    [NSNotificationCenter.defaultCenter postNotificationName:GPMoved object:nil];
+}
+
+- (void)resetStats {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Reset Stats?"
+        message:@"The island forgets every app it has swallowed." preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Reset" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *a) {
+        GPSave((__bridge NSString *)GP_STATS, nil);
+        [NSNotificationCenter.defaultCenter postNotificationName:GPChanged object:nil];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 - (void)resetSettings {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Reset Settings?"
-        message:@"Everything on this page goes back to how it was at first." preferredStyle:UIAlertControllerStyleAlert];
+        message:@"Everything on this page goes back to how it was at first, also the animation of each app. The stats stay." preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
     [alert addAction:[UIAlertAction actionWithTitle:@"Reset" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *a) {
         for (PSSpecifier *s in self.specifiers) {
@@ -89,6 +124,7 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
             if (key) CFPreferencesSetAppValue((__bridge CFStringRef)key, NULL, GP_DOMAIN);
         }
         GPSave(@"animation", nil); // these have rows of their own kind
+        GPSave(@"perApp", nil);
         GPSave(@"motion", nil);
         GPSave(@"surprise", nil);
         GPSave(@"speed", nil);

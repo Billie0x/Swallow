@@ -3,10 +3,10 @@ name: Simulator
 
 on:
   push:
-    branches: [sim-test]
+    branches: [sim-test, sim-quick]
 
 concurrency: # a newer try replaces the old one
-  group: simulator
+  group: ${{ github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -17,12 +17,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: # iOS 26 on two kinds of Mac, since one is often taken, and iOS 18
-          - {pick: 0, os: macos-latest, name: 0}
+        include: # both iOS versions on Apple silicon and Intel, since one kind is often taken
+          - {pick: 0, os: macos-15-intel, name: 0}
+          - {pick: 1, os: macos-15-intel, name: 3}
           - {pick: 1, os: macos-15, name: 1}
           - {pick: 0, os: macos-15, name: 2}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 38
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v5
       - run: |
@@ -31,12 +32,12 @@ jobs:
           ONLY=$ONLY PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tools/tests/sim/run.sh
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
-        timeout-minutes: 32
+        timeout-minutes: 52
       - name: Keep the pictures
         if: always()
         run: |
           cd "$RUNNER_TEMP/sim"
           find . -type f -size +90M -print -delete # GitHub takes nothing over 100 MB
-          git init -q -b sim-results-${{ matrix.name }} && git add -A
+          git init -q -b $GITHUB_REF_NAME-results-${{ matrix.name }} && git add -A
           git -c user.name=Swallow -c user.email=actions@users.noreply.github.com commit -q -m "Results of $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" sim-results-${{ matrix.name }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" $GITHUB_REF_NAME-results-${{ matrix.name }}
