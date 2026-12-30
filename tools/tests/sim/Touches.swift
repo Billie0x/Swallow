@@ -19,6 +19,12 @@ final class Touches: XCTestCase {
         try? XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.7)?.write(to: URL(fileURLWithPath: "\(folder)/\(name).jpg"))
     }
 
+    func press(_ name: String) {
+        let button = board.buttons[name].firstMatch
+        XCTAssert(button.exists, "no \(name)")
+        if button.exists { button.tap() }
+    }
+
     func openSwitcher() {
         at(0.5, 0.998).press(forDuration: 0.05, thenDragTo: at(0.5, 0.55), withVelocity: 500, thenHoldForDuration: 1)
         sleep(2)
@@ -68,13 +74,40 @@ final class Touches: XCTestCase {
             sleep(1)
         }
         openSwitcher()
-        for i in 0..<6 {
+        for i in 0..<11 {
             say("animation\(i)")
+            board.pinch(withScale: 0.3, velocity: -1.5)
+            sleep(5)
+            at(0.5, 0.5206).tap()
+            sleep(6)
+            picture("animation\(i)-back")
+        }
+        say("dump"); say("normal")
+        at(0.5, 0.998).press(forDuration: 0.02, thenDragTo: at(0.5, 0.6), withVelocity: 3000, thenHoldForDuration: 0)
+        sleep(1)
+    }
+
+    // Every motion, slowly, and Surprise Me at full speed
+    func testMotions() {
+        for app in ["com.apple.Preferences", "com.apple.mobilesafari", "com.apple.MobileAddressBook"] {
+            XCUIApplication(bundleIdentifier: app).activate()
+            sleep(1)
+        }
+        openSwitcher()
+        for i in 0..<4 {
+            say("motion\(i)")
             board.pinch(withScale: 0.3, velocity: -1.5)
             sleep(4)
             at(0.5, 0.5206).tap()
             sleep(5)
-            picture("animation\(i)-back")
+            picture("motion\(i)-back")
+        }
+        say("surprise")
+        for _ in 0..<3 {
+            board.pinch(withScale: 0.3, velocity: -1.5)
+            sleep(2); say("which")
+            at(0.5, 0.5206).tap()
+            sleep(3)
         }
         say("dump"); say("normal")
         at(0.5, 0.998).press(forDuration: 0.02, thenDragTo: at(0.5, 0.6), withVelocity: 3000, thenHoldForDuration: 0)
@@ -83,9 +116,18 @@ final class Touches: XCTestCase {
 
     func testPage() {
         say("page"); sleep(3); say("light")
-        for i in 1..<6 { say("pose\(i)"); sleep(1); picture("page-pose\(i)") }
+        for i in 1..<11 { say("pose\(i)"); sleep(1); picture("page-pose\(i)") }
         say("pose0"); sleep(1); picture("page-light")
-        at(0.5, 0.63).tap(); usleep(500_000); picture("page-vortex"); say("saved")
+        press("Vortex"); usleep(500_000); picture("page-vortex"); say("saved")
+        at(0.85, 0.7).press(forDuration: 0.05, thenDragTo: at(0.15, 0.7), withVelocity: 1500, thenHoldForDuration: 0)
+        sleep(1); picture("page-swiped")
+        press("Burn"); usleep(700_000); picture("page-burn"); say("saved")
+        press("Surprise Me"); usleep(150_000); picture("page-rolling"); usleep(900_000); picture("page-surprise"); say("saved")
+        press("Surprise Me"); sleep(1); say("saved")
+        say("motionrow"); sleep(1); picture("page-motion")
+        for name in ["Elastic", "Snap", "Bounce"] { press(name); usleep(300_000); say("saved") }
+        picture("page-motion-tapped")
+        board.buttons["Fast"].firstMatch.tap(); usleep(300_000); say("saved"); board.buttons["Normal"].firstMatch.tap()
         say("bottom"); sleep(1); picture("page-bottom")
         say("dark"); say("pose0"); sleep(1); picture("page-dark-bottom"); say("switches")
         for _ in 0..<2 { at(0.9, 0.362).tap(); sleep(1) } // Haptics off and on

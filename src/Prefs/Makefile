@@ -5,7 +5,7 @@ include $(THEOS)/makefiles/common.mk
 
 BUNDLE_NAME = SwallowPrefs
 
-SwallowPrefs_FILES = GPRootListController.m GPHeaderView.m GPCells.m GPMini.m GPPlayer.m GPSharedFigure.m GPShared.c GPSharedEffect.c
+SwallowPrefs_FILES = GPRootListController.m GPHeaderView.m GPCells.m GPMini.m GPPlayer.m GPSharedFigure.m GPShared.c GPSharedEffect.c GPSharedMotion.c
 SwallowPrefs_CFLAGS = -fobjc-arc
 SwallowPrefs_FRAMEWORKS = UIKit QuartzCore
 SwallowPrefs_PRIVATE_FRAMEWORKS = Preferences

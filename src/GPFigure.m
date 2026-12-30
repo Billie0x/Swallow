@@ -30,6 +30,36 @@ static Class meshClass(void) { // nil if this iOS can't bend layers
     return mesh;
 }
 
+// The strip of colors, see GPPaint
+static UIImage *paints(void) {
+    static UIImage *image;
+    if (image) return image;
+    const CGFloat cell = 32;
+    UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+    format.opaque = NO;
+    format.scale = 2;
+    image = [[[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(cell * GP_PAINTS, cell) format:format] imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        const double colors[GP_PAINTS][4] = {{1, 0.45, 0.05, 1}, {1, 0.85, 0.35, 1}, {0.8, 0.81, 0.84, 0.62}, {0.5, 0.51, 0.55, 0.6},
+                                             {1, 0.1, 0.25, 0.75}, {0, 0.9, 1, 0.75}, {1, 1, 1, 0.45}, {1, 0.55, 0.1, 1}};
+        CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+        for (int i = 0; i < GP_PAINTS; i++) {
+            const double *c = colors[i];
+            if (i > GPSoot) {
+                [[UIColor colorWithRed:c[0] green:c[1] blue:c[2] alpha:c[3]] setFill];
+                UIRectFill(CGRectMake(cell * i, 0, cell, cell));
+                continue;
+            }
+            CGFloat parts[12] = {c[0], c[1], c[2], c[3], c[0], c[1], c[2], c[3] * 0.55, c[0], c[1], c[2], 0}, at[3] = {0, 0.45, 1};
+            CGGradientRef soft = CGGradientCreateWithColorComponents(space, parts, at, 3);
+            CGPoint middle = CGPointMake(cell * (i + 0.5), cell / 2);
+            CGContextDrawRadialGradient(context.CGContext, soft, middle, 0, middle, cell * 0.47, 0);
+            CGGradientRelease(soft);
+        }
+        CGColorSpaceRelease(space);
+    }];
+    return image;
+}
+
 @implementation GPFigure {
     UIView *_warped;          // the picture; for the animations in pieces, the whole sheet
     CAShapeLayer *_outline;   // Liquid's shape
@@ -87,6 +117,11 @@ static Class meshClass(void) { // nil if this iOS can't bend layers
     shadow.startPoint = CGPointMake(GP_SHADE_EDGE, 0.5);
     shadow.endPoint = CGPointMake(1 - GP_SHADE_EDGE, 0.5);
     [_warped.layer addSublayer:shadow];
+    if (_effect >= GPBurn) {
+        UIImageView *colors = [[UIImageView alloc] initWithImage:paints()];
+        colors.frame = CGRectMake(0, h * GP_PAINT, w, h * GP_STRIP);
+        [_warped addSubview:colors];
+    }
     [self addSubview:_warped];
 }
 

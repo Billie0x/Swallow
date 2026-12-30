@@ -9,7 +9,11 @@ UIColor *GPAccent(void) { // Midnight
 }
 
 NSString *GPEffectName(GPEffect effect) {
-    return @[@"Liquid", @"Vortex", @"Noodles", @"Pixels", @"Ink", @"Fold"][effect];
+    return @[@"Liquid", @"Vortex", @"Noodles", @"Pixels", @"Ink", @"Fold", @"Burn", @"Shatter", @"Genie", @"Glitch", @"Smoke"][effect];
+}
+
+NSString *GPMotionName(GPMotion motion) {
+    return @[@"Smooth", @"Bounce", @"Elastic", @"Snap"][motion];
 }
 
 void GPSave(NSString *key, id value) {
@@ -25,10 +29,13 @@ static double stored(CFStringRef key, double fallback) {
 
 typedef NS_ENUM(NSInteger, GPMode) { GPResting, GPGoing, GPAway, GPReturning, GPInHand };
 
+static const GPPose kRest = {0, 0, 1, 1};
+
 @implementation GPPlayer {
     CADisplayLink *_link;
     CFTimeInterval _last;
-    double _since, _from; // seconds in this mode; t when the finger came down
+    double _since, _from; // seconds in this mode; how far it was when the mode began
+    GPSpring _spring;
     GPMode _mode;
 }
 
@@ -37,6 +44,7 @@ typedef NS_ENUM(NSInteger, GPMode) { GPResting, GPGoing, GPAway, GPReturning, GP
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         shared = [self new];
+        shared->_pose = kRest;
         [shared load];
     });
     return shared;
@@ -45,6 +53,7 @@ typedef NS_ENUM(NSInteger, GPMode) { GPResting, GPGoing, GPAway, GPReturning, GP
 - (void)load {
     CFPreferencesAppSynchronize(GP_DOMAIN);
     _effect = (GPEffect)MIN(MAX((NSInteger)stored(CFSTR("animation"), 0), 0), GP_EFFECTS - 1);
+    _motion = (GPMotion)MIN(MAX((NSInteger)stored(CFSTR("motion"), GPBounce), 0), GP_MOTIONS - 1);
     _surprise = stored(CFSTR("surprise"), 0) != 0;
     _speed = stored(CFSTR("speed"), 1);
     [NSNotificationCenter.defaultCenter postNotificationName:GPMoved object:nil];
@@ -57,32 +66,51 @@ typedef NS_ENUM(NSInteger, GPMode) { GPResting, GPGoing, GPAway, GPReturning, GP
     if (_surprise) { // picking one means wanting that one
         _surprise = NO;
         GPSave(@"surprise", @NO);
-        [NSNotificationCenter.defaultCenter postNotificationName:GPChanged object:nil];
     }
     [self play];
 }
 
+- (void)another { // never the same twice
+    _effect = (GPEffect)((_effect + 1 + arc4random_uniform(GP_EFFECTS - 1)) % GP_EFFECTS);
+}
+
+- (void)setSurprise:(BOOL)surprise {
+    GPSave(@"surprise", @(surprise));
+    [self load]; // the chosen one, if it is off again
+    if (surprise) [self another];
+    [self play];
+}
+
+- (void)setMotion:(GPMotion)motion {
+    [[UISelectionFeedbackGenerator new] selectionChanged];
+    GPSave(@"motion", @(motion));
+    _motion = motion;
+    [self play];
+}
+
+- (double)bulge { return _spring.bulge; }
+
 - (void)play {
-    _t = 0;
+    _pose = kRest;
     [self go:GPGoing];
 }
 
 - (void)go:(GPMode)mode {
     _mode = mode;
     _since = 0;
+    _from = _pose.t;
 }
 
 - (void)grab {
-    _from = _mode == GPAway ? 1 : _t;
     [self go:GPInHand];
 }
 
 - (void)drag:(double)amount {
-    if (_mode == GPInHand) _t = MIN(MAX(_from + amount, 0), 1);
+    if (_mode == GPInHand) _pose = (GPPose){MIN(MAX(_from + amount, 0), 1), 0, 1, 1};
 }
 
 - (void)letGo {
-    if (_mode == GPInHand) [self go:_t > 0.28 ? GPGoing : GPReturning];
+    if (_mode == GPInHand) [self go:_pose.t > 0.28 ? GPGoing : GPReturning];
 }
 
 - (void)start {
@@ -95,36 +123,34 @@ typedef NS_ENUM(NSInteger, GPMode) { GPResting, GPGoing, GPAway, GPReturning, GP
 - (void)stop {
     [_link invalidate];
     _link = nil;
-    _t = 0;
+    _pose = kRest;
+    _spring = (GPSpring){0, 0};
     [self go:GPResting];
 }
 
 - (void)tick {
     CFTimeInterval now = CACurrentMediaTime();
-    double step = MIN(now - _last, 0.05), was = _t;
+    double step = MIN(now - _last, 0.05), was = _pose.t;
     _last = now;
     _since += step;
-    double move = step * MAX(_speed, 0.25) / (GPDuration(_effect) * 1.6); // slower than in the App Switcher, to see it well
-    switch (_mode) {
-        case GPGoing:
-            _t = MIN(_t + move, 1);
-            if (_t >= 1) [self go:GPAway];
-            break;
-        case GPAway: if (_since > 0.55) [self go:GPReturning]; break;
-        case GPReturning:
-            _t = MAX(_t - move * 0.85, 0);
-            if (_t <= 0) {
-                [self go:GPResting];
-                if (_surprise) {
-                    _effect = (GPEffect)((_effect + 1 + arc4random_uniform(GP_EFFECTS - 1)) % GP_EFFECTS);
-                    was = -1;
-                }
-            }
-            break;
-        case GPResting: if (_since > 1.3 && !UIAccessibilityIsReduceMotionEnabled()) [self go:GPGoing]; break;
-        case GPInHand: was = -1; break;
+    BOOL moved = _mode == GPGoing || _mode == GPReturning || _mode == GPInHand;
+    if (_mode == GPGoing || _mode == GPReturning) {
+        BOOL back = _mode == GPReturning;
+        double done = back ? 1 - _from : _from;
+        double p = _since * MAX(_speed, 0.25) / (GPSeconds(_motion, _effect, back, done) * 1.6); // slower than in the App Switcher, to see it well
+        _pose = GPPoseAt(_motion, _effect, back, done, p);
+        if (p >= 1) [self go:back ? GPResting : GPAway];
+        if (p >= 1 && back && _surprise) [self another];
+    } else if (_mode == GPAway) {
+        if (_since > 0.7) [self go:GPReturning];
+    } else if (_mode == GPResting) {
+        if (_since > 1.3 && !UIAccessibilityIsReduceMotionEnabled()) [self go:GPGoing];
     }
-    if (_t != was) [NSNotificationCenter.defaultCenter postNotificationName:GPMoved object:nil];
+    double arrival = MAX(GPArrival(_effect), 0.45), t = _pose.t; // seen from this far, the island shouldn't move before the card is there
+    if ((was < arrival) != (t < arrival)) GPSpringKick(&_spring, _motion);
+    GPSpringStep(&_spring, _motion, t > arrival && t < 1 ? 1 : 0, step);
+    moved |= fabs(_spring.bulge) > 0.005 || fabs(_spring.speed) > 0.05;
+    if (moved) [NSNotificationCenter.defaultCenter postNotificationName:GPMoved object:nil];
 }
 
 @end

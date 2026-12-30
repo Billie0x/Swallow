@@ -1,6 +1,7 @@
 #import "GPStage.h"
 #import <QuartzCore/QuartzCore.h>
 #import "GPFigure.h"
+#import "GPMotion.h"
 #import "GPPrefs.h"
 
 static const CFTimeInterval kStagger = 0.075, kPhoneGap = 0.09;
@@ -79,6 +80,8 @@ static CGRect island(CGSize screen) {
 @interface GPDrop : GPFigure
 @property (nonatomic) CFTimeInterval start, duration;
 @property (nonatomic) BOOL reversed, thumped, finished;
+@property (nonatomic) GPMotion motion;
+@property (nonatomic) double from;          // how far it was when let go
 @property (nonatomic) BOOL held, relaxing; // in the hand; on the way back to a plain card
 @property (nonatomic) double pull, goal;   // how far it is stretched, and should be
 @property (nonatomic, copy) void (^done)(void);
@@ -86,21 +89,33 @@ static CGRect island(CGSize screen) {
 
 @implementation GPDrop {
     GPCard *_source;
+    CGRect _rest; // where the card is without the motion
 }
 
 - (instancetype)initWithCard:(GPCard *)card island:(CGRect)island bounds:(CGRect)bounds effect:(GPEffect)effect {
     CGRect f = card.frame;
     CGFloat corner = MAX(displayCorner(), 24) * MIN(f.size.width / MIN(bounds.size.width, bounds.size.height), 1);
     self = [super initWithPicture:card.picture back:[UIColor colorWithWhite:0.93 alpha:1] card:f island:island corner:corner effect:effect bounds:bounds];
-    if (self) _source = card;
+    if (!self) return nil;
+    _source = card;
+    _rest = f;
     return self;
 }
 
 - (void)follow {
-    self.card = _source.liveFrame;
+    self.card = _rest = _source.liveFrame;
+}
+
+// Returns how far it is.
+- (double)poseAt:(double)p {
+    GPPose pose = GPPoseAt(self.motion, self.effect, self.reversed, self.from, p);
+    GPRect r = GPPosed((GPRect){_rest.origin.x, _rest.origin.y, _rest.size.width, _rest.size.height}, pose);
+    self.card = CGRectMake(r.x, r.y, r.w, r.h);
+    return pose.t;
 }
 
 @end
+
 #pragma mark - The stage
 
 @interface GPWindow : UIWindow
@@ -118,8 +133,8 @@ static CGRect island(CGSize screen) {
     CADisplayLink *_link;
     NSMutableArray<GPDrop *> *_drops;
     CFTimeInterval _last;
-    double _bulge, _bulgeSpeed; // a spring: 0 = the island at rest, 1 = mouth full
-    double _shown;              // of the drop on phones without an island
+    GPSpring _spring;
+    double _shown; // of the drop on phones without an island
     void (^_back)(void);
     GPEffect _effect; // of the cards that went last, which is also how they come back
 }
@@ -159,7 +174,8 @@ static CGRect island(CGSize screen) {
     _window.hidden = NO;
     if (_link) return;
     _last = CACurrentMediaTime();
-    _bulge = _bulgeSpeed = _shown = 0;
+    _spring = (GPSpring){0, 0};
+    _shown = 0;
     _link = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick)];
     _link.preferredFrameRateRange = CAFrameRateRangeMake(60, 120, 120);
     [_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
@@ -187,8 +203,10 @@ static CGRect island(CGSize screen) {
     double speed = GPPrefs.shared.speed;
     CFTimeInterval start = CACurrentMediaTime();
     for (GPDrop *drop in drops) {
-        drop.duration = GPDuration(drop.effect) / speed;
-        drop.start = start - drop.pull * drop.duration;
+        drop.motion = (GPMotion)GPPrefs.shared.motion;
+        drop.from = drop.pull;
+        drop.duration = GPSeconds(drop.motion, drop.effect, NO, drop.from) / speed;
+        drop.start = start;
         start += kStagger / speed;
     }
     drops.lastObject.done = done;
@@ -210,7 +228,8 @@ static CGRect island(CGSize screen) {
     [drops enumerateObjectsWithOptions:NSEnumerationReverse usingBlock:^(GPDrop *drop, NSUInteger i, BOOL *stop) {
         drop.reversed = YES;
         drop.start = start + (drops.count - 1 - i) * kStagger / speed; // the front one lands last, on top
-        drop.duration = GPDuration(drop.effect) * 1.3 / speed;
+        drop.motion = (GPMotion)GPPrefs.shared.motion;
+        drop.duration = GPSeconds(drop.motion, drop.effect, YES, 0) / speed;
         drop.done = ^{ landed(i); };
     }];
     [self draw:CACurrentMediaTime()];
@@ -288,7 +307,7 @@ static CGRect island(CGSize screen) {
 }
 
 - (void)closeIfIdle {
-    if (_drops.count || fabs(_bulge) > 0.01 || fabs(_bulgeSpeed) > 0.05 || (kind() == GPKindPlain && _shown > 0.01)) return;
+    if (_drops.count || fabs(_spring.bulge) > 0.01 || fabs(_spring.speed) > 0.05 || (kind() == GPKindPlain && _shown > 0.01)) return;
     [_link invalidate];
     _link = nil;
     BOOL fading = NO;
@@ -303,6 +322,7 @@ static CGRect island(CGSize screen) {
     [CATransaction setDisableActions:YES];
 
     BOOL full = NO;
+    GPMotion motion = (GPMotion)GPPrefs.shared.motion;
     for (GPDrop *drop in _drops) {
         double t;
         if (drop.held) {
@@ -315,31 +335,26 @@ static CGRect island(CGSize screen) {
             [drop follow];
             if (t < 0.2) drop.thumped = NO; // so it is felt again the next time it sticks
         } else {
-            t = (now - drop.start) / drop.duration;
-            drop.finished = t >= 1;
-            t = MIN(MAX(t, 0), 1);
-            t = drop.reversed ? (1 - t) * (1 - t * 0.35) : MAX(t, drop.pull); // slower as it lands; goes on from the hand
+            double p = (now - drop.start) / drop.duration;
+            drop.finished = p >= 1;
+            t = [drop poseAt:p];
         }
         [drop show:t];
         double arrival = GPArrival(drop.effect);
         full |= t > arrival && !drop.finished;
         if (!drop.thumped && (drop.reversed ? t < MAX(arrival, 0.7) : t > arrival + 0.03)) {
             drop.thumped = YES;
+            GPSpringKick(&_spring, motion);
             [self thump];
         }
     }
 
-    double goal = full ? 1 : 0;
-    for (double left = step; left > 0; left -= 1 / 240.0) { // small steps keep the spring steady at any frame rate
-        double dt = MIN(left, 1 / 240.0);
-        _bulgeSpeed += (700 * (goal - _bulge) - 30 * _bulgeSpeed) * dt;
-        _bulge += _bulgeSpeed * dt;
-    }
+    GPSpringStep(&_spring, motion, full ? 1 : 0, step);
     _shown += ((_drops.count ? 1 : 0) - _shown) * (1 - exp(-step * 28));
 
     CGRect at = island(_window.bounds.size);
-    at = CGRectInset(at, -at.size.width * 0.05 * _bulge, 0);
-    at.size.height *= 1 + 0.16 * _bulge;
+    at = CGRectInset(at, -at.size.width * 0.05 * _spring.bulge, 0);
+    at.size.height *= 1 + 0.16 * _spring.bulge;
     if (kind() == GPKindPlain) at.origin.y -= (1 - _shown) * (CGRectGetMaxY(at) + 2);
     CGFloat round = MIN(at.size.height, at.size.width) / 2;
     if (kind() == GPKindNotch) round = MIN(round, 20);

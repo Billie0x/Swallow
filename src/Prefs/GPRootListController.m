@@ -16,7 +16,6 @@ static NSDictionary<NSString *, NSArray *> *rowIcons(void) {
         @"undo": @[@"arrow.counterclockwise", UIColor.systemGrayColor],
         @"keepPlaying": @[@"music.note", UIColor.systemPinkColor],
         @"haptics": @[@"waveform", UIColor.systemCyanColor],
-        @"surprise": @[@"shuffle", UIColor.systemYellowColor],
         @"speedRow": @[@"gauge", UIColor.systemOrangeColor],
     };
 }
@@ -52,20 +51,6 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
     self.view.tintColor = GPAccent();
     _header = [[GPHeaderView alloc] initWithFrame:CGRectMake(0, 0, 320, kHeader)];
     _credit = [[GPCreditView alloc] initWithFrame:CGRectMake(0, 0, 320, kCredit)];
-    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(changedElsewhere) name:GPChanged object:nil];
-}
-
-// Picking an animation turns Surprise Me off.
-- (void)changedElsewhere {
-    [self reloadSpecifierID:@"surprise" animated:YES];
-}
-
-- (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
-    [super setPreferenceValue:value specifier:specifier];
-    if (![[specifier propertyForKey:@"key"] isEqual:@"surprise"]) return;
-    if ([value boolValue]) GPPlayer.shared.surprise = YES;
-    else [GPPlayer.shared load]; // back to the chosen one
-    [GPPlayer.shared play];
 }
 
 - (void)viewDidLayoutSubviews {
@@ -103,7 +88,9 @@ static UIImage *iconTile(NSString *symbol, UIColor *color) {
             NSString *key = [s propertyForKey:@"key"];
             if (key) CFPreferencesSetAppValue((__bridge CFStringRef)key, NULL, GP_DOMAIN);
         }
-        GPSave(@"animation", nil); // these two have rows of their own kind
+        GPSave(@"animation", nil); // these have rows of their own kind
+        GPSave(@"motion", nil);
+        GPSave(@"surprise", nil);
         GPSave(@"speed", nil);
         [GPPlayer.shared load];
         [NSNotificationCenter.defaultCenter postNotificationName:GPChanged object:nil];

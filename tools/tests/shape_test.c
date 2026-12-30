@@ -1,5 +1,5 @@
 // Checks the liquid shape on several phones. With an argument, also draws the steps into a PPM file.
-#include "../../src/GPEffect.h"
+#include "../../src/GPMotion.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -81,7 +81,7 @@ static void test(const Phone *ph) {
     check(hidden, ph->name, "ends hidden behind the island");
 }
 
-static const char *const kNames[GP_EFFECTS] = {"Liquid", "Vortex", "Noodles", "Pixels", "Ink", "Fold"};
+static const char *const kNames[GP_EFFECTS] = {"Liquid", "Vortex", "Noodles", "Pixels", "Ink", "Fold", "Burn", "Shatter", "Genie", "Glitch", "Smoke"};
 
 // How far a piece is from turning inside out: 1 = square corners, 0 = flat, less = inside out, which iOS draws all over the screen.
 static double openness(const GPPieces *p, const unsigned int *f) {
@@ -105,6 +105,7 @@ static void testEffect(const Phone *ph, GPEffect effect) {
     GPDrip drips[GP_DRIPS];
     double lastBox[4] = {0}, open = 1;
     int lastCount = 0;
+    int loose = effect == GPPixels || (effect >= GPBurn && effect != GPGenie); // small pieces come and go
     for (int i = 0; i <= 600; i++) {
         GPPiecesAt(effect, s, i / 600.0, &p);
         fits &= p.vertexCount <= GP_MOST_VERTICES && p.faceCount <= GP_MOST_FACES;
@@ -114,7 +115,8 @@ static void testEffect(const Phone *ph, GPEffect effect) {
             GPVertex v = p.vertices[k];
             finite &= isfinite(v.to.x) && isfinite(v.to.y);
             int onPicture = v.from.y >= 0 && v.from.y <= 1, onStrip = (v.from.y > GP_BACK && v.from.y < GP_BACK + GP_STRIP) ||
-                                                                       (v.from.y > GP_SHADE && v.from.y < GP_SHADE + GP_STRIP);
+                                                                       (v.from.y > GP_SHADE && v.from.y < GP_SHADE + GP_STRIP) ||
+                                                                       (v.from.y > GP_PAINT && v.from.y < GP_PAINT + GP_STRIP);
             cut &= v.from.x >= 0 && v.from.x <= 1 && (onPicture || onStrip);
         }
         double box[4] = {1e9, 1e9, -1e9, -1e9}; // pieces come and go, but together they must move smoothly
@@ -123,7 +125,7 @@ static void testEffect(const Phone *ph, GPEffect effect) {
             box[0] = fmin(box[0], to.x); box[1] = fmin(box[1], to.y);
             box[2] = fmax(box[2], to.x); box[3] = fmax(box[3], to.y);
         }
-        for (int k = 0; k < 4 && i && p.vertexCount && lastCount && effect != GPPixels; k++) smoothly &= fabs(box[k] - lastBox[k]) < trip / 30;
+        for (int k = 0; k < 4 && i && p.vertexCount && lastCount && !loose; k++) smoothly &= fabs(box[k] - lastBox[k]) < trip / 30;
         memcpy(lastBox, box, sizeof box);
         lastCount = p.vertexCount;
         int n = GPDripsAt(s, i / 600.0, drips);
@@ -135,7 +137,8 @@ static void testEffect(const Phone *ph, GPEffect effect) {
     CHECK(fits, "fits its buffers");
     CHECK(cut, "is cut from the sheet");
     CHECK(smoothly, "never jumps");
-    CHECK(open > (effect == GPVortex ? 0.1 : -0.01), "never turns inside out"); // the others may lie flat
+    if (effect == GPShatter || effect == GPBurn) printf("    openness %.3f\n", open);
+    CHECK(open > (effect == GPVortex || effect == GPShatter ? 0.1 : effect == GPBurn ? 0.01 : -0.01), "never turns inside out"); // the others may lie flat
 
     GPPiecesAt(effect, s, 0, &p);
     double x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, area = 0;
@@ -173,6 +176,50 @@ static void testEffect(const Phone *ph, GPEffect effect) {
         }
         CHECK(covered, "covers the card before it vanishes");
     }
+}
+
+static const char *const kMotions[GP_MOTIONS] = {"Smooth", "Bounce", "Elastic", "Snap"};
+
+static void testMotion(GPMotion motion) {
+    static GPPieces p;
+    const GPSetup phone = {{66, 140, 264, 572}, {133.5, 11.3, 126, 37.3}, 37};
+    int onward = 1, exact = 1, steady = 1, sane = 1, open = 1, brief = 1;
+    for (int e = 0; e < GP_EFFECTS; e++) for (int back = 0; back < 2; back++) for (int d = 0; d <= 4; d++) {
+        double done = d / 4.0 * (back ? 1 : GP_HELD), seconds = GPSeconds(motion, (GPEffect)e, back, done);
+        brief &= isfinite(seconds) && seconds < 1.6;
+        GPPose first = GPPoseAt(motion, (GPEffect)e, back, done, 0), last = GPPoseAt(motion, (GPEffect)e, back, done, 1), was = first;
+        double start = back ? 1 - done : done;
+        exact &= fabs(first.t - start) < 1e-6 && fabs(first.down) + fabs(first.wide - 1) + fabs(first.tall - 1) < 1e-6;
+        exact &= last.t == !back && last.down == 0 && last.wide == 1 && last.tall == 1;
+        int steps = (int)(seconds * 1000) + 1; // a thousandth of a second each
+        for (int i = 0; i <= steps; i++) {
+            GPPose now = GPPoseAt(motion, (GPEffect)e, back, done, (double)i / steps);
+            onward &= back ? now.t <= was.t + 1e-9 : now.t >= was.t - 1e-9;
+            sane &= now.t >= 0 && now.t <= 1 && fabs(now.down) < 0.12 && fabs(now.wide - 1) < 0.12 && fabs(now.tall - 1) < 0.16;
+            steady &= fabs(now.t - was.t) < 0.015 && fabs(now.down - was.down) < 0.003 && fabs(now.tall - was.tall) < 0.005;
+            was = now;
+            if (e == GPLiquid || i % 8) continue;
+            GPSetup moved = phone;
+            moved.card = GPPosed(phone.card, now);
+            GPPiecesAt((GPEffect)e, &moved, now.t, &p);
+            for (int k = 0; k < p.faceCount; k++) open &= openness(&p, p.faces[k]) > (e == GPVortex || e == GPShatter ? 0.1 : -0.01);
+        }
+    }
+    GPSpring spring = {0, 0};
+    double most = 0, rest = 0;
+    for (int i = 0; i < 360; i++) { // three cards, then quiet
+        if (i == 0 || i == 9 || i == 18) GPSpringKick(&spring, motion);
+        GPSpringStep(&spring, motion, i < 40, 1 / 120.0);
+        most = fmax(most, fabs(spring.bulge));
+        rest = fabs(spring.bulge) + fabs(spring.speed);
+    }
+    check(onward, kMotions[motion], "only moves onward");
+    check(exact, kMotions[motion], "starts and ends in place");
+    check(steady, kMotions[motion], "never jumps");
+    check(sane, kMotions[motion], "stays near the card's place");
+    check(open, kMotions[motion], "turns no piece inside out");
+    check(brief, kMotions[motion], "is over soon");
+    check(most > 0.5 && most < 2.2 && rest < 0.05, kMotions[motion], "lets the island come to rest");
 }
 
 static void picture(double u, double v, double *rgb) { // stripes and a ring show how it bends
@@ -232,6 +279,7 @@ int main(int argc, char **argv) {
         test(&phones[i]);
         for (int e = GPLiquid + 1; e < GP_EFFECTS; e++) testEffect(&phones[i], (GPEffect)e);
     }
+    for (int m = 0; m < GP_MOTIONS; m++) testMotion((GPMotion)m);
     if (argc > 1) draw(&phones[argc > 2 ? atoi(argv[2]) : 0], argv[1]);
     return failed;
 }

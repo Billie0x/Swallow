@@ -1,11 +1,13 @@
 ### New
 
-- **Six animations**: Liquid, Vortex, Noodles, Pixels, Ink and Fold. Bring them back plays the same one in reverse.
-- **Surprise Me**: a different animation each time.
-- **New settings page**: a banner with a live App Switcher that plays the chosen animation. Drag its card up to try it by hand.
-- **New icon and colors**.
+- **Five more animations**: Burn, Shatter, Genie, Glitch and Smoke. That makes eleven. Swipe sideways in the gallery to see them all.
+- **Surprise Me is a button now**, with a dice that rolls. Press it for a different animation each time, and again to go back to yours.
+- **Four motions**: Smooth, Bounce, Elastic and Snap. They change how the cards jump into the island and how they land when you bring them back.
+- The motions work with **every animation**, and with Surprise Me.
+- **Bounce** is on after you update. For the way it moved before, pick **Smooth** in Settings → Swallow → Motion.
+- The preview in Settings plays the motion you pick.
 
-Your settings are kept when you update.
+Your other settings are kept when you update.
 
 ### Which file?
 

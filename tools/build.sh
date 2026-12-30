@@ -21,7 +21,7 @@ build() { # one scheme, in its own copy so both can run at the same time
 
 test_c() {
     cc -O1 -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover \
-        -o "$WORK/shape_test" "$SRC/tools/tests/shape_test.c" "$SRC/src/GPShape.c" "$SRC/src/GPEffect.c" -lm && "$WORK/shape_test"
+        -o "$WORK/shape_test" "$SRC/tools/tests/shape_test.c" "$SRC/src/GPShape.c" "$SRC/src/GPEffect.c" "$SRC/src/GPMotion.c" -lm && "$WORK/shape_test"
 }
 
 test_c > "$WORK/test.log" 2>&1 & t=$!

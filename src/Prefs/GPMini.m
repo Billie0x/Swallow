@@ -37,7 +37,7 @@ static const CGSize kStage = {150, 290};
     return self;
 }
 
-- (void)show:(double)t of:(GPEffect)effect {
+- (void)show:(GPPose)pose of:(GPEffect)effect bulge:(double)bulge {
     [CATransaction begin];
     [CATransaction setDisableActions:YES];
     if (!_figure || _figure.tag != (NSInteger)effect) {
@@ -46,11 +46,12 @@ static const CGSize kStage = {150, 290};
         _figure.tag = effect; // the figure itself may have settled for Liquid
         [_stage addSubview:_figure];
     }
-    [_figure show:t];
-    double in = (t - 0.45) / 0.55, full = in > 0 && in < 1 ? sin(M_PI * in) : 0;
-    CGRect at = CGRectInset(kIsland, -3 * full, 0);
-    at.size.height += 3 * full;
-    CGPathRef path = CGPathCreateWithRoundedRect(at, 7.5, 7.5, NULL);
+    GPRect r = GPPosed((GPRect){GPMiniCard.origin.x, GPMiniCard.origin.y, GPMiniCard.size.width, GPMiniCard.size.height}, pose);
+    _figure.card = CGRectMake(r.x, r.y, r.w, r.h);
+    [_figure show:pose.t];
+    CGRect at = CGRectInset(kIsland, -3 * bulge, 0);
+    at.size.height += 3 * bulge;
+    CGPathRef path = CGPathCreateWithRoundedRect(at, MIN(at.size.height / 2, 7.5), MIN(at.size.height / 2, 7.5), NULL);
     _island.path = path;
     CGPathRelease(path);
     [CATransaction commit];

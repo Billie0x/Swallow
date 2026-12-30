@@ -1,11 +1,12 @@
 #!/bin/bash
 # Tries Swallow in the SpringBoard of simulated iPhones, on a Mac with Xcode. Pictures and logs go to $OUT.
+# ONLY=testPage runs one test instead of all, for a quick look.
 # PICK=0 tries only the newest iOS version, 1 the one before, and so on.
 cd "$(dirname "$0")/../../.."
 OUT="${OUT:-/tmp/swallow-sim}"; mkdir -p "$OUT"
 xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -include tools/tests/sim/log.h \
   -Itools/tests/sim -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -Wno-objc-method-access -Wno-undeclared-selector \
-  -o "$OUT/swallow.dylib" src/*.m tools/tests/sim/harness.m -x c src/GPShape.c src/GPEffect.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
+  -o "$OUT/swallow.dylib" src/*.m tools/tests/sim/harness.m -x c src/GPShape.c src/GPEffect.c src/GPMotion.c 2> "$OUT/compile.txt" || { cat "$OUT/compile.txt"; exit 1; }
 P="$OUT/SwallowPrefs.bundle"; mkdir -p "$P"; python3 tools/make_plists.py; cp src/Prefs/Resources/* "$P/"
 xcrun -sdk iphonesimulator clang -target arm64-apple-ios15.0-simulator -dynamiclib -fobjc-arc -g -Itools/tests/sim -undefined dynamic_lookup \
   -framework UIKit -framework QuartzCore -framework CoreGraphics -framework Foundation -o "$P/SwallowPrefs" src/Prefs/*.m -x c src/Prefs/*.c \
@@ -37,9 +38,13 @@ for id in $ids; do
   sim launchctl unsetenv DYLD_INSERT_LIBRARIES
   say methods
   wait "$build"
+  for app in Preferences mobilesafari mobileslideshow MobileAddressBook; do # the first start is slow, and the tests don't wait long
+    xcrun simctl launch "$dev" com.apple.$app > /dev/null 2>&1; sleep 4
+  done
+  for app in Preferences mobilesafari mobileslideshow MobileAddressBook; do xcrun simctl terminate "$dev" com.apple.$app > /dev/null 2>&1; done
   xcrun simctl io "$dev" recordVideo --codec=h264 -f "$W/video.mp4" > /dev/null 2>&1 & rec=$!
   TEST_RUNNER_PICTURES="$D" xcodebuild test-without-building -project tools/tests/sim/Touches.xcodeproj -scheme Touches \
-    -derivedDataPath "$W" -destination "id=$dev" > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
+    -derivedDataPath "$W" -destination "id=$dev" ${ONLY:+-only-testing:Touches/Touches/$ONLY} > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
   sleep 1; kill -INT $rec; wait $rec
   ls -l "$W/video.mp4"
   avconvert --preset Preset960x540 --source "$W/video.mp4" --output "$D/video.mp4" --replace > /dev/null; ls -l "$D/video.mp4"

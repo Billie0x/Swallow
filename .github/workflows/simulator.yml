@@ -5,6 +5,10 @@ on:
   push:
     branches: [sim-test]
 
+concurrency: # a newer try replaces the old one
+  group: simulator
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -18,11 +22,16 @@ jobs:
           - {pick: 1, os: macos-15, name: 1}
           - {pick: 0, os: macos-15, name: 2}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 38
     steps:
       - uses: actions/checkout@v5
-      - run: PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tools/tests/sim/run.sh
-        timeout-minutes: 18
+      - run: |
+          # [testPage] in the commit message runs only that test
+          ONLY=$(echo "$MESSAGE" | sed -n 's/.*\[\(test[A-Za-z]*\)\].*/\1/p' | head -1)
+          ONLY=$ONLY PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tools/tests/sim/run.sh
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        timeout-minutes: 32
       - name: Keep the pictures
         if: always()
         run: |

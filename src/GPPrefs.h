@@ -7,6 +7,7 @@
 @interface GPPrefs : NSObject
 @property (nonatomic) BOOL enabled, connect, pinch, hold, undo, keepPlaying, haptics;
 @property (nonatomic) NSInteger animation; // a GPEffect
+@property (nonatomic) NSInteger motion;    // a GPMotion
 @property (nonatomic) BOOL surprise;       // another one each time
 @property (nonatomic) double speed; // 2 = twice as fast
 + (instancetype)shared;

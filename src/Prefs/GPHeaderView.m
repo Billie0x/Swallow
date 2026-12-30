@@ -64,7 +64,7 @@ static const CGFloat kDemoScale = 0.8;
 }
 
 - (void)draw {
-    [_mini show:GPPlayer.shared.t of:GPPlayer.shared.effect];
+    [_mini show:GPPlayer.shared.pose of:GPPlayer.shared.effect bulge:GPPlayer.shared.bulge];
 }
 
 // Dragging the card up shouldn't scroll the page. Dragging down does.

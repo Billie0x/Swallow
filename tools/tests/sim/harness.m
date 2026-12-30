@@ -121,26 +121,32 @@ __attribute__((constructor)) static void start(void) {
     if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
     GPTestLog(@"in SpringBoard, iOS %@", NSProcessInfo.processInfo.operatingSystemVersionString);
     on("dump", ^{ dump(); });
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 11; i++) {
         on([NSString stringWithFormat:@"animation%d", i].UTF8String, ^{ set(CFSTR("animation"), @(i)); set(CFSTR("speed"), @0.25); });
     }
-    on("normal", ^{ set(CFSTR("animation"), nil); set(CFSTR("speed"), nil); });
-    on("surprise", ^{ set(CFSTR("surprise"), @YES); });
+    for (int i = 0; i < 4; i++) {
+        on([NSString stringWithFormat:@"motion%d", i].UTF8String, ^{ set(CFSTR("animation"), nil); set(CFSTR("motion"), @(i)); set(CFSTR("speed"), @0.25); });
+    }
+    on("normal", ^{ for (NSString *key in @[@"animation", @"speed", @"motion", @"surprise"]) set((__bridge CFStringRef)key, nil); });
+    on("which", ^{ GPTestLog(@"  played animation %@", [GPStage.shared valueForKey:@"_effect"]); });
+    on("motionrow", ^{ [table() setContentOffset:CGPointMake(0, 430) animated:NO]; });
+    on("surprise", ^{ set(CFSTR("surprise"), @YES); set(CFSTR("motion"), nil); set(CFSTR("speed"), nil); });
     on("page", ^{ openPage(); });
     on("dark", ^{ page.overrideUserInterfaceStyle = UIUserInterfaceStyleDark; });
     on("light", ^{ page.overrideUserInterfaceStyle = UIUserInterfaceStyleLight; });
     on("bottom", ^{ [table() setContentOffset:CGPointMake(0, table().contentSize.height + table().adjustedContentInset.bottom - table().bounds.size.height) animated:NO]; });
     on("top", ^{ [table() setContentOffset:CGPointMake(0, -table().adjustedContentInset.top) animated:NO]; });
-    on("saved", ^{ GPTestLog(@"  saved: animation %@ surprise %@ speed %@", CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("animation"), GP_DOMAIN)),
+    on("saved", ^{ GPTestLog(@"  saved: animation %@ motion %@ surprise %@ speed %@", CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("animation"), GP_DOMAIN)),
+        CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("motion"), GP_DOMAIN)),
         CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("surprise"), GP_DOMAIN)), CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("speed"), GP_DOMAIN))); });
     on("switches", ^{ switches(page); });
     on("closepage", ^{ page.hidden = YES; page.rootViewController = nil; page = nil; });
-    for (int i = 0; i < 6; i++) { // stops the preview halfway, for a picture
+    for (int i = 0; i < 11; i++) { // stops the preview halfway, for a picture
         on([NSString stringWithFormat:@"pose%d", i].UTF8String, ^{
             id player = ((id (*)(id, SEL))objc_msgSend)(NSClassFromString(@"GPPlayer"), NSSelectorFromString(@"shared"));
             ((void (*)(id, SEL, int))objc_msgSend)(player, NSSelectorFromString(@"choose:"), i);
             ((void (*)(id, SEL))objc_msgSend)(player, NSSelectorFromString(@"grab"));
-            const double at[] = {0.33, 0.4, 0.42, 0.4, 0.24, 0.3};
+            const double at[] = {0.33, 0.4, 0.42, 0.4, 0.24, 0.3, 0.36, 0.42, 0.42, 0.5, 0.36};
             ((void (*)(id, SEL, double))objc_msgSend)(player, NSSelectorFromString(@"drag:"), at[i]);
         });
     }

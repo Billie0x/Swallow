@@ -206,7 +206,7 @@ static void stopScrolling(UIView *view, int depth) {
         [GPStage.shared swallow:@[card] inScene:_scene done:nil];
     }
     __weak SBFluidSwitcherItemContainer *weak = container;
-    after(1.5, ^{ // if iOS kept it after all, show it again
+    after(3, ^{ // if iOS kept it after all, show it again
         SBFluidSwitcherItemContainer *left = weak;
         if (left && !self->_closing && ![self->_pulled containsObject:left]) unhide(left);
     });

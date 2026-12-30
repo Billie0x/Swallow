@@ -24,11 +24,13 @@ def switch(key, label, on=True):  # defaults must match src/GPPrefs.m
 items = [
     group(),
     switch("enabled", "Enabled"),
-    # These two rows have no "key": iOS would print the saved value on top of them.
-    group("Animation", footer="Surprise Me plays a different animation each time."),
-    {"cell": "PSStaticTextCell", "cellClass": "GPAnimationCell", "height": 284},
+    # Rows of our own kind have no "key": iOS would print the saved value on top of them.
+    group("Animation", footer="Swipe left for more. Surprise Me plays a different one each time."),
+    {"cell": "PSStaticTextCell", "cellClass": "GPAnimationCell", "height": 302},
+    {"cell": "PSStaticTextCell", "cellClass": "GPSurpriseCell", "height": 70},
+    group("Motion", footer="How the cards move, whichever animation you pick."),
+    {"cell": "PSStaticTextCell", "cellClass": "GPMotionCell", "height": 104},
     {"cell": "PSStaticTextCell", "cellClass": "GPSpeedCell", "id": "speedRow", "label": "Speed"},
-    {**switch("surprise", "Surprise Me", on=False), "id": "surprise"},
     group("Swiping", footer="The card reaches for the island while your finger still holds it."),
     switch("connect", "Connect While Dragging"),
     switch("haptics", "Haptics"),

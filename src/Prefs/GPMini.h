@@ -1,5 +1,5 @@
 #import <UIKit/UIKit.h>
-#import "../GPEffect.h"
+#import "../GPMotion.h"
 
 // The middle of a small App Switcher: an island and a card, drawn 150 x 290 and shown at any size.
 @interface GPMini : UIView
@@ -7,7 +7,7 @@
 // picture: makes the card's content, asked for again when the effect changes
 - (instancetype)initWithSize:(CGSize)size scale:(CGFloat)scale middle:(CGFloat)middle top:(CGFloat)top
     back:(UIColor *)back picture:(UIView *(^)(void))picture;
-- (void)show:(double)t of:(GPEffect)effect;
+- (void)show:(GPPose)pose of:(GPEffect)effect bulge:(double)bulge;
 @end
 
 extern const CGRect GPMiniCard; // where the card is
