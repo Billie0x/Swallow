@@ -238,8 +238,18 @@ static void burn(GPPieces *p, const Scene *s) {
         e0 = fmax(e0, 0.004); // no triangles, see shard()
         e1 = fmax(e1, 0.004);
         unsigned int first = (unsigned int)p->vertexCount;
-        add(p, u0, 0, ON(u0, 0));
-        add(p, u1, 0, ON(u1, 0));
+        double cut = fmin(e0, e1) - 0.01; // straight down to here, then a ragged end, so the picture isn't bent
+        if (cut < 0.01) cut = 0;
+        if (cut > 0) {
+            add(p, u0, 0, ON(u0, 0));
+            add(p, u1, 0, ON(u1, 0));
+            add(p, u1, cut, ON(u1, cut));
+            add(p, u0, cut, ON(u0, cut));
+            face(p, first, first + 1, first + 2, first + 3);
+            first += 4;
+        }
+        add(p, u0, cut, ON(u0, cut));
+        add(p, u1, cut, ON(u1, cut));
         add(p, u1, e1, ON(u1, e1));
         add(p, u0, e0, ON(u0, e0));
         face(p, first, first + 1, first + 2, first + 3);
@@ -318,12 +328,23 @@ static void shard(GPPieces *p, const Scene *s, GPPoint a, GPPoint b, GPPoint c, 
 }
 
 static void shatter(GPPieces *p, const Scene *s) {
+    if (s->t < 0.03) { // still in one piece: iOS bends the picture inside anything that isn't a rectangle
+        double x = s->card.x, y = s->card.y, right = x + s->card.w, bottom = y + s->card.h;
+        unsigned int first = (unsigned int)p->vertexCount;
+        add(p, 0, 0, (GPPoint){x, y});
+        add(p, 1, 0, (GPPoint){right, y});
+        add(p, 1, 1, (GPPoint){right, bottom});
+        add(p, 0, 1, (GPPoint){x, bottom});
+        face(p, first, first + 1, first + 2, first + 3);
+        return;
+    }
     int k = 0;
     for (int ring = RINGS - 1; ring > 0; ring--) for (int ray = 0; ray < RAYS; ray++)
         shard(p, s, crossing(ray, ring), crossing(ray + 1, ring), crossing(ray + 1, ring - 1), crossing(ray, ring - 1), k++);
     for (int ray = 0; ray < RAYS; ray += 2)
         shard(p, s, crossing(ray, 0), crossing(ray + 1, 0), crossing(ray + 2, 0), (GPPoint){HIT_X, HIT_Y}, k++);
 }
+
 // Genie
 
 static GPPoint lamp(const Scene *s, double u, double v, int piece) {

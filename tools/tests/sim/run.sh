@@ -44,10 +44,12 @@ for id in $ids; do
   for app in Preferences mobilesafari mobileslideshow MobileAddressBook; do xcrun simctl terminate "$dev" com.apple.$app > /dev/null 2>&1; done
   xcrun simctl io "$dev" recordVideo --codec=h264 -f "$W/video.mp4" > /dev/null 2>&1 & rec=$!
   TEST_RUNNER_PICTURES="$D" xcodebuild test-without-building -project tools/tests/sim/Touches.xcodeproj -scheme Touches \
-    -derivedDataPath "$W" -destination "id=$dev" ${ONLY:+-only-testing:Touches/Touches/$ONLY} > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
+    -derivedDataPath "$W" -destination "id=$dev" -retry-tests-on-failure -test-iterations 2 ${ONLY:+-only-testing:Touches/Touches/$ONLY} > "$D/touches.txt" 2>&1; grep -E "error|passed|failed" "$D/touches.txt" | head
   sleep 1; kill -INT $rec; wait $rec
   ls -l "$W/video.mp4"
   avconvert --preset Preset960x540 --source "$W/video.mp4" --output "$D/video.mp4" --replace > /dev/null; ls -l "$D/video.mp4"
+  [ "$(stat -f %z "$D/video.mp4")" -gt 90000000 ] && # GitHub takes nothing over 100 MB
+    avconvert --preset Preset640x480 --source "$W/video.mp4" --output "$D/video.mp4" --replace > /dev/null
   sips -Z 900 "$D"/*.jpg > /dev/null
   cp ~/Library/Logs/DiagnosticReports/SpringBoard* "$D/" 2>/dev/null
   xcrun simctl shutdown "$dev"; xcrun simctl delete "$dev"

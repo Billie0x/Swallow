@@ -1,6 +1,6 @@
 Package: com.swallow.tweak
 Name: Swallow
-Version: 1.4.0
+Version: 1.4.1
 Architecture: iphoneos-arm
 Description: The Dynamic Island swallows apps you swipe away in the App Switcher. Eleven animations, four ways to move. Close them all at once, and bring them back.
 Maintainer: Billie

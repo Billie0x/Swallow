@@ -1,13 +1,11 @@
-### New
+## Fixed
 
-- **Five more animations**: Burn, Shatter, Genie, Glitch and Smoke. That makes eleven. Swipe sideways in the gallery to see them all.
-- **Surprise Me is a button now**, with a dice that rolls. Press it for a different animation each time, and again to go back to yours.
-- **Four motions**: Smooth, Bounce, Elastic and Snap. They change how the cards jump into the island and how they land when you bring them back.
-- The motions work with **every animation**, and with Surprise Me.
-- **Bounce** is on after you update. For the way it moved before, pick **Smooth** in Settings → Swallow → Motion.
-- The preview in Settings plays the motion you pick.
+- **Shatter:** text on the cards no longer looks bent just before they crack and while they land.
+- **Burn:** text on the cards stays straight above the flames.
 
-Your other settings are kept when you update.
+New in 1.4: eleven animations, four motions and a dice for Surprise Me. See [1.4.0](https://github.com/Billie0x/Swallow/releases/tag/v1.4.0).
+
+Your settings are kept when you update.
 
 ### Which file?
 

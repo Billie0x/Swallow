@@ -156,6 +156,30 @@ static void testEffect(const Phone *ph, GPEffect effect) {
     }
     CHECK(clear && fabs(x0 - c.x) < 0.01 && fabs(y0 - c.y) < 0.01 && fabs(x1 - c.x - c.w) < 0.01 && fabs(y1 - c.y - c.h) < 0.01 &&
           fabs(area - c.w * c.h) < 1, "starts exactly as the card");
+    int straight = 1; // iOS bends the picture inside a piece that isn't cut out as a rectangle
+    for (int k = 0; k < p.faceCount; k++) {
+        const unsigned int *f = p.faces[k];
+        GPPoint q[4];
+        for (int i = 0; i < 4; i++) q[i] = p.vertices[f[i]].from;
+        if (q[0].y > 1) continue;
+        straight &= (fabs(q[0].y - q[1].y) < 1e-9 && fabs(q[1].x - q[2].x) < 1e-9 && fabs(q[2].y - q[3].y) < 1e-9 && fabs(q[3].x - q[0].x) < 1e-9) ||
+                    (fabs(q[0].x - q[1].x) < 1e-9 && fabs(q[1].y - q[2].y) < 1e-9 && fabs(q[2].x - q[3].x) < 1e-9 && fabs(q[3].y - q[0].y) < 1e-9);
+    }
+    CHECK(straight, "shows a resting card undistorted");
+    if (effect != GPShatter) { // glass may bend what is behind it
+        int ragged = 1; // only a sliver at the flames may be bent
+        for (int i = 0; i <= 200; i++) {
+            GPPiecesAt(effect, s, i / 200.0, &p);
+            for (int k = 0; k < p.faceCount; k++) {
+                GPPoint a = p.vertices[p.faces[k][0]].from, b = p.vertices[p.faces[k][2]].from, d = p.vertices[p.faces[k][3]].from;
+                GPPoint c = p.vertices[p.faces[k][1]].from;
+                int level = (fabs(a.y - c.y) < 1e-9 && fabs(b.y - d.y) < 1e-9 && fabs(a.x - d.x) < 1e-9 && fabs(c.x - b.x) < 1e-9) ||
+                            (fabs(a.x - c.x) < 1e-9 && fabs(b.x - d.x) < 1e-9 && fabs(a.y - d.y) < 1e-9 && fabs(c.y - b.y) < 1e-9);
+                if (a.y <= 1 && !level) ragged &= effect == GPBurn && fmax(b.y, d.y) - a.y < 0.08;
+            }
+        }
+        CHECK(ragged, "never bends the picture by mistake");
+    }
 
     GPPiecesAt(effect, s, 1, &p);
     int hidden = effect != GPInk || GPDripsAt(s, 1, drips) == 0;
