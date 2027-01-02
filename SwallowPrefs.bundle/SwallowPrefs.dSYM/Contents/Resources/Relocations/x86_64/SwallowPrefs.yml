@@ -1,0 +1,298 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     '/Users/runner/work/_temp/sim/SwallowPrefs.bundle/SwallowPrefs'
+relocations:
+  - { offset: 0x27, size: 0x8, addend: 0x0, symName: _GPAppName, symObjAddr: 0x0, symBinAddr: 0xEC0, symSize: 0xF0 }
+  - { offset: 0x423F, size: 0x8, addend: 0x0, symName: _GPAppName, symObjAddr: 0x0, symBinAddr: 0xEC0, symSize: 0xF0 }
+  - { offset: 0x4275, size: 0x8, addend: 0x0, symName: _nameOf, symObjAddr: 0xF0, symBinAddr: 0xFB0, symSize: 0xF0 }
+  - { offset: 0x42AB, size: 0x8, addend: 0x0, symName: _GPAppIcon, symObjAddr: 0x1E0, symBinAddr: 0x10A0, symSize: 0xE0 }
+  - { offset: 0x42D3, size: 0x8, addend: 0x0, symName: '-[GPAppCell initWithStyle:reuseIdentifier:]', symObjAddr: 0x2C0, symBinAddr: 0x1180, symSize: 0x190 }
+  - { offset: 0x4325, size: 0x8, addend: 0x0, symName: '-[GPAppCell layoutSubviews]', symObjAddr: 0x450, symBinAddr: 0x1310, symSize: 0x140 }
+  - { offset: 0x4357, size: 0x8, addend: 0x0, symName: '-[GPAppCell button]', symObjAddr: 0x590, symBinAddr: 0x1450, symSize: 0x20 }
+  - { offset: 0x438D, size: 0x8, addend: 0x0, symName: '-[GPAppCell .cxx_destruct]', symObjAddr: 0x5B0, symBinAddr: 0x1470, symSize: 0x30 }
+  - { offset: 0x43BF, size: 0x8, addend: 0x0, symName: '-[GPAppsController init]', symObjAddr: 0x5E0, symBinAddr: 0x14A0, symSize: 0x70 }
+  - { offset: 0x4419, size: 0x8, addend: 0x0, symName: '-[GPAppsController viewDidLoad]', symObjAddr: 0x650, symBinAddr: 0x1510, symSize: 0x390 }
+  - { offset: 0x4485, size: 0x8, addend: 0x0, symName: _installed, symObjAddr: 0x9E0, symBinAddr: 0x18A0, symSize: 0x650 }
+  - { offset: 0x4549, size: 0x8, addend: 0x0, symName: '-[GPAppsController updateSearchResultsForSearchController:]', symObjAddr: 0x1030, symBinAddr: 0x1EF0, symSize: 0xB0 }
+  - { offset: 0x4589, size: 0x8, addend: 0x0, symName: '-[GPAppsController sort]', symObjAddr: 0x10E0, symBinAddr: 0x1FA0, symSize: 0x430 }
+  - { offset: 0x4607, size: 0x8, addend: 0x0, symName: '-[GPAppsController effectOf:]', symObjAddr: 0x1510, symBinAddr: 0x23D0, symSize: 0x100 }
+  - { offset: 0x4659, size: 0x8, addend: 0x0, symName: '-[GPAppsController give:to:]', symObjAddr: 0x1610, symBinAddr: 0x24D0, symSize: 0x120 }
+  - { offset: 0x46A7, size: 0x8, addend: 0x0, symName: '-[GPAppsController menuFor:]', symObjAddr: 0x1730, symBinAddr: 0x25F0, symSize: 0x740 }
+  - { offset: 0x476E, size: 0x8, addend: 0x0, symName: '___28-[GPAppsController menuFor:]_block_invoke', symObjAddr: 0x1E70, symBinAddr: 0x2D30, symSize: 0x70 }
+  - { offset: 0x47C6, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40w, symObjAddr: 0x1EE0, symBinAddr: 0x2DA0, symSize: 0x60 }
+  - { offset: 0x47EA, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40w, symObjAddr: 0x1F40, symBinAddr: 0x2E00, symSize: 0x40 }
+  - { offset: 0x4806, size: 0x8, addend: 0x0, symName: '___28-[GPAppsController menuFor:]_block_invoke.133', symObjAddr: 0x1F80, symBinAddr: 0x2E40, symSize: 0xB0 }
+  - { offset: 0x486F, size: 0x8, addend: 0x0, symName: '-[GPAppsController numberOfSectionsInTableView:]', symObjAddr: 0x2030, symBinAddr: 0x2EF0, symSize: 0x70 }
+  - { offset: 0x48B3, size: 0x8, addend: 0x0, symName: '-[GPAppsController tableView:numberOfRowsInSection:]', symObjAddr: 0x20A0, symBinAddr: 0x2F60, symSize: 0xA0 }
+  - { offset: 0x4905, size: 0x8, addend: 0x0, symName: '-[GPAppsController tableView:titleForHeaderInSection:]', symObjAddr: 0x2140, symBinAddr: 0x3000, symSize: 0xF0 }
+  - { offset: 0x4957, size: 0x8, addend: 0x0, symName: '-[GPAppsController tableView:titleForFooterInSection:]', symObjAddr: 0x2230, symBinAddr: 0x30F0, symSize: 0xB0 }
+  - { offset: 0x49A9, size: 0x8, addend: 0x0, symName: '-[GPAppsController tableView:cellForRowAtIndexPath:]', symObjAddr: 0x22E0, symBinAddr: 0x31A0, symSize: 0x600 }
+  - { offset: 0x4A33, size: 0x8, addend: 0x0, symName: '-[GPAppsController .cxx_destruct]', symObjAddr: 0x28E0, symBinAddr: 0x37A0, symSize: 0x7E }
+  - { offset: 0x5352, size: 0x8, addend: 0x0, symName: '-[GPTile initWithEffect:]', symObjAddr: 0x0, symBinAddr: 0x3820, symSize: 0x2B0 }
+  - { offset: 0x535F, size: 0x8, addend: 0x0, symName: '-[GPTile refresh]', symObjAddr: 0x460, symBinAddr: 0x3C80, symSize: 0x220 }
+  - { offset: 0x5384, size: 0x8, addend: 0x0, symName: _refresh.still, symObjAddr: 0x72E0, symBinAddr: 0x22CF0, symSize: 0x0 }
+  - { offset: 0x541D, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell layoutSubviews]', symObjAddr: 0x1720, symBinAddr: 0x4F40, symSize: 0x580 }
+  - { offset: 0x54E4, size: 0x8, addend: 0x0, symName: '-[GPDie drawRect:]', symObjAddr: 0x2490, symBinAddr: 0x5CB0, symSize: 0x1D0 }
+  - { offset: 0x5509, size: 0x8, addend: 0x0, symName: '_drawRect:.places', symObjAddr: 0x7340, symBinAddr: 0x22D50, symSize: 0x0 }
+  - { offset: 0x55A7, size: 0x8, addend: 0x0, symName: '-[GPMotionCell layoutSubviews]', symObjAddr: 0x4DC0, symBinAddr: 0x85E0, symSize: 0x1B0 }
+  - { offset: 0x5650, size: 0x8, addend: 0x0, symName: _kSpeeds, symObjAddr: 0x7360, symBinAddr: 0x22D70, symSize: 0x0 }
+  - { offset: 0x8993, size: 0x8, addend: 0x0, symName: '-[GPTile initWithEffect:]', symObjAddr: 0x0, symBinAddr: 0x3820, symSize: 0x2B0 }
+  - { offset: 0x89D7, size: 0x8, addend: 0x0, symName: '-[GPTile layoutSubviews]', symObjAddr: 0x2B0, symBinAddr: 0x3AD0, symSize: 0x160 }
+  - { offset: 0x8A17, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0x410, symBinAddr: 0x3C30, symSize: 0x50 }
+  - { offset: 0x8A7D, size: 0x8, addend: 0x0, symName: '-[GPTile dress:]', symObjAddr: 0x680, symBinAddr: 0x3EA0, symSize: 0x940 }
+  - { offset: 0x8B06, size: 0x8, addend: 0x0, symName: '___16-[GPTile dress:]_block_invoke', symObjAddr: 0xFC0, symBinAddr: 0x47E0, symSize: 0x80 }
+  - { offset: 0x8B4E, size: 0x8, addend: 0x0, symName: '___16-[GPTile dress:]_block_invoke_2', symObjAddr: 0x1040, symBinAddr: 0x4860, symSize: 0xC0 }
+  - { offset: 0x8BAA, size: 0x8, addend: 0x0, symName: _CGSizeMake, symObjAddr: 0x1100, symBinAddr: 0x4920, symSize: 0x30 }
+  - { offset: 0x8BF2, size: 0x8, addend: 0x0, symName: '___16-[GPTile dress:]_block_invoke_3', symObjAddr: 0x1130, symBinAddr: 0x4950, symSize: 0x30 }
+  - { offset: 0x8C40, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x1160, symBinAddr: 0x4980, symSize: 0x60 }
+  - { offset: 0x8C64, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x11C0, symBinAddr: 0x49E0, symSize: 0x40 }
+  - { offset: 0x8C80, size: 0x8, addend: 0x0, symName: '-[GPTile effect]', symObjAddr: 0x1200, symBinAddr: 0x4A20, symSize: 0x20 }
+  - { offset: 0x8CB6, size: 0x8, addend: 0x0, symName: '-[GPTile setEffect:]', symObjAddr: 0x1220, symBinAddr: 0x4A40, symSize: 0x30 }
+  - { offset: 0x8CF4, size: 0x8, addend: 0x0, symName: '-[GPTile .cxx_destruct]', symObjAddr: 0x1250, symBinAddr: 0x4A70, symSize: 0x50 }
+  - { offset: 0x8D26, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell initWithStyle:reuseIdentifier:specifier:]', symObjAddr: 0x12A0, symBinAddr: 0x4AC0, symSize: 0x480 }
+  - { offset: 0x8DCF, size: 0x8, addend: 0x0, symName: '___33-[GPAnimationCell layoutSubviews]_block_invoke', symObjAddr: 0x1CA0, symBinAddr: 0x54C0, symSize: 0x1D0 }
+  - { offset: 0x8E8C, size: 0x8, addend: 0x0, symName: _CGPointMake, symObjAddr: 0x1E70, symBinAddr: 0x5690, symSize: 0x30 }
+  - { offset: 0x8ED4, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell scrollViewDidScroll:]', symObjAddr: 0x1EA0, symBinAddr: 0x56C0, symSize: 0xE0 }
+  - { offset: 0x8F14, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell turned]', symObjAddr: 0x1F80, symBinAddr: 0x57A0, symSize: 0x90 }
+  - { offset: 0x8F46, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell tapped:]', symObjAddr: 0x2010, symBinAddr: 0x5830, symSize: 0x90 }
+  - { offset: 0x8F86, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell refresh]', symObjAddr: 0x20A0, symBinAddr: 0x58C0, symSize: 0x1D0 }
+  - { offset: 0x8FCF, size: 0x8, addend: 0x0, symName: '-[GPAnimationCell .cxx_destruct]', symObjAddr: 0x2270, symBinAddr: 0x5A90, symSize: 0x60 }
+  - { offset: 0x9001, size: 0x8, addend: 0x0, symName: '-[GPDie initWithFrame:]', symObjAddr: 0x22D0, symBinAddr: 0x5AF0, symSize: 0x1C0 }
+  - { offset: 0x9045, size: 0x8, addend: 0x0, symName: '-[GPDie roll]', symObjAddr: 0x2660, symBinAddr: 0x5E80, symSize: 0x220 }
+  - { offset: 0x90A1, size: 0x8, addend: 0x0, symName: '-[GPDie face]', symObjAddr: 0x2880, symBinAddr: 0x60A0, symSize: 0x20 }
+  - { offset: 0x90D7, size: 0x8, addend: 0x0, symName: '-[GPDie setFace:]', symObjAddr: 0x28A0, symBinAddr: 0x60C0, symSize: 0x30 }
+  - { offset: 0x9115, size: 0x8, addend: 0x0, symName: '-[GPDie pips]', symObjAddr: 0x28D0, symBinAddr: 0x60F0, symSize: 0x20 }
+  - { offset: 0x914B, size: 0x8, addend: 0x0, symName: '-[GPDie setPips:]', symObjAddr: 0x28F0, symBinAddr: 0x6110, symSize: 0x30 }
+  - { offset: 0x9189, size: 0x8, addend: 0x0, symName: '-[GPDie .cxx_destruct]', symObjAddr: 0x2920, symBinAddr: 0x6140, symSize: 0x30 }
+  - { offset: 0x91BB, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton initWithFrame:]', symObjAddr: 0x2950, symBinAddr: 0x6170, symSize: 0x3F0 }
+  - { offset: 0x91FF, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton layoutSubviews]', symObjAddr: 0x2D40, symBinAddr: 0x6560, symSize: 0x260 }
+  - { offset: 0x925D, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton setHighlighted:]', symObjAddr: 0x2FA0, symBinAddr: 0x67C0, symSize: 0xD0 }
+  - { offset: 0x929D, size: 0x8, addend: 0x0, symName: '___35-[GPSurpriseButton setHighlighted:]_block_invoke', symObjAddr: 0x3070, symBinAddr: 0x6890, symSize: 0xA0 }
+  - { offset: 0x92EB, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x3110, symBinAddr: 0x6930, symSize: 0x40 }
+  - { offset: 0x930F, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x3150, symBinAddr: 0x6970, symSize: 0x30 }
+  - { offset: 0x932B, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton pressed]', symObjAddr: 0x3180, symBinAddr: 0x69A0, symSize: 0x140 }
+  - { offset: 0x935D, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton moved]', symObjAddr: 0x32C0, symBinAddr: 0x6AE0, symSize: 0x110 }
+  - { offset: 0x939F, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton dress]', symObjAddr: 0x33D0, symBinAddr: 0x6BF0, symSize: 0x3D0 }
+  - { offset: 0x93E1, size: 0x8, addend: 0x0, symName: '-[GPSurpriseButton .cxx_destruct]', symObjAddr: 0x37A0, symBinAddr: 0x6FC0, symSize: 0x50 }
+  - { offset: 0x9413, size: 0x8, addend: 0x0, symName: '-[GPSurpriseCell initWithStyle:reuseIdentifier:specifier:]', symObjAddr: 0x37F0, symBinAddr: 0x7010, symSize: 0x1C0 }
+  - { offset: 0x9477, size: 0x8, addend: 0x0, symName: '-[GPSurpriseCell layoutSubviews]', symObjAddr: 0x39B0, symBinAddr: 0x71D0, symSize: 0x2F0 }
+  - { offset: 0x94BA, size: 0x8, addend: 0x0, symName: '-[GPSurpriseCell .cxx_destruct]', symObjAddr: 0x3CA0, symBinAddr: 0x74C0, symSize: 0x30 }
+  - { offset: 0x94ED, size: 0x8, addend: 0x0, symName: '-[GPMotionTile initWithMotion:]', symObjAddr: 0x3CD0, symBinAddr: 0x74F0, symSize: 0x3F0 }
+  - { offset: 0x9533, size: 0x8, addend: 0x0, symName: '-[GPMotionTile layoutSubviews]', symObjAddr: 0x40C0, symBinAddr: 0x78E0, symSize: 0x510 }
+  - { offset: 0x968B, size: 0x8, addend: 0x0, symName: '-[GPMotionTile refresh]', symObjAddr: 0x45D0, symBinAddr: 0x7DF0, symSize: 0x4F0 }
+  - { offset: 0x96CD, size: 0x8, addend: 0x0, symName: '-[GPMotionTile motion]', symObjAddr: 0x4AC0, symBinAddr: 0x82E0, symSize: 0x20 }
+  - { offset: 0x9704, size: 0x8, addend: 0x0, symName: '-[GPMotionTile setMotion:]', symObjAddr: 0x4AE0, symBinAddr: 0x8300, symSize: 0x30 }
+  - { offset: 0x9743, size: 0x8, addend: 0x0, symName: '-[GPMotionTile .cxx_destruct]', symObjAddr: 0x4B10, symBinAddr: 0x8330, symSize: 0x50 }
+  - { offset: 0x9776, size: 0x8, addend: 0x0, symName: '-[GPMotionCell initWithStyle:reuseIdentifier:specifier:]', symObjAddr: 0x4B60, symBinAddr: 0x8380, symSize: 0x260 }
+  - { offset: 0x9826, size: 0x8, addend: 0x0, symName: '___30-[GPMotionCell layoutSubviews]_block_invoke', symObjAddr: 0x4F70, symBinAddr: 0x8790, symSize: 0x190 }
+  - { offset: 0x98D5, size: 0x8, addend: 0x0, symName: '-[GPMotionCell tapped:]', symObjAddr: 0x5100, symBinAddr: 0x8920, symSize: 0xB0 }
+  - { offset: 0x9917, size: 0x8, addend: 0x0, symName: '-[GPMotionCell refresh]', symObjAddr: 0x51B0, symBinAddr: 0x89D0, symSize: 0x1D0 }
+  - { offset: 0x9962, size: 0x8, addend: 0x0, symName: '-[GPMotionCell .cxx_destruct]', symObjAddr: 0x5380, symBinAddr: 0x8BA0, symSize: 0x30 }
+  - { offset: 0x9995, size: 0x8, addend: 0x0, symName: '-[GPSpeedCell initWithStyle:reuseIdentifier:specifier:]', symObjAddr: 0x53B0, symBinAddr: 0x8BD0, symSize: 0x3D0 }
+  - { offset: 0x9A37, size: 0x8, addend: 0x0, symName: '-[GPSpeedCell layoutSubviews]', symObjAddr: 0x5780, symBinAddr: 0x8FA0, symSize: 0x1E0 }
+  - { offset: 0x9A79, size: 0x8, addend: 0x0, symName: '-[GPSpeedCell refresh]', symObjAddr: 0x5960, symBinAddr: 0x9180, symSize: 0xC0 }
+  - { offset: 0x9ABB, size: 0x8, addend: 0x0, symName: '-[GPSpeedCell changed]', symObjAddr: 0x5A20, symBinAddr: 0x9240, symSize: 0x110 }
+  - { offset: 0x9AFD, size: 0x8, addend: 0x0, symName: '-[GPSpeedCell .cxx_destruct]', symObjAddr: 0x5B30, symBinAddr: 0x9350, symSize: 0x2A }
+  - { offset: 0xA30A, size: 0x8, addend: 0x0, symName: '-[GPDemo initWithFrame:]', symObjAddr: 0x0, symBinAddr: 0x9380, symSize: 0x880 }
+  - { offset: 0xA342, size: 0x8, addend: 0x0, symName: '-[GPDemo draw]', symObjAddr: 0x920, symBinAddr: 0x9CA0, symSize: 0x1F0 }
+  - { offset: 0xA367, size: 0x8, addend: 0x0, symName: _draw.green, symObjAddr: 0xE7C8, symBinAddr: 0x29780, symSize: 0x0 }
+  - { offset: 0xA655, size: 0x8, addend: 0x0, symName: _kDemo, symObjAddr: 0x3B60, symBinAddr: 0x22EA0, symSize: 0x0 }
+  - { offset: 0xC7DF, size: 0x8, addend: 0x0, symName: '-[GPDemo initWithFrame:]', symObjAddr: 0x0, symBinAddr: 0x9380, symSize: 0x880 }
+  - { offset: 0xC87B, size: 0x8, addend: 0x0, symName: '___24-[GPDemo initWithFrame:]_block_invoke', symObjAddr: 0x880, symBinAddr: 0x9C00, symSize: 0x20 }
+  - { offset: 0xC8A7, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0x8A0, symBinAddr: 0x9C20, symSize: 0x50 }
+  - { offset: 0xC90D, size: 0x8, addend: 0x0, symName: _CGPointMake, symObjAddr: 0x8F0, symBinAddr: 0x9C70, symSize: 0x30 }
+  - { offset: 0xC955, size: 0x8, addend: 0x0, symName: _rgb, symObjAddr: 0xB10, symBinAddr: 0x9E90, symSize: 0x70 }
+  - { offset: 0xC999, size: 0x8, addend: 0x0, symName: '-[GPDemo gestureRecognizerShouldBegin:]', symObjAddr: 0xB80, symBinAddr: 0x9F00, symSize: 0x110 }
+  - { offset: 0xC9EC, size: 0x8, addend: 0x0, symName: '-[GPDemo gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:]', symObjAddr: 0xC90, symBinAddr: 0xA010, symSize: 0xB0 }
+  - { offset: 0xCA3E, size: 0x8, addend: 0x0, symName: '-[GPDemo dragged:]', symObjAddr: 0xD40, symBinAddr: 0xA0C0, symSize: 0x130 }
+  - { offset: 0xCA8C, size: 0x8, addend: 0x0, symName: '-[GPDemo .cxx_destruct]', symObjAddr: 0xE70, symBinAddr: 0xA1F0, symSize: 0x30 }
+  - { offset: 0xCABE, size: 0x8, addend: 0x0, symName: '-[GPHeaderView initWithFrame:]', symObjAddr: 0xEA0, symBinAddr: 0xA220, symSize: 0xDF0 }
+  - { offset: 0xCB46, size: 0x8, addend: 0x0, symName: _resource, symObjAddr: 0x1C90, symBinAddr: 0xB010, symSize: 0xD0 }
+  - { offset: 0xCB6E, size: 0x8, addend: 0x0, symName: _makeLabel, symObjAddr: 0x1D60, symBinAddr: 0xB0E0, symSize: 0x120 }
+  - { offset: 0xCBC0, size: 0x8, addend: 0x0, symName: '-[GPHeaderView layoutSubviews]', symObjAddr: 0x1E80, symBinAddr: 0xB200, symSize: 0x660 }
+  - { offset: 0xCC3C, size: 0x8, addend: 0x0, symName: '-[GPHeaderView didMoveToWindow]', symObjAddr: 0x24E0, symBinAddr: 0xB860, symSize: 0xE0 }
+  - { offset: 0xCC6E, size: 0x8, addend: 0x0, symName: '-[GPHeaderView .cxx_destruct]', symObjAddr: 0x25C0, symBinAddr: 0xB940, symSize: 0xB0 }
+  - { offset: 0xCCA0, size: 0x8, addend: 0x0, symName: '-[GPCreditView initWithFrame:]', symObjAddr: 0x2670, symBinAddr: 0xB9F0, symSize: 0x62E }
+  - { offset: 0xD0C2, size: 0x8, addend: 0x0, symName: '-[GPMini initWithSize:scale:middle:top:back:picture:]', symObjAddr: 0x0, symBinAddr: 0xC020, symSize: 0x700 }
+  - { offset: 0xD0DB, size: 0x8, addend: 0x0, symName: _GPMiniCard, symObjAddr: 0x3360, symBinAddr: 0x23050, symSize: 0x0 }
+  - { offset: 0xD17F, size: 0x8, addend: 0x0, symName: _GPAppPicture, symObjAddr: 0x12B0, symBinAddr: 0xD2D0, symSize: 0x180 }
+  - { offset: 0xD1A4, size: 0x8, addend: 0x0, symName: _GPAppPicture.images, symObjAddr: 0xBED0, symBinAddr: 0x29790, symSize: 0x0 }
+  - { offset: 0xDE5B, size: 0x8, addend: 0x0, symName: _kStage, symObjAddr: 0x3380, symBinAddr: 0x23070, symSize: 0x0 }
+  - { offset: 0xDE75, size: 0x8, addend: 0x0, symName: _kIsland, symObjAddr: 0x3390, symBinAddr: 0x23080, symSize: 0x0 }
+  - { offset: 0xEB59, size: 0x8, addend: 0x0, symName: '-[GPMini initWithSize:scale:middle:top:back:picture:]', symObjAddr: 0x0, symBinAddr: 0xC020, symSize: 0x700 }
+  - { offset: 0xEBE5, size: 0x8, addend: 0x0, symName: _CGPointMake, symObjAddr: 0x700, symBinAddr: 0xC720, symSize: 0x30 }
+  - { offset: 0xEC2D, size: 0x8, addend: 0x0, symName: '-[GPMini show:of:bulge:]', symObjAddr: 0x730, symBinAddr: 0xC750, symSize: 0x640 }
+  - { offset: 0xED0E, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0xD70, symBinAddr: 0xCD90, symSize: 0x50 }
+  - { offset: 0xED74, size: 0x8, addend: 0x0, symName: '-[GPMini behind]', symObjAddr: 0xDC0, symBinAddr: 0xCDE0, symSize: 0x20 }
+  - { offset: 0xEDAA, size: 0x8, addend: 0x0, symName: '-[GPMini tint]', symObjAddr: 0xDE0, symBinAddr: 0xCE00, symSize: 0x20 }
+  - { offset: 0xEDE0, size: 0x8, addend: 0x0, symName: '-[GPMini setTint:]', symObjAddr: 0xE00, symBinAddr: 0xCE20, symSize: 0x30 }
+  - { offset: 0xEE1E, size: 0x8, addend: 0x0, symName: '-[GPMini .cxx_destruct]', symObjAddr: 0xE30, symBinAddr: 0xCE50, symSize: 0xB0 }
+  - { offset: 0xEE50, size: 0x8, addend: 0x0, symName: _GPPlainPicture, symObjAddr: 0xEE0, symBinAddr: 0xCF00, symSize: 0x3D0 }
+  - { offset: 0xEEEF, size: 0x8, addend: 0x0, symName: ___GPAppPicture_block_invoke, symObjAddr: 0x1430, symBinAddr: 0xD450, symSize: 0x240 }
+  - { offset: 0xEF47, size: 0x8, addend: 0x0, symName: _box, symObjAddr: 0x1670, symBinAddr: 0xD690, symSize: 0xF0 }
+  - { offset: 0xEFB1, size: 0x8, addend: 0x0, symName: _text, symObjAddr: 0x1760, symBinAddr: 0xD780, symSize: 0x270 }
+  - { offset: 0xF05A, size: 0x8, addend: 0x0, symName: _messages, symObjAddr: 0x19D0, symBinAddr: 0xD9F0, symSize: 0x960 }
+  - { offset: 0xF121, size: 0x8, addend: 0x0, symName: _notes, symObjAddr: 0x2330, symBinAddr: 0xE350, symSize: 0x3D0 }
+  - { offset: 0xF199, size: 0x8, addend: 0x0, symName: _settings, symObjAddr: 0x2700, symBinAddr: 0xE720, symSize: 0x7A0 }
+  - { offset: 0xF242, size: 0x8, addend: 0x0, symName: _width, symObjAddr: 0x2EA0, symBinAddr: 0xEEC0, symSize: 0x112 }
+  - { offset: 0xF66F, size: 0x8, addend: 0x0, symName: _GPAccent, symObjAddr: 0x0, symBinAddr: 0xEFE0, symSize: 0x40 }
+  - { offset: 0xF688, size: 0x8, addend: 0x0, symName: _GPMoved, symObjAddr: 0x16C0, symBinAddr: 0x242A8, symSize: 0x0 }
+  - { offset: 0xF70B, size: 0x8, addend: 0x0, symName: _GPChanged, symObjAddr: 0x16C8, symBinAddr: 0x242B0, symSize: 0x0 }
+  - { offset: 0xF714, size: 0x8, addend: 0x0, symName: '+[GPPlayer shared]', symObjAddr: 0x140, symBinAddr: 0xF120, symSize: 0xA0 }
+  - { offset: 0xF73D, size: 0x8, addend: 0x0, symName: _shared.shared, symObjAddr: 0x5F50, symBinAddr: 0x297A8, symSize: 0x0 }
+  - { offset: 0xF752, size: 0x8, addend: 0x0, symName: _shared.once, symObjAddr: 0x5F58, symBinAddr: 0x297B0, symSize: 0x0 }
+  - { offset: 0xFAF5, size: 0x8, addend: 0x0, symName: _kRest, symObjAddr: 0x1AF0, symBinAddr: 0x23120, symSize: 0x0 }
+  - { offset: 0xFB4F, size: 0x8, addend: 0x0, symName: _GPAccent, symObjAddr: 0x0, symBinAddr: 0xEFE0, symSize: 0x40 }
+  - { offset: 0xFB68, size: 0x8, addend: 0x0, symName: _GPEffectName, symObjAddr: 0x40, symBinAddr: 0xF020, symSize: 0x30 }
+  - { offset: 0xFB90, size: 0x8, addend: 0x0, symName: _GPMotionName, symObjAddr: 0x70, symBinAddr: 0xF050, symSize: 0x30 }
+  - { offset: 0xFBB8, size: 0x8, addend: 0x0, symName: _GPSave, symObjAddr: 0xA0, symBinAddr: 0xF080, symSize: 0xA0 }
+  - { offset: 0xFC81, size: 0x8, addend: 0x0, symName: '___18+[GPPlayer shared]_block_invoke', symObjAddr: 0x1E0, symBinAddr: 0xF1C0, symSize: 0x80 }
+  - { offset: 0xFCBE, size: 0x8, addend: 0x0, symName: '-[GPPlayer load]', symObjAddr: 0x260, symBinAddr: 0xF240, symSize: 0x200 }
+  - { offset: 0xFDB4, size: 0x8, addend: 0x0, symName: _stored, symObjAddr: 0x460, symBinAddr: 0xF440, symSize: 0xA0 }
+  - { offset: 0xFE15, size: 0x8, addend: 0x0, symName: '-[GPPlayer loadColors]', symObjAddr: 0x500, symBinAddr: 0xF4E0, symSize: 0x50 }
+  - { offset: 0xFE47, size: 0x8, addend: 0x0, symName: '-[GPPlayer choose:]', symObjAddr: 0x550, symBinAddr: 0xF530, symSize: 0xC0 }
+  - { offset: 0xFE87, size: 0x8, addend: 0x0, symName: '-[GPPlayer another]', symObjAddr: 0x610, symBinAddr: 0xF5F0, symSize: 0x50 }
+  - { offset: 0xFEB9, size: 0x8, addend: 0x0, symName: '-[GPPlayer setSurprise:]', symObjAddr: 0x660, symBinAddr: 0xF640, symSize: 0xA0 }
+  - { offset: 0xFEF9, size: 0x8, addend: 0x0, symName: '-[GPPlayer setMotion:]', symObjAddr: 0x700, symBinAddr: 0xF6E0, symSize: 0xA0 }
+  - { offset: 0xFF39, size: 0x8, addend: 0x0, symName: '-[GPPlayer bulge]', symObjAddr: 0x7A0, symBinAddr: 0xF780, symSize: 0x20 }
+  - { offset: 0xFF6F, size: 0x8, addend: 0x0, symName: '-[GPPlayer play]', symObjAddr: 0x7C0, symBinAddr: 0xF7A0, symSize: 0x60 }
+  - { offset: 0xFFA1, size: 0x8, addend: 0x0, symName: '-[GPPlayer go:]', symObjAddr: 0x820, symBinAddr: 0xF800, symSize: 0x40 }
+  - { offset: 0xFFE1, size: 0x8, addend: 0x0, symName: '-[GPPlayer grab]', symObjAddr: 0x860, symBinAddr: 0xF840, symSize: 0x30 }
+  - { offset: 0x10013, size: 0x8, addend: 0x0, symName: '-[GPPlayer drag:]', symObjAddr: 0x890, symBinAddr: 0xF870, symSize: 0x130 }
+  - { offset: 0x100AA, size: 0x8, addend: 0x0, symName: '-[GPPlayer letGo]', symObjAddr: 0x9C0, symBinAddr: 0xF9A0, symSize: 0x60 }
+  - { offset: 0x100DC, size: 0x8, addend: 0x0, symName: '-[GPPlayer start]', symObjAddr: 0xA20, symBinAddr: 0xFA00, symSize: 0xD0 }
+  - { offset: 0x1010E, size: 0x8, addend: 0x0, symName: '-[GPPlayer stop]', symObjAddr: 0xAF0, symBinAddr: 0xFAD0, symSize: 0xB0 }
+  - { offset: 0x10140, size: 0x8, addend: 0x0, symName: '-[GPPlayer tick]', symObjAddr: 0xBA0, symBinAddr: 0xFB80, symSize: 0x590 }
+  - { offset: 0x10286, size: 0x8, addend: 0x0, symName: '-[GPPlayer surprise]', symObjAddr: 0x1130, symBinAddr: 0x10110, symSize: 0x20 }
+  - { offset: 0x102BC, size: 0x8, addend: 0x0, symName: '-[GPPlayer speed]', symObjAddr: 0x1150, symBinAddr: 0x10130, symSize: 0x20 }
+  - { offset: 0x102F2, size: 0x8, addend: 0x0, symName: '-[GPPlayer setSpeed:]', symObjAddr: 0x1170, symBinAddr: 0x10150, symSize: 0x30 }
+  - { offset: 0x10330, size: 0x8, addend: 0x0, symName: '-[GPPlayer motion]', symObjAddr: 0x11A0, symBinAddr: 0x10180, symSize: 0x20 }
+  - { offset: 0x10366, size: 0x8, addend: 0x0, symName: '-[GPPlayer colors]', symObjAddr: 0x11C0, symBinAddr: 0x101A0, symSize: 0x20 }
+  - { offset: 0x1039C, size: 0x8, addend: 0x0, symName: '-[GPPlayer effect]', symObjAddr: 0x11E0, symBinAddr: 0x101C0, symSize: 0x20 }
+  - { offset: 0x103D2, size: 0x8, addend: 0x0, symName: '-[GPPlayer pose]', symObjAddr: 0x1200, symBinAddr: 0x101E0, symSize: 0x40 }
+  - { offset: 0x10408, size: 0x8, addend: 0x0, symName: '-[GPPlayer .cxx_destruct]', symObjAddr: 0x1240, symBinAddr: 0x10220, symSize: 0x27 }
+  - { offset: 0x10774, size: 0x8, addend: 0x0, symName: '-[GPRootListController tableViewStyle]', symObjAddr: 0x0, symBinAddr: 0x10250, symSize: 0x20 }
+  - { offset: 0x120F4, size: 0x8, addend: 0x0, symName: '-[GPRootListController tableViewStyle]', symObjAddr: 0x0, symBinAddr: 0x10250, symSize: 0x20 }
+  - { offset: 0x1212A, size: 0x8, addend: 0x0, symName: '-[GPRootListController viewDidLoad]', symObjAddr: 0x20, symBinAddr: 0x10270, symSize: 0x1E0 }
+  - { offset: 0x1215C, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0x200, symBinAddr: 0x10450, symSize: 0x50 }
+  - { offset: 0x121C2, size: 0x8, addend: 0x0, symName: '-[GPRootListController viewDidLayoutSubviews]', symObjAddr: 0x250, symBinAddr: 0x104A0, symSize: 0x480 }
+  - { offset: 0x12202, size: 0x8, addend: 0x0, symName: '-[GPRootListController specifiers]', symObjAddr: 0x6D0, symBinAddr: 0x10920, symSize: 0x480 }
+  - { offset: 0x12281, size: 0x8, addend: 0x0, symName: _rowIcons, symObjAddr: 0xB50, symBinAddr: 0x10DA0, symSize: 0x890 }
+  - { offset: 0x1229A, size: 0x8, addend: 0x0, symName: _iconTile, symObjAddr: 0x13E0, symBinAddr: 0x11630, symSize: 0x2D0 }
+  - { offset: 0x122FA, size: 0x8, addend: 0x0, symName: '-[GPRootListController tableView:didSelectRowAtIndexPath:]', symObjAddr: 0x16B0, symBinAddr: 0x11900, symSize: 0x1C0 }
+  - { offset: 0x12356, size: 0x8, addend: 0x0, symName: '-[GPRootListController setPreferenceValue:specifier:]', symObjAddr: 0x1870, symBinAddr: 0x11AC0, symSize: 0x180 }
+  - { offset: 0x123A4, size: 0x8, addend: 0x0, symName: '-[GPRootListController resetStats]', symObjAddr: 0x19F0, symBinAddr: 0x11C40, symSize: 0x130 }
+  - { offset: 0x123E4, size: 0x8, addend: 0x0, symName: '___34-[GPRootListController resetStats]_block_invoke', symObjAddr: 0x1B20, symBinAddr: 0x11D70, symSize: 0xA0 }
+  - { offset: 0x1241A, size: 0x8, addend: 0x0, symName: '-[GPRootListController resetSettings]', symObjAddr: 0x1BC0, symBinAddr: 0x11E10, symSize: 0x190 }
+  - { offset: 0x1245A, size: 0x8, addend: 0x0, symName: '___37-[GPRootListController resetSettings]_block_invoke', symObjAddr: 0x1D50, symBinAddr: 0x11FA0, symSize: 0x350 }
+  - { offset: 0x124D2, size: 0x8, addend: 0x0, symName: '-[GPRootListController .cxx_destruct]', symObjAddr: 0x2110, symBinAddr: 0x122F0, symSize: 0x50 }
+  - { offset: 0x12504, size: 0x8, addend: 0x0, symName: ___iconTile_block_invoke, symObjAddr: 0x2160, symBinAddr: 0x12340, symSize: 0x140 }
+  - { offset: 0x12589, size: 0x8, addend: 0x0, symName: _CGPointMake, symObjAddr: 0x22A0, symBinAddr: 0x12480, symSize: 0x30 }
+  - { offset: 0x13A7A, size: 0x8, addend: 0x0, symName: '-[GPFigure initWithPicture:back:card:island:corner:effect:bounds:]', symObjAddr: 0x0, symBinAddr: 0x124B0, symSize: 0x6D0 }
+  - { offset: 0x13A87, size: 0x8, addend: 0x0, symName: _meshClass, symObjAddr: 0x6D0, symBinAddr: 0x12B80, symSize: 0x70 }
+  - { offset: 0x13AAC, size: 0x8, addend: 0x0, symName: _meshClass.mesh, symObjAddr: 0xCE30, symBinAddr: 0x297B8, symSize: 0x0 }
+  - { offset: 0x13AC1, size: 0x8, addend: 0x0, symName: _meshClass.once, symObjAddr: 0xCE38, symBinAddr: 0x297C0, symSize: 0x0 }
+  - { offset: 0x13B2B, size: 0x8, addend: 0x0, symName: _paints, symObjAddr: 0x1190, symBinAddr: 0x13640, symSize: 0x370 }
+  - { offset: 0x13B50, size: 0x8, addend: 0x0, symName: _paints.made, symObjAddr: 0xCE40, symBinAddr: 0x297C8, symSize: 0x0 }
+  - { offset: 0x13C45, size: 0x8, addend: 0x0, symName: '-[GPFigure bend:]', symObjAddr: 0x1FA0, symBinAddr: 0x14450, symSize: 0x5D0 }
+  - { offset: 0x1580B, size: 0x8, addend: 0x0, symName: '-[GPFigure initWithPicture:back:card:island:corner:effect:bounds:]', symObjAddr: 0x0, symBinAddr: 0x124B0, symSize: 0x6D0 }
+  - { offset: 0x15934, size: 0x8, addend: 0x0, symName: '-[GPFigure layOutSheetWith:back:]', symObjAddr: 0x740, symBinAddr: 0x12BF0, symSize: 0x9D0 }
+  - { offset: 0x15A15, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0x1110, symBinAddr: 0x135C0, symSize: 0x50 }
+  - { offset: 0x15A7B, size: 0x8, addend: 0x0, symName: _CGPointMake, symObjAddr: 0x1160, symBinAddr: 0x13610, symSize: 0x30 }
+  - { offset: 0x15AC3, size: 0x8, addend: 0x0, symName: '-[GPFigure setTint:]', symObjAddr: 0x1500, symBinAddr: 0x139B0, symSize: 0xA0 }
+  - { offset: 0x15B03, size: 0x8, addend: 0x0, symName: '-[GPFigure setCard:]', symObjAddr: 0x15A0, symBinAddr: 0x13A50, symSize: 0x100 }
+  - { offset: 0x15B43, size: 0x8, addend: 0x0, symName: '-[GPFigure show:]', symObjAddr: 0x16A0, symBinAddr: 0x13B50, symSize: 0x140 }
+  - { offset: 0x15B93, size: 0x8, addend: 0x0, symName: '-[GPFigure pourInto:]', symObjAddr: 0x17E0, symBinAddr: 0x13C90, symSize: 0x7C0 }
+  - { offset: 0x15CB3, size: 0x8, addend: 0x0, symName: '-[GPFigure cutInto:]', symObjAddr: 0x2570, symBinAddr: 0x14A20, symSize: 0x420 }
+  - { offset: 0x15DB1, size: 0x8, addend: 0x0, symName: '-[GPFigure drip:]', symObjAddr: 0x2990, symBinAddr: 0x14E40, symSize: 0x2C0 }
+  - { offset: 0x15E88, size: 0x8, addend: 0x0, symName: '-[GPFigure effect]', symObjAddr: 0x2C50, symBinAddr: 0x15100, symSize: 0x20 }
+  - { offset: 0x15EBE, size: 0x8, addend: 0x0, symName: '-[GPFigure card]', symObjAddr: 0x2C70, symBinAddr: 0x15120, symSize: 0x40 }
+  - { offset: 0x15EF4, size: 0x8, addend: 0x0, symName: '-[GPFigure tint]', symObjAddr: 0x2CB0, symBinAddr: 0x15160, symSize: 0x20 }
+  - { offset: 0x15F2A, size: 0x8, addend: 0x0, symName: '-[GPFigure .cxx_destruct]', symObjAddr: 0x2CD0, symBinAddr: 0x15180, symSize: 0xA0 }
+  - { offset: 0x15F5C, size: 0x8, addend: 0x0, symName: ___meshClass_block_invoke, symObjAddr: 0x2D70, symBinAddr: 0x15220, symSize: 0x70 }
+  - { offset: 0x15F84, size: 0x8, addend: 0x0, symName: _CGSizeMake, symObjAddr: 0x2DE0, symBinAddr: 0x15290, symSize: 0x30 }
+  - { offset: 0x15FCC, size: 0x8, addend: 0x0, symName: ___paints_block_invoke, symObjAddr: 0x2E10, symBinAddr: 0x152C0, symSize: 0x500 }
+  - { offset: 0x165B6, size: 0x8, addend: 0x0, symName: '-[GPStatsCell initWithStyle:reuseIdentifier:specifier:]', symObjAddr: 0x0, symBinAddr: 0x157C0, symSize: 0x9D0 }
+  - { offset: 0x18B36, size: 0x8, addend: 0x0, symName: '-[GPStatsCell initWithStyle:reuseIdentifier:specifier:]', symObjAddr: 0x0, symBinAddr: 0x157C0, symSize: 0x9D0 }
+  - { offset: 0x18BE3, size: 0x8, addend: 0x0, symName: _label, symObjAddr: 0x9D0, symBinAddr: 0x16190, symSize: 0x100 }
+  - { offset: 0x18C27, size: 0x8, addend: 0x0, symName: '-[GPStatsCell didMoveToWindow]', symObjAddr: 0xAD0, symBinAddr: 0x16290, symSize: 0x80 }
+  - { offset: 0x18C7D, size: 0x8, addend: 0x0, symName: '-[GPStatsCell refresh]', symObjAddr: 0xB50, symBinAddr: 0x16310, symSize: 0x610 }
+  - { offset: 0x18D2F, size: 0x8, addend: 0x0, symName: '___22-[GPStatsCell refresh]_block_invoke', symObjAddr: 0x1160, symBinAddr: 0x16920, symSize: 0x80 }
+  - { offset: 0x18D77, size: 0x8, addend: 0x0, symName: '-[GPStatsCell layoutSubviews]', symObjAddr: 0x11E0, symBinAddr: 0x169A0, symSize: 0x800 }
+  - { offset: 0x18DFC, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0x19E0, symBinAddr: 0x171A0, symSize: 0x50 }
+  - { offset: 0x18E62, size: 0x8, addend: 0x0, symName: '-[GPStatsCell .cxx_destruct]', symObjAddr: 0x1A30, symBinAddr: 0x171F0, symSize: 0x7E }
+  - { offset: 0x18F99, size: 0x8, addend: 0x0, symName: _GPShapeAt, symObjAddr: 0x0, symBinAddr: 0x17270, symSize: 0x4C0 }
+  - { offset: 0x18FB2, size: 0x8, addend: 0x0, symName: _kTop, symObjAddr: 0x10B0, symBinAddr: 0x23330, symSize: 0x0 }
+  - { offset: 0x18FE6, size: 0x8, addend: 0x0, symName: _kBottom, symObjAddr: 0x10F0, symBinAddr: 0x23370, symSize: 0x0 }
+  - { offset: 0x18FFB, size: 0x8, addend: 0x0, symName: _kNeck, symObjAddr: 0x1130, symBinAddr: 0x233B0, symSize: 0x0 }
+  - { offset: 0x19010, size: 0x8, addend: 0x0, symName: _kBody, symObjAddr: 0x1170, symBinAddr: 0x233F0, symSize: 0x0 }
+  - { offset: 0x19020, size: 0x8, addend: 0x0, symName: _GPShapeAt, symObjAddr: 0x0, symBinAddr: 0x17270, symSize: 0x4C0 }
+  - { offset: 0x190CD, size: 0x8, addend: 0x0, symName: _clamp, symObjAddr: 0x4C0, symBinAddr: 0x17730, symSize: 0x70 }
+  - { offset: 0x19111, size: 0x8, addend: 0x0, symName: _smooth, symObjAddr: 0x530, symBinAddr: 0x177A0, symSize: 0x70 }
+  - { offset: 0x19163, size: 0x8, addend: 0x0, symName: _mix, symObjAddr: 0x5A0, symBinAddr: 0x17810, symSize: 0x40 }
+  - { offset: 0x191A7, size: 0x8, addend: 0x0, symName: _curve, symObjAddr: 0x5E0, symBinAddr: 0x17850, symSize: 0x1B0 }
+  - { offset: 0x19223, size: 0x8, addend: 0x0, symName: _GPSpan, symObjAddr: 0x790, symBinAddr: 0x17A00, symSize: 0xC0 }
+  - { offset: 0x1928D, size: 0x8, addend: 0x0, symName: _GPOutline, symObjAddr: 0x850, symBinAddr: 0x17AC0, symSize: 0x4F0 }
+  - { offset: 0x193B8, size: 0x8, addend: 0x0, symName: _cut, symObjAddr: 0xD40, symBinAddr: 0x17FB0, symSize: 0xA0 }
+  - { offset: 0x193FC, size: 0x8, addend: 0x0, symName: _GPGrid, symObjAddr: 0xDE0, symBinAddr: 0x18050, symSize: 0x100 }
+  - { offset: 0x1949E, size: 0x8, addend: 0x0, symName: _slope, symObjAddr: 0xEE0, symBinAddr: 0x18150, symSize: 0xBF }
+  - { offset: 0x1965B, size: 0x8, addend: 0x0, symName: _GPDuration, symObjAddr: 0x0, symBinAddr: 0x18210, symSize: 0x20 }
+  - { offset: 0x19668, size: 0x8, addend: 0x0, symName: _GPDuration, symObjAddr: 0x0, symBinAddr: 0x18210, symSize: 0x20 }
+  - { offset: 0x1968D, size: 0x8, addend: 0x0, symName: _GPDuration.seconds, symObjAddr: 0x63D0, symBinAddr: 0x235D0, symSize: 0x0 }
+  - { offset: 0x196C4, size: 0x8, addend: 0x0, symName: _GPArrival, symObjAddr: 0x20, symBinAddr: 0x18230, symSize: 0x20 }
+  - { offset: 0x196E9, size: 0x8, addend: 0x0, symName: _GPArrival.when, symObjAddr: 0x6430, symBinAddr: 0x23630, symSize: 0x0 }
+  - { offset: 0x19701, size: 0x8, addend: 0x0, symName: _GPDripsAt, symObjAddr: 0x40, symBinAddr: 0x18250, symSize: 0x4D0 }
+  - { offset: 0x19726, size: 0x8, addend: 0x0, symName: _GPDripsAt.wait, symObjAddr: 0x6490, symBinAddr: 0x23690, symSize: 0x0 }
+  - { offset: 0x19836, size: 0x8, addend: 0x0, symName: _slurp, symObjAddr: 0xDC0, symBinAddr: 0x18FD0, symSize: 0x260 }
+  - { offset: 0x1985B, size: 0x8, addend: 0x0, symName: _slurp.wait, symObjAddr: 0x64D0, symBinAddr: 0x236D0, symSize: 0x0 }
+  - { offset: 0x198F5, size: 0x8, addend: 0x0, symName: _crossing, symObjAddr: 0x58A0, symBinAddr: 0x1DAB0, symSize: 0x290 }
+  - { offset: 0x1991C, size: 0x8, addend: 0x0, symName: _crossing.edge, symObjAddr: 0x6510, symBinAddr: 0x23710, symSize: 0x0 }
+  - { offset: 0x19932, size: 0x8, addend: 0x0, symName: _crossing.far, symObjAddr: 0x6630, symBinAddr: 0x23830, symSize: 0x0 }
+  - { offset: 0x19AC1, size: 0x8, addend: 0x0, symName: _sceneOf, symObjAddr: 0x510, symBinAddr: 0x18720, symSize: 0x140 }
+  - { offset: 0x19B14, size: 0x8, addend: 0x0, symName: _unit, symObjAddr: 0x650, symBinAddr: 0x18860, symSize: 0x30 }
+  - { offset: 0x19B3C, size: 0x8, addend: 0x0, symName: _ease, symObjAddr: 0x680, symBinAddr: 0x18890, symSize: 0x50 }
+  - { offset: 0x19B64, size: 0x8, addend: 0x0, symName: _mix, symObjAddr: 0x6D0, symBinAddr: 0x188E0, symSize: 0x40 }
+  - { offset: 0x19BA8, size: 0x8, addend: 0x0, symName: _GPPiecesAt, symObjAddr: 0x710, symBinAddr: 0x18920, symSize: 0x240 }
+  - { offset: 0x19C29, size: 0x8, addend: 0x0, symName: _bend, symObjAddr: 0x950, symBinAddr: 0x18B60, symSize: 0x220 }
+  - { offset: 0x19DC3, size: 0x8, addend: 0x0, symName: _whirl, symObjAddr: 0xB70, symBinAddr: 0x18D80, symSize: 0x250 }
+  - { offset: 0x19E6D, size: 0x8, addend: 0x0, symName: _crumble, symObjAddr: 0x1020, symBinAddr: 0x19230, symSize: 0x560 }
+  - { offset: 0x1A018, size: 0x8, addend: 0x0, symName: _rest, symObjAddr: 0x1580, symBinAddr: 0x19790, symSize: 0x130 }
+  - { offset: 0x1A058, size: 0x8, addend: 0x0, symName: _fold, symObjAddr: 0x16B0, symBinAddr: 0x198C0, symSize: 0x1200 }
+  - { offset: 0x1A210, size: 0x8, addend: 0x0, symName: _burn, symObjAddr: 0x28B0, symBinAddr: 0x1AAC0, symSize: 0xCC0 }
+  - { offset: 0x1A374, size: 0x8, addend: 0x0, symName: _shatter, symObjAddr: 0x3570, symBinAddr: 0x1B780, symSize: 0x3D0 }
+  - { offset: 0x1A46C, size: 0x8, addend: 0x0, symName: _lamp, symObjAddr: 0x3940, symBinAddr: 0x1BB50, symSize: 0x2D0 }
+  - { offset: 0x1A551, size: 0x8, addend: 0x0, symName: _glitch, symObjAddr: 0x3C10, symBinAddr: 0x1BE20, symSize: 0x470 }
+  - { offset: 0x1A65C, size: 0x8, addend: 0x0, symName: _smoke, symObjAddr: 0x4080, symBinAddr: 0x1C290, symSize: 0x4D0 }
+  - { offset: 0x1A7DE, size: 0x8, addend: 0x0, symName: _clamp, symObjAddr: 0x4550, symBinAddr: 0x1C760, symSize: 0x70 }
+  - { offset: 0x1A822, size: 0x8, addend: 0x0, symName: _addShade, symObjAddr: 0x45C0, symBinAddr: 0x1C7D0, symSize: 0x70 }
+  - { offset: 0x1A866, size: 0x8, addend: 0x0, symName: _darkness, symObjAddr: 0x4630, symBinAddr: 0x1C840, symSize: 0xA0 }
+  - { offset: 0x1A8AA, size: 0x8, addend: 0x0, symName: _add, symObjAddr: 0x46D0, symBinAddr: 0x1C8E0, symSize: 0x90 }
+  - { offset: 0x1A8FC, size: 0x8, addend: 0x0, symName: _face, symObjAddr: 0x4760, symBinAddr: 0x1C970, symSize: 0x70 }
+  - { offset: 0x1A966, size: 0x8, addend: 0x0, symName: _chance, symObjAddr: 0x47D0, symBinAddr: 0x1C9E0, symSize: 0x80 }
+  - { offset: 0x1A9AA, size: 0x8, addend: 0x0, symName: _paper, symObjAddr: 0x4850, symBinAddr: 0x1CA60, symSize: 0x370 }
+  - { offset: 0x1AA5C, size: 0x8, addend: 0x0, symName: _burning, symObjAddr: 0x4BC0, symBinAddr: 0x1CDD0, symSize: 0x100 }
+  - { offset: 0x1AAA0, size: 0x8, addend: 0x0, symName: _paint, symObjAddr: 0x4CC0, symBinAddr: 0x1CED0, symSize: 0x180 }
+  - { offset: 0x1AB35, size: 0x8, addend: 0x0, symName: _spot, symObjAddr: 0x4E40, symBinAddr: 0x1D050, symSize: 0xE0 }
+  - { offset: 0x1AB96, size: 0x8, addend: 0x0, symName: _shard, symObjAddr: 0x4F20, symBinAddr: 0x1D130, symSize: 0x980 }
+  - { offset: 0x1ADF5, size: 0x8, addend: 0x0, symName: _band, symObjAddr: 0x5B30, symBinAddr: 0x1DD40, symSize: 0x232 }
+  - { offset: 0x1B103, size: 0x8, addend: 0x0, symName: _GPSeconds, symObjAddr: 0x0, symBinAddr: 0x1DF80, symSize: 0xD0 }
+  - { offset: 0x1B110, size: 0x8, addend: 0x0, symName: _GPSpringStep, symObjAddr: 0xE30, symBinAddr: 0x1EDB0, symSize: 0xF0 }
+  - { offset: 0x1B131, size: 0x8, addend: 0x0, symName: _GPSpringStep.drag, symObjAddr: 0x1190, symBinAddr: 0x23950, symSize: 0x0 }
+  - { offset: 0x1B1CA, size: 0x8, addend: 0x0, symName: _GPSpringKick, symObjAddr: 0xF20, symBinAddr: 0x1EEA0, symSize: 0x3C }
+  - { offset: 0x1B1EB, size: 0x8, addend: 0x0, symName: _GPSpringKick.kick, symObjAddr: 0x11B0, symBinAddr: 0x23970, symSize: 0x0 }
+  - { offset: 0x1B21D, size: 0x8, addend: 0x0, symName: _kReturn, symObjAddr: 0x1110, symBinAddr: 0x238D0, symSize: 0x0 }
+  - { offset: 0x1B232, size: 0x8, addend: 0x0, symName: _kSettle, symObjAddr: 0x1130, symBinAddr: 0x238F0, symSize: 0x0 }
+  - { offset: 0x1B247, size: 0x8, addend: 0x0, symName: _kGo, symObjAddr: 0x1150, symBinAddr: 0x23910, symSize: 0x0 }
+  - { offset: 0x1B25C, size: 0x8, addend: 0x0, symName: _kWindUp, symObjAddr: 0x1170, symBinAddr: 0x23930, symSize: 0x0 }
+  - { offset: 0x1B2F8, size: 0x8, addend: 0x0, symName: _GPSeconds, symObjAddr: 0x0, symBinAddr: 0x1DF80, symSize: 0xD0 }
+  - { offset: 0x1B358, size: 0x8, addend: 0x0, symName: _unit, symObjAddr: 0xD0, symBinAddr: 0x1E050, symSize: 0x60 }
+  - { offset: 0x1B380, size: 0x8, addend: 0x0, symName: _GPPoseAt, symObjAddr: 0x130, symBinAddr: 0x1E0B0, symSize: 0x280 }
+  - { offset: 0x1B40A, size: 0x8, addend: 0x0, symName: _returning, symObjAddr: 0x3B0, symBinAddr: 0x1E330, symSize: 0x2D0 }
+  - { offset: 0x1B479, size: 0x8, addend: 0x0, symName: _going, symObjAddr: 0x680, symBinAddr: 0x1E600, symSize: 0x260 }
+  - { offset: 0x1B4E8, size: 0x8, addend: 0x0, symName: _GPSettle, symObjAddr: 0x8E0, symBinAddr: 0x1E860, symSize: 0x20 }
+  - { offset: 0x1B510, size: 0x8, addend: 0x0, symName: _GPSettleAt, symObjAddr: 0x900, symBinAddr: 0x1E880, symSize: 0x90 }
+  - { offset: 0x1B546, size: 0x8, addend: 0x0, symName: _GPPlunge, symObjAddr: 0x990, symBinAddr: 0x1E910, symSize: 0x30 }
+  - { offset: 0x1B56E, size: 0x8, addend: 0x0, symName: _GPOrbitAt, symObjAddr: 0x9C0, symBinAddr: 0x1E940, symSize: 0x380 }
+  - { offset: 0x1B65E, size: 0x8, addend: 0x0, symName: _ease, symObjAddr: 0xD40, symBinAddr: 0x1ECC0, symSize: 0x50 }
+  - { offset: 0x1B686, size: 0x8, addend: 0x0, symName: _GPPosed, symObjAddr: 0xD90, symBinAddr: 0x1ED10, symSize: 0xA0 }
+...

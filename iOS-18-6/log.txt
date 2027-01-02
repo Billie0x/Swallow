@@ -1,0 +1,1097 @@
+820563700.691 [Swallow] hooks: no App Switcher classes
+820563704.900 [Swallow] hooks: all found
+820563719.701 [Swallow] hooks: no App Switcher classes
+820563725.698 in SpringBoard, iOS Version 18.6 (Build 22G86)
+820563740.676 FROZEN for 5.3 s
+820563848.603 FROZEN for 8.7 s
+820563963.171 [Swallow] hooks: no App Switcher classes
+820564001.068 FROZEN for 9.2 s
+820564126.516 ---- dump
+820564126.517 DUMP recents=4
+820564126.517   app (
+    "com.apple.MobileAddressBook"
+)
+820564126.518   app (
+    "com.apple.mobileslideshow"
+)
+820564126.518   app (
+    "com.apple.mobilesafari"
+)
+820564126.518   app (
+    "com.apple.Preferences"
+)
+820564126.519   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564126.519   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564126.519   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564126.520   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564126.520   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564126.520   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564126.520   window SBWindow level -1 alpha 1.0 touch 0
+820564126.521   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564126.521   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564126.521   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564126.522   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564126.522   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564126.522   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564126.523   no undo screen
+820564126.623 ---- SWIPE
+820564127.677   copied a card {{87.587658679997489, 109.30941916830231}, {284.82468264000499, 619.24570305314523}} in 14 ms
+820564129.087 [Swallow] lastSwipe: let go, connected
+820564129.465   copied a card {{0, 0}, {0, 0}} in 0 ms
+820564129.467 [Swallow] lastSwipe: flying, too late
+820564131.448   40 frames, the slowest took 98 ms
+820564133.325 ---- dump
+820564133.325 DUMP recents=3
+820564133.326   app (
+    "com.apple.MobileAddressBook"
+)
+820564133.326   app (
+    "com.apple.mobilesafari"
+)
+820564133.326   app (
+    "com.apple.Preferences"
+)
+820564133.327   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564133.327   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564133.328   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564133.328   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564133.328   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564133.329   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564133.329   window SBWindow level -1 alpha 1.0 touch 0
+820564133.329   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564133.330   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564133.330   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564133.331   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564133.331   window GPWindow level 1020 alpha 1.0 touch 0
+820564133.331   window GPMouthWindow level 2500 alpha 1.0 touch 1
+820564133.332   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564133.332   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564133.333   no undo screen
+820564133.427 ---- PINCH
+820564134.074   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564134.081   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564134.220   copied a card {{307.32552561812048, 123.21353911335984}, {280.68228209709224, 610.23958843994694}} in 14 ms
+820564134.235   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 14 ms
+820564134.249   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 14 ms
+820564135.009 undo screen shown
+820564135.010 DUMP recents=3
+820564135.010   app (
+    "com.apple.MobileAddressBook"
+)
+820564135.010   app (
+    "com.apple.mobilesafari"
+)
+820564135.011   app (
+    "com.apple.Preferences"
+)
+820564135.011   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564135.012   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564135.012   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564135.013   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564135.013   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564135.013   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564135.014   window SBWindow level -1 alpha 1.0 touch 0
+820564135.014   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564135.014   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564135.015   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564135.015   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564135.016   window GPWindow level 1020 alpha 1.0 touch 0
+820564135.016   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564135.017   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564135.017   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564135.020   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564135.021   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564135.025   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564135.026   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564135.026   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564136.388   40 frames, the slowest took 314 ms
+820564136.467 [Swallow] lastAll: waiting for Bring them back
+820564137.222 [Swallow] belly: burped
+820564139.366 ---- dump
+820564139.366 DUMP recents=3
+820564139.366   app (
+    "com.apple.MobileAddressBook"
+)
+820564139.367   app (
+    "com.apple.mobilesafari"
+)
+820564139.367   app (
+    "com.apple.Preferences"
+)
+820564139.367   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564139.368   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564139.368   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564139.368   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564139.369   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564139.369   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564139.369   window SBWindow level -1 alpha 1.0 touch 0
+820564139.370   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564139.370   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564139.370   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564139.371   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564139.371   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564139.371   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564139.372   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564139.373   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564139.373   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564139.373   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564139.374   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564139.374   tap at {201, 455} in GPClearWindow level 1015 hits GPPill
+820564139.466 ---- TAP
+820564140.313 [Swallow] lastAll: brought back 3
+820564140.731 undo screen gone
+820564141.488   40 frames, the slowest took 330 ms
+820564143.480 ---- dump
+820564143.481 DUMP recents=3
+820564143.481   app (
+    "com.apple.MobileAddressBook"
+)
+820564143.481   app (
+    "com.apple.mobilesafari"
+)
+820564143.481   app (
+    "com.apple.Preferences"
+)
+820564143.482   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564143.482   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564143.482   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564143.482   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564143.483   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564143.483   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564143.483   window SBWindow level -1 alpha 1.0 touch 0
+820564143.484   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564143.484   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564143.484   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564143.485   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564143.485   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564143.485   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564143.486   no undo screen
+820564143.609 ---- PINCH AGAIN
+820564143.976   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564143.984   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564144.136   copied a card {{307.32552561812048, 123.21353911335984}, {280.68228209709224, 610.23958843994694}} in 14 ms
+820564144.146   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 10 ms
+820564144.158   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 11 ms
+820564144.786 undo screen shown
+820564144.786 DUMP recents=3
+820564144.787   app (
+    "com.apple.MobileAddressBook"
+)
+820564144.787   app (
+    "com.apple.mobilesafari"
+)
+820564144.787   app (
+    "com.apple.Preferences"
+)
+820564144.788   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564144.788   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564144.789   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564144.789   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564144.790   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564144.790   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564144.791   window SBWindow level -1 alpha 1.0 touch 0
+820564144.791   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564144.792   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564144.792   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564144.792   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564144.793   window GPWindow level 1020 alpha 1.0 touch 0
+820564144.793   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564144.795   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564144.796   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564144.798   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564144.798   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564144.799   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564144.803   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564144.806   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564145.544   40 frames, the slowest took 409 ms
+820564145.965 [Swallow] lastAll: waiting for Bring them back
+820564146.670 [Swallow] belly: burped
+820564151.936 undo screen gone
+820564152.307 [Swallow] lastAll: closed 3, 0 left
+820564154.850 ---- dump
+820564154.850 DUMP recents=0
+820564154.850   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564154.850   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564154.851   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564154.851   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564154.851   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564154.852   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564154.852   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564154.852   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564154.853   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564154.853   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564154.853   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564154.854   no undo screen
+820564193.073 ---- PINCH AND LEAVE
+820564193.733   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564193.741   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564193.886   copied a card {{222.90067361812049, 124.46398526261362}, {279.53198609709227, 607.73869614143939}} in 14 ms
+820564193.899   copied a card {{63.310738951453857, 128.97906926261362}, {275.37852209709229, 598.70852814143939}} in 12 ms
+820564194.338 undo screen shown
+820564194.339 DUMP recents=2
+820564194.339   app (
+    "com.apple.mobilesafari"
+)
+820564194.339   app (
+    "com.apple.Preferences"
+)
+820564194.340   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564194.340   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564194.341   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564194.343   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564194.345   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564194.346   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564194.370   window SBWindow level -1 alpha 1.0 touch 0
+820564194.370   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564194.370   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564194.372   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564194.373   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564194.373   window GPWindow level 1020 alpha 1.0 touch 0
+820564194.373   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564194.374   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564194.374   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564194.375   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564194.377   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564194.378   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564194.393   tap at {201, 455} in SBMainSwitcherWindow level 5 hits PBUISnapshotReplicaView
+820564194.393   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564195.378 [Swallow] lastAll: waiting for Bring them back
+820564196.482   40 frames, the slowest took 439 ms
+820564200.723 ---- dump
+820564200.723 DUMP recents=0
+820564200.724   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564200.724   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564200.724   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564200.724   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564200.725   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564200.725   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564200.725   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564200.726   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564200.726   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564200.726   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564200.727   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564200.727   no undo screen
+820564200.730 undo screen gone
+820564201.341 [Swallow] lastAll: closed 2, 0 left
+820564220.168 ---- dump
+820564220.169 DUMP recents=0
+820564220.170   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564220.170   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564220.171   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564220.171   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564220.171   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564220.171   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564220.172   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564220.172   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564220.172   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564220.173   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564220.173   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564220.174   no undo screen
+820564302.005 ---- nohole
+820564302.027 ---- animation0
+820564302.909   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564302.917   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564303.083   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 28 ms
+820564303.098   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 14 ms
+820564303.113   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 15 ms
+820564303.474 undo screen shown
+820564303.474 DUMP recents=3
+820564303.475   app (
+    "com.apple.MobileAddressBook"
+)
+820564303.475   app (
+    "com.apple.mobilesafari"
+)
+820564303.476   app (
+    "com.apple.Preferences"
+)
+820564303.477   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564303.478   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564303.478   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564303.478   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564303.479   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564303.479   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564303.480   window SBWindow level -1 alpha 1.0 touch 0
+820564303.480   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564303.481   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564303.481   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564303.482   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564303.482   window GPWindow level 1020 alpha 1.0 touch 0
+820564303.482   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564303.483   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564303.484   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564303.486   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564303.487   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564303.487   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564303.490   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564303.490   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564305.371   40 frames, the slowest took 379 ms
+820564305.655 [Swallow] lastAll: waiting for Bring them back
+820564306.357 [Swallow] belly: burped
+820564308.121 ---- which
+820564308.121   played animation 0
+820564309.124 [Swallow] lastAll: brought back 3
+820564309.675 undo screen gone
+820564310.607   40 frames, the slowest took 478 ms
+820564312.377   40 frames, the slowest took 58 ms
+820564316.587 ---- animation1
+820564317.033   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564317.043   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564317.189   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 16 ms
+820564317.201   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820564317.214   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820564317.739 undo screen shown
+820564317.741 DUMP recents=3
+820564317.743   app (
+    "com.apple.MobileAddressBook"
+)
+820564317.747   app (
+    "com.apple.mobilesafari"
+)
+820564317.749   app (
+    "com.apple.Preferences"
+)
+820564317.751   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564317.752   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564317.752   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564317.752   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564317.753   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564317.754   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564317.754   window SBWindow level -1 alpha 1.0 touch 0
+820564317.756   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564317.757   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564317.758   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564317.759   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564317.760   window GPWindow level 1020 alpha 1.0 touch 0
+820564317.760   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564317.760   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564317.762   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564317.766   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564317.766   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564317.768   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564317.770   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564317.771   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564318.859   40 frames, the slowest took 450 ms
+820564320.906 [Swallow] lastAll: waiting for Bring them back
+820564321.603 [Swallow] belly: burped
+820564321.754   40 frames, the slowest took 198 ms
+820564323.291 ---- which
+820564323.292   played animation 1
+820564324.506 [Swallow] lastAll: brought back 3
+820564325.177 undo screen gone
+820564325.891   40 frames, the slowest took 453 ms
+820564331.727 ---- animation2
+820564332.241   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564332.250   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564332.386   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 14 ms
+820564332.397   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 11 ms
+820564332.410   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 12 ms
+820564332.882 undo screen shown
+820564332.883 DUMP recents=3
+820564332.883   app (
+    "com.apple.MobileAddressBook"
+)
+820564332.883   app (
+    "com.apple.mobilesafari"
+)
+820564332.884   app (
+    "com.apple.Preferences"
+)
+820564332.885   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564332.885   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564332.886   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564332.886   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564332.887   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564332.888   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564332.888   window SBWindow level -1 alpha 1.0 touch 0
+820564332.888   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564332.889   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564332.889   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564332.890   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564332.890   window GPWindow level 1020 alpha 1.0 touch 0
+820564332.891   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564332.891   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564332.892   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564332.896   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564332.897   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564332.899   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564332.900   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564332.900   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564334.120   40 frames, the slowest took 454 ms
+820564336.259 [Swallow] lastAll: waiting for Bring them back
+820564336.970 [Swallow] belly: burped
+820564339.300 ---- which
+820564339.301   played animation 2
+820564340.069 [Swallow] lastAll: brought back 3
+820564340.708 undo screen gone
+820564341.394   40 frames, the slowest took 124 ms
+820564347.074 ---- animation3
+820564347.495   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564347.501   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564347.651   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 12 ms
+820564347.662   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 10 ms
+820564347.675   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820564348.136 undo screen shown
+820564348.136 DUMP recents=3
+820564348.136   app (
+    "com.apple.MobileAddressBook"
+)
+820564348.137   app (
+    "com.apple.mobilesafari"
+)
+820564348.137   app (
+    "com.apple.Preferences"
+)
+820564348.138   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564348.139   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564348.139   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564348.140   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564348.140   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564348.141   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564348.142   window SBWindow level -1 alpha 1.0 touch 0
+820564348.142   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564348.142   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564348.143   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564348.143   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564348.143   window GPWindow level 1020 alpha 1.0 touch 0
+820564348.144   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564348.145   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564348.145   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564348.148   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564348.149   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564348.152   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564348.153   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564348.154   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564348.988   40 frames, the slowest took 442 ms
+820564351.689 [Swallow] lastAll: waiting for Bring them back
+820564352.437 [Swallow] belly: burped
+820564354.304 ---- which
+820564354.304   played animation 3
+820564355.081 [Swallow] lastAll: brought back 3
+820564355.561 undo screen gone
+820564356.156   40 frames, the slowest took 349 ms
+820564362.026 ---- animation4
+820564362.592   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564362.603   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564362.724   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 16 ms
+820564362.737   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 13 ms
+820564362.754   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 17 ms
+820564363.321 undo screen shown
+820564363.321 DUMP recents=3
+820564363.322   app (
+    "com.apple.MobileAddressBook"
+)
+820564363.329   app (
+    "com.apple.mobilesafari"
+)
+820564363.330   app (
+    "com.apple.Preferences"
+)
+820564363.331   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564363.331   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564363.332   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564363.334   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564363.335   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564363.337   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564363.338   window SBWindow level -1 alpha 1.0 touch 0
+820564363.340   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564363.344   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564363.346   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564363.348   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564363.380   window GPWindow level 1020 alpha 1.0 touch 0
+820564363.381   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564363.383   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564363.384   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564363.385   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564363.386   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564363.387   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564363.388   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564363.388   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564364.205   40 frames, the slowest took 129 ms
+820564367.493 [Swallow] lastAll: waiting for Bring them back
+820564368.204 [Swallow] belly: burped
+820564371.317 ---- which
+820564371.318   played animation 4
+820564372.577 [Swallow] lastAll: brought back 3
+820564373.133 undo screen gone
+820564373.838   40 frames, the slowest took 40 ms
+820564379.553 ---- animation5
+820564380.218   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564380.251   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564380.303   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 13 ms
+820564380.315   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820564380.329   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 14 ms
+820564381.081 undo screen shown
+820564381.082 DUMP recents=3
+820564381.082   app (
+    "com.apple.MobileAddressBook"
+)
+820564381.083   app (
+    "com.apple.mobilesafari"
+)
+820564381.083   app (
+    "com.apple.Preferences"
+)
+820564381.084   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564381.084   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564381.084   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564381.085   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564381.085   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564381.236   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564381.236   window SBWindow level -1 alpha 1.0 touch 0
+820564381.238   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564381.238   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564381.238   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564381.239   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564381.240   window GPWindow level 1020 alpha 1.0 touch 0
+820564381.240   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564381.240   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564381.241   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564381.242   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564381.243   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564381.244   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564381.245   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564381.245   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564381.972   40 frames, the slowest took 47 ms
+820564383.806 [Swallow] lastAll: waiting for Bring them back
+820564384.505 [Swallow] belly: burped
+820564387.349 ---- which
+820564387.349   played animation 5
+820564388.333 [Swallow] lastAll: brought back 3
+820564388.889 undo screen gone
+820564389.688   40 frames, the slowest took 485 ms
+820564395.654 ---- animation6
+820564396.167   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564396.176   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564396.367   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 14 ms
+820564396.379   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820564396.393   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820564396.884 undo screen shown
+820564396.885 DUMP recents=3
+820564396.885   app (
+    "com.apple.MobileAddressBook"
+)
+820564396.885   app (
+    "com.apple.mobilesafari"
+)
+820564396.886   app (
+    "com.apple.Preferences"
+)
+820564396.886   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564396.887   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564396.887   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564396.888   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564396.888   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564396.888   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564396.889   window SBWindow level -1 alpha 1.0 touch 0
+820564396.889   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564396.890   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564396.890   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564396.890   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564396.891   window GPWindow level 1020 alpha 1.0 touch 0
+820564396.891   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564396.892   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564396.893   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564396.896   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564396.897   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564396.899   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564396.901   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564396.902   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564397.732   40 frames, the slowest took 474 ms
+820564401.589 [Swallow] lastAll: waiting for Bring them back
+820564402.291 [Swallow] belly: burped
+820564404.879 ---- which
+820564404.879   played animation 6
+820564405.834 [Swallow] lastAll: brought back 3
+820564406.372 undo screen gone
+820564407.105   40 frames, the slowest took 500 ms
+820564413.374 ---- animation7
+820564413.890   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564413.899   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564414.041   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 14 ms
+820564414.055   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 14 ms
+820564414.069   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820564414.540 undo screen shown
+820564414.541 DUMP recents=3
+820564414.541   app (
+    "com.apple.MobileAddressBook"
+)
+820564414.542   app (
+    "com.apple.mobilesafari"
+)
+820564414.543   app (
+    "com.apple.Preferences"
+)
+820564414.544   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564414.545   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564414.546   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564414.548   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564414.550   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564414.551   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564414.552   window SBWindow level -1 alpha 1.0 touch 0
+820564414.573   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564414.573   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564414.574   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564414.574   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564414.575   window GPWindow level 1020 alpha 1.0 touch 0
+820564414.575   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564414.575   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564414.576   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564414.577   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564414.578   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564414.578   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564414.579   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564414.579   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564415.539   40 frames, the slowest took 299 ms
+820564417.766 [Swallow] lastAll: waiting for Bring them back
+820564418.764 [Swallow] belly: burped
+820564421.625 ---- which
+820564421.625   played animation 7
+820564422.762 [Swallow] lastAll: brought back 3
+820564423.233 undo screen gone
+820564423.874   40 frames, the slowest took 421 ms
+820564429.959 ---- animation8
+820564430.458   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564430.468   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564430.607   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 16 ms
+820564430.619   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820564430.632   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820564431.149 undo screen shown
+820564431.150 DUMP recents=3
+820564431.153   app (
+    "com.apple.MobileAddressBook"
+)
+820564431.153   app (
+    "com.apple.mobilesafari"
+)
+820564431.155   app (
+    "com.apple.Preferences"
+)
+820564431.156   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564431.157   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564431.158   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564431.159   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564431.163   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564431.164   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564431.164   window SBWindow level -1 alpha 1.0 touch 0
+820564431.165   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564431.165   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564431.166   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564431.166   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564431.167   window GPWindow level 1020 alpha 1.0 touch 0
+820564431.167   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564431.168   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564431.169   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564431.172   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564431.172   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564431.174   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564431.178   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564431.180   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564431.938   40 frames, the slowest took 440 ms
+820564434.456 [Swallow] lastAll: waiting for Bring them back
+820564435.297 [Swallow] belly: burped
+820564438.451 ---- which
+820564438.452   played animation 8
+820564439.530 [Swallow] lastAll: brought back 3
+820564440.198 undo screen gone
+820564440.891   40 frames, the slowest took 413 ms
+820564446.464 ---- animation9
+820564446.957   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564446.966   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564447.109   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 17 ms
+820564447.122   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820564447.137   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 15 ms
+820564447.658 undo screen shown
+820564447.659 DUMP recents=3
+820564447.659   app (
+    "com.apple.MobileAddressBook"
+)
+820564447.660   app (
+    "com.apple.mobilesafari"
+)
+820564447.661   app (
+    "com.apple.Preferences"
+)
+820564447.662   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564447.662   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564447.663   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564447.663   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564447.663   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564447.664   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564447.665   window SBWindow level -1 alpha 1.0 touch 0
+820564447.666   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564447.667   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564447.668   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564447.669   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564447.670   window GPWindow level 1020 alpha 1.0 touch 0
+820564447.671   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564447.672   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564447.672   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564447.674   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564447.674   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564447.675   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564447.678   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564447.680   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564448.525   40 frames, the slowest took 182 ms
+820564451.406 [Swallow] lastAll: waiting for Bring them back
+820564452.198 [Swallow] belly: burped
+820564455.680 ---- which
+820564455.680   played animation 9
+820564458.392 [Swallow] lastAll: closed 3, 0 left
+820564458.406 undo screen gone
+820564474.036 ---- animation10
+820564474.494   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564474.502   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564495.275 ---- which
+820564495.275   played animation 9
+820564505.102 ---- dump
+820564505.102 DUMP recents=0
+820564505.103   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564505.103   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564505.104   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564505.104   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564505.104   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564505.105   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564505.105   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564505.105   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564505.106   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564505.106   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564505.106   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564505.108   no undo screen
+820564505.203 ---- normal
+820564580.778 ---- nohole
+820564581.315 ---- animation0
+820564582.507   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564582.517   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820564582.654   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 15 ms
+820564582.667   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820564582.681   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 14 ms
+820564582.865 undo screen shown
+820564582.866 DUMP recents=3
+820564582.866   app (
+    "com.apple.MobileAddressBook"
+)
+820564582.867   app (
+    "com.apple.mobilesafari"
+)
+820564582.868   app (
+    "com.apple.Preferences"
+)
+820564582.870   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564582.871   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564582.873   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564582.874   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564582.874   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564582.875   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564582.875   window SBWindow level -1 alpha 1.0 touch 0
+820564582.875   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564582.876   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564582.876   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564582.877   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820564582.877   window GPWindow level 1020 alpha 1.0 touch 0
+820564582.877   window GPClearWindow level 1015 alpha 1.0 touch 1
+820564582.878   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564582.880   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564582.888   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820564582.889   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820564583.049   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820564583.049   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820564583.050   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820564584.290   40 frames, the slowest took 220 ms
+820564585.058 [Swallow] lastAll: waiting for Bring them back
+820564585.975 [Swallow] belly: burped
+820564589.487 ---- which
+820564589.488   played animation 0
+820564593.007 [Swallow] lastAll: closed 3, 0 left
+820564593.104 undo screen gone
+820564599.803 ---- animation1
+820564600.970   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564600.984   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564621.704 ---- which
+820564621.704   played animation 0
+820564631.928 ---- animation2
+820564632.660   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564632.667   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564654.147 ---- which
+820564654.147   played animation 0
+820564664.288 ---- animation3
+820564665.067   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564665.079   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564686.311 ---- which
+820564686.311   played animation 0
+820564696.412 ---- animation4
+820564697.023   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564697.031   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564717.388 ---- which
+820564717.389   played animation 0
+820564727.223 ---- animation5
+820564727.906   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564727.914   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564749.800 ---- which
+820564749.805   played animation 0
+820564760.078 ---- animation6
+820564761.041   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564761.054   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564781.693 ---- which
+820564781.694   played animation 0
+820564791.406 ---- animation7
+820564792.090   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564792.099   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564818.157 ---- which
+820564818.157   played animation 0
+820564828.847 ---- animation8
+820564829.774   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564829.784   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564850.997 ---- which
+820564850.998   played animation 0
+820564861.295 ---- animation9
+820564862.070   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564862.080   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564884.286 ---- which
+820564884.287   played animation 0
+820564894.286 ---- animation10
+820564897.157   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820564897.166   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820564918.583 ---- which
+820564918.584   played animation 0
+820564928.489 ---- dump
+820564928.490 DUMP recents=0
+820564928.490   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820564928.490   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564928.490   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820564928.491   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820564928.491   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820564928.492   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564928.492   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820564928.492   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820564928.492   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820564928.493   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820564928.493   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820564928.494   no undo screen
+820564928.590 ---- normal
+820565007.022 ---- perapp
+820565007.129 ---- nohole
+820565007.595   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565007.603   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820565007.752   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 12 ms
+820565007.763   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 11 ms
+820565007.777   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820565008.388 undo screen shown
+820565008.390 DUMP recents=3
+820565008.390   app (
+    "com.apple.MobileAddressBook"
+)
+820565008.391   app (
+    "com.apple.mobilesafari"
+)
+820565008.391   app (
+    "com.apple.Preferences"
+)
+820565008.392   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820565008.392   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565008.393   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820565008.393   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820565008.393   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820565008.394   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565008.395   window SBWindow level -1 alpha 1.0 touch 0
+820565008.395   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820565008.396   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820565008.396   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820565008.397   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820565008.397   window GPWindow level 1020 alpha 1.0 touch 0
+820565008.398   window GPClearWindow level 1015 alpha 1.0 touch 1
+820565008.398   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820565008.399   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565008.400   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820565008.400   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820565008.401   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820565008.403   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820565008.403   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820565009.606   40 frames, the slowest took 176 ms
+820565012.422   40 frames, the slowest took 87 ms
+820565012.772 [Swallow] lastAll: waiting for Bring them back
+820565013.487 [Swallow] belly: burped
+820565017.635 ---- which
+820565017.635   played animation 0
+820565020.951 [Swallow] lastAll: closed 3, 0 left
+820565022.231 undo screen gone
+820565029.611 ---- normal
+820565029.711 ---- motion0
+820565029.817 ---- hole
+820565030.564   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565030.575   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565051.293 ---- which
+820565051.294   played animation 0
+820565063.652 ---- motion1
+820565063.762 ---- hole
+820565064.507   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565064.521   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565085.262 ---- which
+820565085.262   played animation 0
+820565098.772 ---- motion2
+820565098.881 ---- hole
+820565099.824   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565099.834   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565120.409 ---- which
+820565120.409   played animation 0
+820565133.092 ---- motion3
+820565133.195 ---- hole
+820565133.937   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565133.950   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565154.737 ---- which
+820565154.737   played animation 0
+820565167.246 ---- dump
+820565167.246 DUMP recents=0
+820565167.247   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820565167.247   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565167.247   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820565167.248   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820565167.248   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820565167.248   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565167.249   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820565167.249   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820565167.249   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820565167.250   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820565167.250   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565167.251   no undo screen
+820565167.347 ---- normal
+820565238.611 ---- perapp
+820565238.657 ---- nohole
+820565239.726   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565239.733   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820565239.870   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 14 ms
+820565239.882   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820565239.895   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820565240.410 undo screen shown
+820565240.419 DUMP recents=3
+820565240.454   app (
+    "com.apple.MobileAddressBook"
+)
+820565240.462   app (
+    "com.apple.mobilesafari"
+)
+820565240.462   app (
+    "com.apple.Preferences"
+)
+820565240.463   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820565240.463   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565240.464   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820565240.465   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820565240.465   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820565240.465   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565240.466   window SBWindow level -1 alpha 1.0 touch 0
+820565240.466   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820565240.467   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820565240.467   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820565240.468   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820565240.469   window GPWindow level 1020 alpha 1.0 touch 0
+820565240.469   window GPClearWindow level 1015 alpha 1.0 touch 1
+820565240.470   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820565240.471   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565240.473   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820565240.474   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820565240.477   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820565240.485   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820565240.486   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820565242.925   40 frames, the slowest took 428 ms
+820565243.439 [Swallow] lastAll: waiting for Bring them back
+820565244.137 [Swallow] belly: burped
+820565250.531 ---- which
+820565250.531   played animation 0
+820565251.045 [Swallow] lastAll: closed 3, 0 left
+820565251.063 undo screen gone
+820565260.897 ---- normal
+820565261.000 ---- motion0
+820565261.101 ---- hole
+820565261.824   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565261.834   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565282.868 ---- which
+820565282.870   played animation 0
+820565296.203 ---- motion1
+820565296.310 ---- hole
+820565297.024   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565297.035   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565318.110 ---- which
+820565318.111   played animation 0
+820565330.627 ---- motion2
+820565330.728 ---- hole
+820565331.477   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565331.493   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565353.513 ---- which
+820565353.514   played animation 0
+820565366.684 ---- motion3
+820565366.789 ---- hole
+820565367.533   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565367.542   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565389.077 ---- which
+820565389.077   played animation 0
+820565401.778 ---- dump
+820565401.778 DUMP recents=0
+820565401.779   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820565401.779   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565401.779   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820565401.780   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820565401.780   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820565401.780   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565401.781   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820565401.781   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820565401.781   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820565401.782   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820565401.782   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565401.783   no undo screen
+820565401.885 ---- normal
+820565477.900 ---- nohole
+820565478.003 ---- motion0
+820565478.442   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565478.450   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBMainSwitcherWindow
+820565478.590   copied a card {{307.32552561812054, 123.2135391133599}, {280.68228209709218, 610.23958843994683}} in 14 ms
+820565478.602   copied a card {{91.735590951453872, 127.7286231133599}, {276.5288180970922, 601.20942043994683}} in 12 ms
+820565478.615   copied a card {{19.478989618120522, 132.2437071133599}, {272.37535409709227, 592.17925243994682}} in 13 ms
+820565479.155 undo screen shown
+820565479.156 DUMP recents=3
+820565479.156   app (
+    "com.apple.MobileAddressBook"
+)
+820565479.157   app (
+    "com.apple.mobilesafari"
+)
+820565479.157   app (
+    "com.apple.Preferences"
+)
+820565479.158   window SBSystemApertureWindow level 0 alpha 1.0 touch 1
+820565479.158   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565479.159   window SBStatusBarWindow level 999 alpha 1.0 touch 1
+820565479.159   window _SBWallpaperSecureWindow level -3 alpha 1.0 touch 0
+820565479.160   window SBHomeScreenWindow level -2 alpha 1.0 touch 1
+820565479.161   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565479.161   window SBWindow level -1 alpha 1.0 touch 0
+820565479.162   window SSScreenshotsWindow level 1115 alpha 1.0 touch 0
+820565479.162   window SBRecordingIndicatorWindow level 1125 alpha 1.0 touch 0
+820565479.163   window SBRecordingIndicatorWindow level 1120 alpha 1.0 touch 0
+820565479.164   window SBMainSwitcherWindow level 5 alpha 1.0 touch 1
+820565479.164   window GPWindow level 1020 alpha 1.0 touch 0
+820565479.164   window GPClearWindow level 1015 alpha 1.0 touch 1
+820565479.165   window SBSystemApertureWindow level 0 alpha 1.0 touch 0
+820565479.165   window UITextEffectsWindow level 10 alpha 1.0 touch 1
+820565479.168   up GPClear frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/1
+820565479.168   up GPClearWindow frame {{0, 0}, {402, 874}} alpha 1.00 hidden 0 z 0 touch 1 at 0/0
+820565479.169   tap at {201, 455} in SBHomeScreenWindow level -2 hits SBFStatusBarLegibilityView
+820565479.170   tap at {201, 455} in SBMainSwitcherWindow level 5 hits UIView
+820565479.170   tap at {201, 455} in GPClearWindow level 1015 hits GPClear
+820565481.236 [Swallow] lastAll: waiting for Bring them back
+820565482.399 [Swallow] belly: burped
+820565483.107   40 frames, the slowest took 39 ms
+820565488.578 ---- which
+820565488.579   played animation 0
+820565489.082 [Swallow] lastAll: closed 3, 0 left
+820565489.891 undo screen gone
+820565498.057 ---- motion1
+820565498.828   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565498.841   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565519.891 ---- which
+820565519.892   played animation 0
+820565528.712 ---- motion2
+820565529.892   touch 0 at {56.333333333333329, 58.666666666666664} goes to _UISystemGestureWindow
+820565529.904   touch 0 at {56.333328247070312, 58.666656494140625} goes to SBHomeScreenWindow
+820565551.143 ---- which
+820565551.143   played animation 0
