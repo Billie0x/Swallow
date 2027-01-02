@@ -22,16 +22,19 @@ jobs:
           - {pick: 1, os: macos-15-intel, name: 3}
           - {pick: 1, os: macos-15, name: 1}
           - {pick: 0, os: macos-15, name: 2}
+          - {pick: 0, os: xcode-27, name: 4, xcode: /Applications/Xcode_27.2.app} # iOS 27
     runs-on: ${{ matrix.os }}
     timeout-minutes: 58
     steps:
       - uses: actions/checkout@v5
       - run: |
+          [ -z "$XCODE" ] || export DEVELOPER_DIR="$XCODE"
           # [testPage] in the commit message runs only that test
           ONLY=$(echo "$MESSAGE" | sed -n 's/.*\[\(test[A-Za-z]*\)\].*/\1/p' | head -1)
           ONLY=$ONLY PICK=${{ matrix.pick }} OUT="$RUNNER_TEMP/sim" bash tools/tests/sim/run.sh
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          XCODE: ${{ matrix.xcode }}
         timeout-minutes: 52
       - name: Keep the pictures
         if: always()
