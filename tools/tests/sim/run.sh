@@ -22,7 +22,7 @@ ids=$(xcrun simctl list runtimes -j | python3 -c '
 import json,sys
 best={}
 for r in json.load(sys.stdin)["runtimes"]:
-    if r["isAvailable"] and r["platform"]=="iOS": best[r["version"].split(".")[0]]=r["identifier"]
+    if r["isAvailable"] and r["platform"]=="iOS" and "-iPhone" not in r["identifier"]: best[r["version"].split(".")[0]]=r["identifier"]
 ids=[best[k] for k in sorted(best,key=int,reverse=True)]; pick=sys.argv[1]
 print(*(ids[int(pick):int(pick)+1] if pick else ids))' "$PICK")
 for id in $ids; do
