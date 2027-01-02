@@ -1,0 +1,558 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project tools/tests/sim/Touches.xcodeproj -scheme Touches -derivedDataPath /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca -destination "generic/platform=iOS Simulator" ARCHS=arm64
+
+Build settings from command line:
+    ARCHS = arm64
+
+2027-01-02 06:06:34.189 xcodebuild[1728:8445] [MT] IDESchemeActionsInvocationRecord: Device <DVTiOSDeviceSimulatorPlaceholder: 0x7a9fbe8dc0 (Any iOS Simulator Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'Touches' in project 'Touches'
+        ➜ Explicit dependency on target 'Host' in project 'Touches'
+    Target 'Host' in project 'Touches' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 069f0ef79adaca14bc00e8f9a1262a41
+Build description path: /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/XCBuildData/069f0ef79adaca14bc00e8f9a1262a41.xcbuilddata
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/CompilationCache.noindex
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/CompilationCache.noindex
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches-2462241e25bd0bf9876ea219459576a9-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches-2462241e25bd0bf9876ea219459576a9-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj
+    builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/empty-Touches.plist (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/empty-Touches.plist
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.hmap (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyStaticMetadataFileList (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyMetadataFileList (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyMetadataFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-project-headers.hmap (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-project-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-own-target-headers.hmap (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-own-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-generated-files.hmap (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-generated-files.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-target-headers.hmap (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-non-framework-target-headers.hmap (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/ProductTypeInfoPlistAdditions.plist (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_const_extract_protocols.json (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_const_extract_protocols.json
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftFileList (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftConstValuesFileList (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.LinkFileList (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.LinkFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-OutputFileMap.json (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-OutputFileMap.json
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/empty-Host.plist (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/empty-Host.plist
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.hmap (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    write-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /bin/mkdir -p /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest
+
+MkDir /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /bin/mkdir -p /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app
+
+Ld /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib normal (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -install_name @rpath/Host.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib
+
+ProcessInfoPlistFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Info.plist /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/empty-Host.plist (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-infoPlistUtility /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/empty-Host.plist -producttype com.apple.product-type.application -genpkginfo /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Info.plist
+
+SwiftDriver Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -sdk-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/Swallow/Swallow/tools/tests/sim -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_stdarg-60FDATBS7XWSF07NMX8L7YBB0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/ptrcheck-8S6LIKBIOERSGWJYIESG2E7P0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_stddef-ER7DY206BQ7P2DN2IJMI3GACY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/DeveloperToolsSupport-7L9BMVDM8N9PDDVD5VB840ZQR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-ADVKBN42RMSYQVDS7LCGBHQ25.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_stdbool-BRNPO33LVZ1VB06RP9U9OJSPZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/SwiftShims-BC4T3T58CFAXKC4C295IGN1W6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/ptrauth-ZEQUB56W506PLM6TSQBNGA2P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_float-QK2IVL6W49U0P022JAU8GH25.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_AvailabilityInternal-575DRVTNH88JV461TVWK15ZS0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_DarwinFoundation1-T3G4OJQZZTNXCSWSAL3WNCVG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_DarwinFoundation2-F1FMQ1EOCFU6B5CV4YKF7S4GR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_limits-C8GV6G9VB51PAF8BNOEOSZ4P0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_stdint-CG33B7BT3H6CV42D3N7244OAI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_tgmath-CNF4ZM6YCLZ785LND7746AWH5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/string_h-CL4PFEZ5V326ZZ6J6AJPERNNH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/sys_types-DNHSWGNFSR100G7J4N2CK6HM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_intrinsics-6JWXYQTKO6EH5EF5U8BEQOQTU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_DarwinFoundation3-3M70DNLFMXUMML0RLUCN37FLG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_stdatomic-8EZ081T85A8QYQE778JT0K9TK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_Builtin_inttypes-AGM6QNMJIC533G3NKJNKO8XIG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Darwin-ATUTCI7X2DE9Z4JZ1YVNC9RKT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/simd-E2L5L1S62ILFWRA5H7VLVKDIP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/ObjectiveC-7OZGVA621AMW3A33YD2NMRNBV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/MachO-7W8NS6TJ03RJ6P66MI8BX1ZBQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/os_object-DTEHSBIVVQJY0P16HUPFG3IS8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/os_workgroup-3MNB8H6RN6TS96O2LCIL874UZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Dispatch-2HNRCYM4AQJWLZEAO3TALB7GZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Spatial-DL6W3LVN624CPX8DG513KM2FD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/XPC-CMYZPJK27YX5C2GA8QU16WX0A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreFoundation-2XJ18ONQ649V572Q0O4CQ6MFE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/os-9HPMGRM3M90RN9BL2XRV304MJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreGraphics-80QY8E01YPOSSE6WO3TO3432S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CFNetwork-3OAALMMOB9NL2Z2A8B9G0CGZ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Security-6TK3DD8928X443XF8E6EPY3BX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreAudioTypes-1U3L5M9P9SQAV3YGGWVDYFN2S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/ImageIO-2KY0X3CZ3FA4Q62JCQET3GHU5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreText-8I0FBCSKWOANG6ZGEMUAW0299.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreAudio-A7NA52NMX9DLD97T1G7KNB7YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Foundation-7D3EFXLX3E2XBI8N6NRU0H518.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/IOSurface-AWN9CU7LAAFH0ZQZX0LXXBA9E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreData-BBNKPIMYEX279RZNNHUX9ASJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/OpenGLES-9XV7G6HB3V8S449D4I9JQMJ7U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/DataDetection-6I31IZGPKAVBDXYECCKB8EJ94.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Metal-87WYOYW6BBD29783HSAWF0EI2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreTransferable-76V82GXYWENW1XU6U2KHE2CM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/FileProvider-30OP5HAXXK8WK0SQ2ZMPI3X7Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/OSLog-6JCNNSX8TK2EIVMODC91B87UX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Symbols-DXZ9KE7N1IH2ADG83V5AYFW7P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/UserNotifications-BXH1TRB5OG35LYOF7LMNPN3WB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/_LocationEssentials-34UI1Q6B0F7PTTCHR74ORSBH2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-16FHYY91U6WU4NGOKVMKPXWHN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/Accessibility-EJPMR55JPMMPZVV9HRX8GWGN2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreVideo-AZ62557TUK1PUNFV5MYRHDGUF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreLocation-3A6M63UZULG7K0QC04Y8QZ6LX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/UIUtilities-EUQNAZD9L5K1RE9U4ZM8BIKTV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreMedia-2PK1ON7RC5WXGLQTNDWVM6MAV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreImage-BD67KK0KULXUK5P5CERVK7CK3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/QuartzCore-AXZGDVOMBFN84HQ73NX7Y12D6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/CoreMotion-4PGRZQVC6V7WFVBJZER9KVH2Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/SwiftUICore-6I0HQHWD20K431N470QRGNHO9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/UIKit-6DAGARLQ26YWGXF9IJDH2OKZA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules/SwiftUI-89QY7RIDBR9YERUCVN6TB6MK6.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Host (in target 'Host' from project 'Touches')
+
+SwiftCompile normal arm64 (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    
+
+SwiftCompile normal arm64 Compiling\ Host.swift /Users/runner/work/Swallow/Swallow/tools/tests/sim/Host.swift (in target 'Host' from project 'Touches')
+
+SwiftCompile normal arm64 /Users/runner/work/Swallow/Swallow/tools/tests/sim/Host.swift (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-SwiftPerFileCompile Host.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Host (in target 'Host' from project 'Touches')
+
+SwiftDriver\ Compilation\ Requirements Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -sdk-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/Swallow/Swallow/tools/tests/sim -experimental-emit-module-separately -disable-cmo
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-swiftHeaderTool -arch arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver Touches normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Touches -Onone @/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -sdk-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-generated-files.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-own-target-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-project-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-Swift.h -working-directory /Users/runner/work/Swallow/Swallow/tools/tests/sim -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-5F5ODLRK1Y0T6I1XTVIFK9CSI.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-18KYE9H7QU6WE.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-8KT9AY8X703OD33NOX6OKQDAW.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-14C12RH7OBDN8.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Touches (in target 'Touches' from project 'Touches')
+
+SwiftCompile normal arm64 (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    
+
+SwiftCompile normal arm64 Compiling\ Touches.swift /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.swift (in target 'Touches' from project 'Touches')
+
+SwiftCompile normal arm64 /Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.swift (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-SwiftPerFileCompile Touches.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Touches (in target 'Touches' from project 'Touches')
+
+SwiftDriver\ Compilation\ Requirements Touches normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Touches -Onone @/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -sdk-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-generated-files.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-own-target-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-project-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-Swift.h -working-directory /Users/runner/work/Swallow/Swallow/tools/tests/sim -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources/Touches-Swift.h /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-Swift.h (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-swiftHeaderTool -arch arm64 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-Swift.h -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources/Touches-Swift.h
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/arm64-apple-ios-simulator.swiftmodule /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftmodule (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftmodule /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/arm64-apple-ios-simulator.swiftdoc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftdoc (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftdoc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/arm64-apple-ios-simulator.abi.json /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.abi.json (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.abi.json /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftsourceinfo (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftsourceinfo /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Touches.swift (in target 'Touches' from project 'Touches')
+
+SwiftDriver\ Compilation Touches normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Touches -Onone @/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -sdk-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-generated-files.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-own-target-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches-project-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches-Swift.h -working-directory /Users/runner/work/Swallow/Swallow/tools/tests/sim -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Host.swift (in target 'Host' from project 'Touches')
+
+SwiftDriver\ Compilation Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex -sdk-module-cache-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/include -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/Swallow/Swallow/tools/tests/sim -experimental-emit-module-separately -disable-cmo
+
+Ld /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib normal (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -filelist /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList -install_name @rpath/Host.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib
+
+ConstructStubExecutorLinkFileList /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    construct-stub-executor-link-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Host' from project 'Touches')
+
+Ld /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host normal (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -F/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host
+
+ExtractAppIntentsMetadata (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.HuhN1I/Metal.xctoolchain --module-name Host --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.swallow.test.Host --output /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app --target-triple arm64-apple-ios15.0-simulator --binary-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host --dependency-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat --stringsdata-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList --metadata-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --static-metadata-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList --swift-const-vals-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2027-01-02 06:13:20.222 appintentsmetadataprocessor[5050:20759] Starting App Intents metadata extraction
+2027-01-02 06:13:20.250 appintentsmetadataprocessor[5050:20759] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/PlugIns --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/SystemExtensions --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.HuhN1I/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --temp-dir-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/ssu --bundle-id com.swallow.test.Host --product-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app --extracted-metadata-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Metadata.appintents --metadata-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --source-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --archive-ssu-assets
+2027-01-02 06:13:20.368 appintentsnltrainingprocessor[5051:20762] Parsing options for appintentsnltrainingprocessor
+2027-01-02 06:13:20.369 appintentsnltrainingprocessor[5051:20762] Starting AppIntents SSU YAML Generation
+2027-01-02 06:13:20.376 appintentsnltrainingprocessor[5051:20762] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-RegisterExecutionPolicyException /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app
+
+Validate /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-validationUtility /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /usr/bin/touch -c /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Host.app
+
+ProcessInfoPlistFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Info.plist /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/empty-Touches.plist (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-infoPlistUtility /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/empty-Touches.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/ProductTypeInfoPlistAdditions.plist -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Info.plist
+
+Ld /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Touches normal (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Touches
+/Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj: Touches: ld: warning: building for iOS-simulator-15.0, but linking with dylib '@rpath/XCTest.framework/XCTest' which was built for newer version 17.0
+/Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj: Touches: ld: warning: building for iOS-simulator-15.0, but linking with dylib '@rpath/libXCTestSwiftSupport.dylib' which was built for newer version 17.0
+/Users/runner/work/Swallow/Swallow/tools/tests/sim/Touches.xcodeproj: Touches: ld: warning: building for iOS-simulator-15.0, but linking with dylib '@rpath/XCUIAutomation.framework/XCUIAutomation' which was built for newer version 17.0
+
+ExtractAppIntentsMetadata (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.HuhN1I/Metal.xctoolchain --module-name Touches --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.swallow.test.Touches --output /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest --target-triple arm64-apple-ios15.0-simulator --binary-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Touches --dependency-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches_dependency_info.dat --stringsdata-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftFileList --metadata-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyMetadataFileList --static-metadata-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyStaticMetadataFileList --swift-const-vals-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Objects-normal/arm64/Touches.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2027-01-02 06:13:21.150 appintentsmetadataprocessor[5057:20783] Starting App Intents metadata extraction
+2027-01-02 06:13:21.158 appintentsmetadataprocessor[5057:20783] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Touches --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Frameworks --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/PlugIns --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/SystemExtensions --scan-folder /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.HuhN1I/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Info.plist --temp-dir-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/ssu --bundle-id com.swallow.test.Touches --product-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest --extracted-metadata-path /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Metadata.appintents --metadata-file-list /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/Touches.build/Debug-iphonesimulator/Touches.build/Touches.DependencyMetadataFileList --source-file /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Info.plist --archive-ssu-assets
+2027-01-02 06:13:21.253 appintentsnltrainingprocessor[5058:20784] Parsing options for appintentsnltrainingprocessor
+2027-01-02 06:13:21.255 appintentsnltrainingprocessor[5058:20784] Starting AppIntents SSU YAML Generation
+2027-01-02 06:13:21.256 appintentsnltrainingprocessor[5058:20784] No AppShortcuts found - Skipping.
+
+MkDir /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /bin/mkdir -p /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app
+
+CopyPlistFile /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME Touches-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.swallow.test.Touches.xctrunner --macro-expansion TESTPRODUCTNAME Touches --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.swallow.test.Touches --copy-value UIDeviceFamily /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest/Info.plist --outdir /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app -- /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/Touches-Runner (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/Touches-Runner -extract arm64
+
+Copy /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app
+
+RegisterExecutionPolicyException /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    builtin-RegisterExecutionPolicyException /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest
+
+Touch /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest (in target 'Touches' from project 'Touches')
+    cd /Users/runner/work/Swallow/Swallow/tools/tests/sim
+    /usr/bin/touch -c /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Products/Debug-iphonesimulator/Touches-Runner.app/PlugIns/Touches.xctest
+
+PruneExplicitPrecompiledModules /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.96sMfiSdca/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+
